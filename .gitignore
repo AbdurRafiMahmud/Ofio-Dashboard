@@ -1,0 +1,8 @@
+.DS_Store
+.clasprc.json
+.env
+.env.*
+.vercel
+node_modules/
+WhatsApp Audio*
+Export/

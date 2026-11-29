@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-fixed": "#191c1f", "error": "#ba1a1a", "on-secondary-fixed": "#141b2b", "inverse-primary": "#ffb68a", "on-primary-fixed-variant": "#6d3914", "on-tertiary": "#ffffff", "on-primary-container": "#6e3a15", "secondary": "#575e70", "surface-tint": "#895029", "secondary-fixed-dim": "#c0c6db", "surface-dim": "#dadada", "tertiary": "#5c5f62", "on-tertiary-container": "#45484b", "surface": "#f9f9f9", "secondary-container": "#d9dff5", "surface-container-highest": "#e2e2e2", "on-background": "#1a1c1c", "tertiary-fixed-dim": "#c4c7ca", "inverse-on-surface": "#f0f1f1", "on-surface": "#1a1c1c", "primary": "#895029", "on-primary-fixed": "#321300", "tertiary-fixed": "#e0e2e6", "inverse-surface": "#2f3131", "on-secondary-container": "#5c6274", "surface-bright": "#f9f9f9", "secondary-fixed": "#dce2f7", "on-tertiary-fixed-variant": "#44474a", "primary-fixed-dim": "#ffb68a", "background": "#f9f9f9", "primary-container": "#f0a678", "surface-variant": "#e2e2e2", "on-error": "#ffffff", "surface-container-low": "#f3f3f3", "primary-fixed": "#ffdbc8", "on-error-container": "#93000a", "on-primary": "#ffffff", "outline": "#85746a", "on-surface-variant": "#52443c", "on-secondary": "#ffffff", "surface-container": "#eeeeee", "tertiary-container": "#b4b7bb", "error-container": "#ffdad6", "surface-container-lowest": "#ffffff", "surface-container-high": "#e8e8e8", "on-secondary-fixed-variant": "#404758", "outline-variant": "#d7c2b7" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1.5rem", "margin-mobile": "1rem", "margin": "2rem", "gutter-sm": "1rem", "space-xs": "0.25rem", "space-xl": "2rem", "gutter": "1.5rem", "space-sm": "0.5rem", "space-md": "1rem" }, "fontFamily": { "headline-sm": ["Inter"], "label-md": ["Inter"], "label-sm": ["Inter"], "headline-lg-mobile": ["Inter"], "headline-lg": ["Inter"], "body-lg": ["Inter"], "body-sm": ["Inter"], "body-md": ["Inter"], "tabular-stat": ["Inter"], "headline-xl": ["Inter"], "headline-xl-mobile": ["Inter"], "headline-md": ["Inter"], "label-lg": ["Inter"] }, "fontSize": { "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }], "headline-lg-mobile": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "tabular-stat": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "600" }], "headline-xl-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container font-headline-sm text-headline-sm">O</div><span class="font-headline-md text-headline-md text-on-surface tracking-tight">Ofio</span></div><div class="hidden md:flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-xs rounded-lg cursor-pointer hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-secondary text-sm">storefront</span><span class="font-label-md text-label-md text-on-surface">Ofio Lifestyle Store</span><span class="material-symbols-outlined text-secondary text-sm">expand_more</span></div></div><div class="flex-1 max-w-md hidden sm:block"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-space-md text-secondary text-base pointer-events-none">search</span><input class="w-full h-10 pl-10 pr-space-md bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-secondary focus:outline-none focus:bg-surface-container-lowest transition-all" placeholder="Search products, orders, or customers (⌘K)..." type="text"/></div></div><div class="flex items-center gap-space-md"><button aria-label="Toggle color mode" class="w-9 h-9 flex items-center justify-center rounded-lg bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-lg">light_mode</span></button><button aria-label="Notifications" class="relative w-9 h-9 flex items-center justify-center rounded-lg bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-lg">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span></button><div class="flex items-center gap-space-sm pl-space-xs cursor-pointer"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrClxT0ZUUb7z9DSYQbDUeqDdaqqETHHc9dLK8qUjAKmiP7uKObYbp_YWXzfVjZF9Ao034_z-jCp0h-c4Jfi5Ed-DEvNQ5MvUkgFtUtv66nj0oY1FigDNRGPue4nEHijHTB3emIxTilLZAMmn-xxuqAkckBHNUusv9QnokcR14uGXNm09aYKZIx6blJJJpXVKdFLomXJqYFTeXjUEPz08SwIDCRKdorSJL5LwkMsm7MBQF27wXpvtm5K"/><div class="hidden lg:flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface leading-none">Alex Vance</span><span class="font-label-sm text-label-sm text-secondary">Merchant Admin</span></div></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex flex-col justify-between py-space-lg"><div class="px-space-md flex flex-col gap-space-md"><div class="px-space-md py-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Commerce Suite</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="overview" href="#"><span class="font-body-md text-body-md">Overview</span></a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="orders" href="#"><span class="font-body-md text-body-md">Orders</span></a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="products" href="#"><span class="font-body-md text-body-md">Products</span></a><a aria-current="page" class="flex items-center px-space-md py-space-sm rounded-lg transition-colors bg-primary-container text-on-primary-container font-headline-sm" data-path="customers" href="#"><span class="font-body-md text-body-md">Customers</span></a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="analytics" href="#"><span class="font-body-md text-body-md">Analytics</span></a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="discounts" href="#"><span class="font-body-md text-body-md">Discounts</span></a></nav></div><div class="px-space-md flex flex-col gap-space-xs"><div class="px-space-md py-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Preferences</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="settings" href="#"><span class="font-body-md text-body-md">Settings</span></a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="support" href="#"><span class="font-body-md text-body-md">Support</span></a></nav></div></aside><div class="pl-64"><main class="relative pt-16 min-h-screen bg-surface"><div class="flex flex-col w-full">
+<div class="px-margin py-space-lg flex flex-col gap-space-lg">
+<!-- Header Block -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">E-Commerce Management</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm text-primary font-medium">Ofio Lifestyle Store</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Customer Directory &amp; Segments</h1>
+<p class="font-body-md text-body-md text-secondary max-w-2xl">
+          Monitor buyer repeat rates, customer lifetime value (LTV), and COD reliability metrics across retail channels.
+        </p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Date Selector Filter -->
+<button class="h-10 px-space-md bg-surface-container-lowest rounded-lg text-on-surface hover:bg-surface-container-low transition-colors flex items-center gap-space-xs shadow-sm" type="button">
+<span class="material-symbols-outlined text-secondary text-sm">calendar_today</span>
+<span class="font-label-md text-label-md">Last 30 Days</span>
+<span class="material-symbols-outlined text-secondary text-sm">expand_more</span>
+</button>
+<!-- Export Audience -->
+<button class="h-10 px-space-md bg-surface-container-lowest rounded-lg text-on-surface hover:bg-surface-container-low transition-colors flex items-center gap-space-xs shadow-sm" type="button">
+<span class="material-symbols-outlined text-secondary text-sm">download</span>
+<span class="font-label-md text-label-md">Export Audience</span>
+</button>
+<!-- Primary CTA: Add Customer -->
+<button class="h-10 px-space-md bg-primary-container text-on-primary-container rounded-lg font-headline-sm text-headline-sm flex items-center gap-space-xs hover:brightness-95 transition-all shadow-sm active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-base">person_add</span>
+<span>Add Customer</span>
+</button>
+</div>
+</div>
+<!-- Top Metrics Overview (4 Cards) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Metric 1: Total Registered Buyers -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider">Total Registered</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-lg">group</span>
+</span>
+</div>
+<div class="mt-space-md flex flex-col">
+<span class="font-tabular-stat text-tabular-stat text-on-surface font-semibold tracking-tight">3,420</span>
+<div class="flex items-center gap-space-xs mt-space-xs">
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-xs mr-0.5">trending_up</span> +142 this month
+            </span>
+</div>
+</div>
+</div>
+<!-- Metric 2: Repeat Customer Rate -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider">Repeat Rate</span>
+<span class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-lg">autorenew</span>
+</span>
+</div>
+<div class="mt-space-md flex flex-col">
+<span class="font-tabular-stat text-tabular-stat text-on-surface font-semibold tracking-tight">28.4%</span>
+<div class="flex items-center gap-space-xs mt-space-xs">
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-xs mr-0.5">arrow_upward</span> +3.2% vs avg
+            </span>
+</div>
+</div>
+</div>
+<!-- Metric 3: Average Order Value (AOV) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider">Avg Order Value (AOV)</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-lg">payments</span>
+</span>
+</div>
+<div class="mt-space-md flex flex-col">
+<span class="font-tabular-stat text-tabular-stat text-on-surface font-semibold tracking-tight">৳2,850</span>
+<div class="flex items-center gap-space-xs mt-space-xs">
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-xs mr-0.5">north_east</span> +৳180 LTV baseline
+            </span>
+</div>
+</div>
+</div>
+<!-- Metric 4: High-Trust COD Buyers -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider">COD Trust Ratio</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-lg">verified</span>
+</span>
+</div>
+<div class="mt-space-md flex flex-col">
+<span class="font-tabular-stat text-tabular-stat text-on-surface font-semibold tracking-tight">89%</span>
+<div class="flex items-center gap-space-xs mt-space-xs">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+              Low Return Risk
+            </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Filter Bar & Segment Pills -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<!-- Search and Secondary Controls -->
+<div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-space-sm">
+<!-- Search Input -->
+<div class="relative flex-1 max-w-lg flex items-center">
+<span class="material-symbols-outlined absolute left-space-md text-secondary text-lg pointer-events-none">search</span>
+<input class="w-full h-10 pl-10 pr-space-md bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-secondary focus:outline-none focus:bg-surface-container-lowest shadow-sm transition-all" placeholder="Search by customer name, email, or mobile (+880...)" type="text"/>
+</div>
+<!-- Filter Actions -->
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="h-10 px-space-md rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors flex items-center gap-space-xs text-label-md font-label-md" type="button">
+<span class="material-symbols-outlined text-secondary text-sm">location_on</span>
+<span>City: All Divisions</span>
+<span class="material-symbols-outlined text-secondary text-sm">expand_more</span>
+</button>
+<button class="h-10 px-space-md rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors flex items-center gap-space-xs text-label-md font-label-md" type="button">
+<span class="material-symbols-outlined text-secondary text-sm">filter_list</span>
+<span>Filters</span>
+</button>
+</div>
+</div>
+<!-- Segment Tabs -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-space-xs pt-space-xs" id="segmentPills">
+<button class="px-space-md py-1.5 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary-container transition-all flex items-center gap-1.5 whitespace-nowrap active-segment">
+<span>All Customers</span>
+<span class="text-xs bg-surface-container-lowest/70 px-1.5 py-0.2 rounded-full font-semibold">3,420</span>
+</button>
+<button class="px-space-md py-1.5 rounded-full font-label-sm text-label-sm bg-surface-container-low text-secondary hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-1.5 whitespace-nowrap">
+<span class="material-symbols-outlined text-xs text-primary">diamond</span>
+<span>VIP / Top Spenders</span>
+<span class="text-xs bg-surface-container-highest px-1.5 py-0.2 rounded-full">310</span>
+</button>
+<button class="px-space-md py-1.5 rounded-full font-label-sm text-label-sm bg-surface-container-low text-secondary hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-1.5 whitespace-nowrap">
+<span>Repeat Buyers</span>
+<span class="text-xs bg-surface-container-highest px-1.5 py-0.2 rounded-full">840</span>
+</button>
+<button class="px-space-md py-1.5 rounded-full font-label-sm text-label-sm bg-surface-container-low text-secondary hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-1.5 whitespace-nowrap">
+<span>First-Time</span>
+<span class="text-xs bg-surface-container-highest px-1.5 py-0.2 rounded-full">2,270</span>
+</button>
+<button class="px-space-md py-1.5 rounded-full font-label-sm text-label-sm bg-surface-container-low text-secondary hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-1.5 whitespace-nowrap">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span>High Return Risk</span>
+<span class="text-xs bg-error-container text-on-error-container px-1.5 py-0.2 rounded-full">42</span>
+</button>
+</div>
+</div>
+<!-- Customer Directory Table Surface -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-secondary">
+<th class="py-space-md px-space-lg font-label-sm text-label-sm uppercase tracking-wider" scope="col">Customer</th>
+<th class="py-space-md px-space-md font-label-sm text-label-sm uppercase tracking-wider" scope="col">Location &amp; Phone</th>
+<th class="py-space-md px-space-md font-label-sm text-label-sm uppercase tracking-wider" scope="col">Orders</th>
+<th class="py-space-md px-space-md font-label-sm text-label-sm uppercase tracking-wider text-right" scope="col">Lifetime Spend</th>
+<th class="py-space-md px-space-md font-label-sm text-label-sm uppercase tracking-wider" scope="col">Delivery Trust</th>
+<th class="py-space-md px-space-md font-label-sm text-label-sm uppercase tracking-wider" scope="col">Last Activity</th>
+<th class="py-space-md px-space-lg font-label-sm text-label-sm uppercase tracking-wider text-right" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<!-- Row 1: VIP Buyer -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container/40 text-on-primary-container font-headline-sm text-headline-sm flex items-center justify-center shrink-0">
+                    TA
+                  </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface truncate font-semibold">Tanvir Ahmed</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">VIP</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary truncate">tanvir.ahmed@dhakatrend.com</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Gulshan-2, Dhaka</span>
+<span class="font-label-sm text-label-sm text-secondary font-mono">+880 1711-489021</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">14 orders</span>
+<span class="font-label-sm text-label-sm text-secondary">Card &amp; bKash</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex flex-col items-end">
+<span class="font-body-md text-body-md text-on-surface font-semibold tracking-tight">৳42,800</span>
+<span class="font-label-sm text-label-sm text-secondary">AOV ৳3,057</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">100% (14/14)</span>
+</div>
+<div class="w-24 h-1.5 bg-surface-container rounded-full overflow-hidden mt-1">
+<div class="bg-primary h-full w-full rounded-full"></div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface">2 hours ago</span>
+<span class="font-label-sm text-label-sm text-secondary truncate max-w-[130px]">Ordered Linen Kurti</span>
+</div>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-secondary hover:text-on-surface transition-colors" title="Message Customer" type="button">
+<span class="material-symbols-outlined text-sm">chat</span>
+</button>
+<button class="h-8 px-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center gap-1 text-on-surface text-label-sm font-label-sm transition-colors" type="button">
+<span>View</span>
+<span class="material-symbols-outlined text-xs">arrow_forward</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Standard Repeat Buyer -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-secondary font-headline-sm text-headline-sm flex items-center justify-center shrink-0">
+                    NC
+                  </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface truncate font-semibold">Nusrat Chowdhury</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary truncate">nusrat.c@gmail.com</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Agrabad, Chittagong</span>
+<span class="font-label-sm text-label-sm text-secondary font-mono">+880 1819-330412</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">5 orders</span>
+<span class="font-label-sm text-label-sm text-secondary">Cash on Delivery</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex flex-col items-end">
+<span class="font-body-md text-body-md text-on-surface font-semibold tracking-tight">৳16,350</span>
+<span class="font-label-sm text-label-sm text-secondary">AOV ৳3,270</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">100% (5/5)</span>
+</div>
+<div class="w-24 h-1.5 bg-surface-container rounded-full overflow-hidden mt-1">
+<div class="bg-primary h-full w-full rounded-full"></div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface">Yesterday</span>
+<span class="font-label-sm text-label-sm text-secondary">Delivered #ORD-4091</span>
+</div>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-secondary hover:text-on-surface transition-colors" title="Message Customer" type="button">
+<span class="material-symbols-outlined text-sm">chat</span>
+</button>
+<button class="h-8 px-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center gap-1 text-on-surface text-label-sm font-label-sm transition-colors" type="button">
+<span>View</span>
+<span class="material-symbols-outlined text-xs">arrow_forward</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: High Spender / Multi-City Buyer -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container font-headline-sm text-headline-sm flex items-center justify-center shrink-0">
+                    KR
+                  </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface truncate font-semibold">Kazi Rahat</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">VIP</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary truncate">rahat.kazi@outlook.com</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Uttara Sector 4, Dhaka</span>
+<span class="font-label-sm text-label-sm text-secondary font-mono">+880 1912-882190</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">9 orders</span>
+<span class="font-label-sm text-label-sm text-secondary">bKash Merchant</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex flex-col items-end">
+<span class="font-body-md text-body-md text-on-surface font-semibold tracking-tight">৳27,400</span>
+<span class="font-label-sm text-label-sm text-secondary">AOV ৳3,044</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">100% (9/9)</span>
+</div>
+<div class="w-24 h-1.5 bg-surface-container rounded-full overflow-hidden mt-1">
+<div class="bg-primary h-full w-full rounded-full"></div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface">3 days ago</span>
+<span class="font-label-sm text-label-sm text-secondary">Inquiry via Web</span>
+</div>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-secondary hover:text-on-surface transition-colors" title="Message Customer" type="button">
+<span class="material-symbols-outlined text-sm">chat</span>
+</button>
+<button class="h-8 px-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center gap-1 text-on-surface text-label-sm font-label-sm transition-colors" type="button">
+<span>View</span>
+<span class="material-symbols-outlined text-xs">arrow_forward</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: High Return Risk Customer -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group bg-error-container/10">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container font-headline-sm text-headline-sm flex items-center justify-center shrink-0">
+                    SH
+                  </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface truncate font-semibold">Shahriar Hassan</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">
+                        Risk Alert
+                      </span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary truncate">shahriar_hsn@yahoo.com</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Mirpur-10, Dhaka</span>
+<span class="font-label-sm text-label-sm text-secondary font-mono">+880 1675-990145</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">4 orders</span>
+<span class="font-label-sm text-label-sm text-secondary">COD Only</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex flex-col items-end">
+<span class="font-body-md text-body-md text-on-surface font-semibold tracking-tight">৳3,200</span>
+<span class="font-label-sm text-label-sm text-error">2 Refusals at Door</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="font-label-sm text-label-sm text-error font-medium">50% Success (2/4)</span>
+</div>
+<div class="w-24 h-1.5 bg-surface-container rounded-full overflow-hidden mt-1">
+<div class="bg-error h-full w-1/2 rounded-full"></div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface">5 days ago</span>
+<span class="font-label-sm text-label-sm text-error">COD Returned</span>
+</div>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-secondary hover:text-on-surface transition-colors" title="Message Customer" type="button">
+<span class="material-symbols-outlined text-sm">chat</span>
+</button>
+<button class="h-8 px-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center gap-1 text-on-surface text-label-sm font-label-sm transition-colors" type="button">
+<span>View</span>
+<span class="material-symbols-outlined text-xs">arrow_forward</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: First-Time Buyer -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-secondary font-headline-sm text-headline-sm flex items-center justify-center shrink-0">
+                    FI
+                  </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface truncate font-semibold">Farhana Islam</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">New</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary truncate">farhana.islambd@gmail.com</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Dhanmondi 27, Dhaka</span>
+<span class="font-label-sm text-label-sm text-secondary font-mono">+880 1552-304192</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">1 order</span>
+<span class="font-label-sm text-label-sm text-secondary">Card Payment</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex flex-col items-end">
+<span class="font-body-md text-body-md text-on-surface font-semibold tracking-tight">৳4,150</span>
+<span class="font-label-sm text-label-sm text-secondary">First Checkout</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">100% (1/1)</span>
+</div>
+<div class="w-24 h-1.5 bg-surface-container rounded-full overflow-hidden mt-1">
+<div class="bg-primary h-full w-full rounded-full"></div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface">Oct 24, 2024</span>
+<span class="font-label-sm text-label-sm text-secondary">Order In Transit</span>
+</div>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-secondary hover:text-on-surface transition-colors" title="Message Customer" type="button">
+<span class="material-symbols-outlined text-sm">chat</span>
+</button>
+<button class="h-8 px-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center gap-1 text-on-surface text-label-sm font-label-sm transition-colors" type="button">
+<span>View</span>
+<span class="material-symbols-outlined text-xs">arrow_forward</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Sylhet Loyal Buyer -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-secondary font-headline-sm text-headline-sm flex items-center justify-center shrink-0">
+                    MS
+                  </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface truncate font-semibold">Mahmudul Siraj</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary truncate">m.siraj.sylhet@gmail.com</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Zindabazar, Sylhet</span>
+<span class="font-label-sm text-label-sm text-secondary font-mono">+880 1722-104928</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">6 orders</span>
+<span class="font-label-sm text-label-sm text-secondary">Cash on Delivery</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex flex-col items-end">
+<span class="font-body-md text-body-md text-on-surface font-semibold tracking-tight">৳19,200</span>
+<span class="font-label-sm text-label-sm text-secondary">AOV ৳3,200</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">100% (6/6)</span>
+</div>
+<div class="w-24 h-1.5 bg-surface-container rounded-full overflow-hidden mt-1">
+<div class="bg-primary h-full w-full rounded-full"></div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface">Oct 20, 2024</span>
+<span class="font-label-sm text-label-sm text-secondary">Delivered via SA Paribahan</span>
+</div>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-secondary hover:text-on-surface transition-colors" title="Message Customer" type="button">
+<span class="material-symbols-outlined text-sm">chat</span>
+</button>
+<button class="h-8 px-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center gap-1 text-on-surface text-label-sm font-label-sm transition-colors" type="button">
+<span>View</span>
+<span class="material-symbols-outlined text-xs">arrow_forward</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination and Record Counter -->
+<div class="py-space-md px-space-lg bg-surface-container-low/40 flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<span class="font-body-sm text-body-sm text-secondary">
+          Showing <span class="font-medium text-on-surface">1 - 6</span> of <span class="font-medium text-on-surface">3,420</span> verified customers
+        </span>
+<div class="flex items-center gap-space-xs">
+<button class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary hover:bg-surface-container hover:text-on-surface transition-colors disabled:opacity-40" disabled="" type="button">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-headline-sm flex items-center justify-center text-xs" type="button">1</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container text-secondary hover:text-on-surface font-label-md text-label-md flex items-center justify-center transition-colors" type="button">2</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container text-secondary hover:text-on-surface font-label-md text-label-md flex items-center justify-center transition-colors" type="button">3</button>
+<span class="text-secondary text-xs px-1">...</span>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container text-secondary hover:text-on-surface font-label-md text-label-md flex items-center justify-center transition-colors" type="button">57</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary hover:bg-surface-container hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Supplementary Regional Insights & COD Safety Bento Row -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- COD Courier Performance Callout -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Courier Fulfillment &amp; Cash Collection</span>
+<span class="font-body-sm text-body-sm text-secondary">Steadfast &amp; Pathao delivery metrics</span>
+</div>
+<span class="material-symbols-outlined text-primary text-xl">local_shipping</span>
+</div>
+<div class="mt-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-secondary">Steadfast Courier</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">94.8% Success</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[94.8%] rounded-full"></div>
+</div>
+<div class="flex items-center justify-between mt-space-xs">
+<span class="font-body-sm text-body-sm text-secondary">Pathao Logistics</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">91.2% Success</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-[91.2%] rounded-full"></div>
+</div>
+<div class="flex items-center justify-between mt-space-xs">
+<span class="font-body-sm text-body-sm text-secondary">Paperfly (Outside Dhaka)</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">86.5% Success</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-outline h-full w-[86.5%] rounded-full"></div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary">Total in-transit COD: ৳1,48,200</span>
+<button class="font-label-sm text-label-sm text-primary hover:underline" type="button">Audit Couriers</button>
+</div>
+</div>
+<!-- District Distribution Density -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Division Spread</span>
+<span class="font-body-sm text-body-sm text-secondary">Top geographic clusters</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-xl">map</span>
+</div>
+<div class="mt-space-md flex items-center justify-around">
+<!-- Dhaka -->
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-headline-sm text-headline-sm">
+              64%
+            </div>
+<span class="font-label-sm text-label-sm text-on-surface font-medium mt-1">Dhaka</span>
+<span class="font-body-sm text-body-sm text-secondary">2,188 users</span>
+</div>
+<!-- Chittagong -->
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center text-on-primary-container font-headline-sm text-headline-sm">
+              21%
+            </div>
+<span class="font-label-sm text-label-sm text-on-surface font-medium mt-1">Chittagong</span>
+<span class="font-body-sm text-body-sm text-secondary">718 users</span>
+</div>
+<!-- Sylhet -->
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-secondary font-headline-sm text-headline-sm">
+              15%
+            </div>
+<span class="font-label-sm text-label-sm text-on-surface font-medium mt-1">Others</span>
+<span class="font-body-sm text-body-sm text-secondary">514 users</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary">Dhaka Metro same-day eligible: 78%</span>
+<button class="font-label-sm text-label-sm text-primary hover:underline" type="button">Configure Zones</button>
+</div>
+</div>
+<!-- Quick Segment Campaign Card -->
+<div class="bg-primary-fixed rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex flex-col gap-space-xs z-10">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container font-semibold">SMS &amp; WhatsApp Marketing</span>
+<h3 class="font-headline-md text-headline-md text-on-primary-fixed">Re-engage 840 Repeat Buyers</h3>
+<p class="font-body-sm text-body-sm text-on-primary-container">
+            Launch an exclusive 15% VIP festive voucher for previous customers in Dhaka &amp; Chittagong with zero COD refusal history.
+          </p>
+</div>
+<div class="mt-space-md z-10 flex items-center gap-space-sm">
+<button class="h-9 px-space-md bg-on-primary-container text-on-primary rounded-lg font-label-md text-label-md hover:brightness-110 transition-all flex items-center gap-1 shadow-sm" type="button">
+<span class="material-symbols-outlined text-sm">campaign</span>
+<span>Broadcast Offer</span>
+</button>
+<button class="h-9 px-space-sm bg-surface-container-lowest/60 text-on-primary-fixed rounded-lg font-label-md text-label-md hover:bg-surface-container-lowest transition-colors" type="button">
+            Preview
+          </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+    // Tab pill selection behavior
+    const pills = document.querySelectorAll('#segmentPills button');
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => {
+          p.classList.remove('bg-primary-container', 'text-on-primary-container');
+          p.classList.add('bg-surface-container-low', 'text-secondary');
+        });
+        pill.classList.remove('bg-surface-container-low', 'text-secondary');
+        pill.classList.add('bg-primary-container', 'text-on-primary-container');
+      });
+    });
+  </script>
+</div></main></div></body></html>

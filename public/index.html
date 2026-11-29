@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ofio — Commerce Profit &amp; Cash Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "error": "#ba1a1a",
+            "inverse-primary": "#ffb68a",
+            "on-primary-container": "#6e3a15",
+            "secondary": "#575e70",
+            "surface-tint": "#895029",
+            "surface": "#f9f9f9",
+            "surface-container-highest": "#e2e2e2",
+            "on-background": "#1a1c1c",
+            "on-surface": "#1a1c1c",
+            "primary": "#895029",
+            "background": "#f9f9f9",
+            "primary-container": "#f0a678",
+            "surface-container-low": "#f3f3f3",
+            "primary-fixed": "#ffdbc8",
+            "on-primary": "#ffffff",
+            "outline": "#85746a",
+            "on-surface-variant": "#52443c",
+            "surface-container": "#eeeeee",
+            "tertiary-container": "#b4b7bb",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#e8e8e8",
+            "outline-variant": "#d7c2b7"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+      body { overscroll-behavior: none; }
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #d7c2b7; border-radius: 9999px; }
+
+    html.dark body { background: #141517; color: #f1f1f2; }
+    html.dark .bg-surface { background-color: #141517 !important; }
+    html.dark .bg-surface-container-lowest { background-color: #1c1e22 !important; }
+    html.dark .bg-surface-container-low { background-color: #25282e !important; }
+    html.dark .bg-surface-container { background-color: #2d3138 !important; }
+    html.dark .bg-surface-container-high { background-color: #363b44 !important; }
+    html.dark .text-on-surface, html.dark .text-on-surface-variant { color: #f1f1f2 !important; }
+    html.dark .text-secondary { color: #a3aab8 !important; }
+    html.dark .border-surface-container, html.dark .border-surface-container-high { border-color: #30343d !important; }
+    html.dark .divide-surface-container-low > :not([hidden]) ~ :not([hidden]) { border-color: #2a2d34 !important; }
+    html.dark select, html.dark input, html.dark textarea { color: #f1f1f2; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased text-[14px] leading-[20px]">
+
+  <!-- Fixed Top Header -->
+  <header class="fixed top-0 left-0 right-0 z-40 h-16 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-surface-container/60">
+    <div class="h-full px-4 lg:px-8 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 lg:gap-5">
+        <button onclick="toggleMobileSidebar()" class="lg:hidden w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary hover:text-on-surface" type="button" aria-label="Toggle menu">
+          <span class="material-symbols-outlined text-lg">menu</span>
+        </button>
+        <div class="flex items-center gap-2 cursor-pointer" onclick="switchView('overview')">
+          <div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container font-semibold text-base">O</div>
+          <span class="font-semibold text-[20px] tracking-tight text-on-surface">Ofio</span>
+        </div>
+        <div class="hidden md:flex items-center gap-1.5 bg-surface-container-low px-3 py-1.5 rounded-lg text-[12px] font-medium text-on-surface">
+          <span class="material-symbols-outlined text-secondary text-sm">table_view</span>
+          <span id="header-sheet-name" class="max-w-[190px] truncate">Google Sheet Live</span>
+        </div>
+      </div>
+
+      <div class="flex-1 max-w-md hidden sm:block">
+        <div class="relative flex items-center w-full">
+          <span class="material-symbols-outlined absolute left-3 text-secondary text-base pointer-events-none">search</span>
+          <input id="global-search" oninput="onGlobalSearch(this.value)" class="w-full h-10 pl-9 pr-3 bg-surface-container-low rounded-lg text-[12px] text-on-surface placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-primary/25 focus:bg-surface-container-lowest transition-all" placeholder="Search SKUs, orders, buyers, expenses (⌘K)..." type="text" />
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openModal('sale')" class="hidden sm:inline-flex items-center gap-1 bg-primary text-on-primary px-3 py-2 rounded-lg text-[12px] font-medium hover:opacity-90 transition-opacity" type="button">
+          <span class="material-symbols-outlined text-sm">add</span>
+          <span>Add Sale</span>
+        </button>
+        <button onclick="openModal('withdrawal')" class="hidden md:inline-flex items-center gap-1 bg-surface-container-low hover:bg-surface-container text-on-surface px-3 py-2 rounded-lg text-[12px] font-medium transition-colors" type="button">
+          <span class="material-symbols-outlined text-sm">payments</span>
+          <span>Withdraw</span>
+        </button>
+        <button onclick="openModal('expense')" class="hidden md:inline-flex items-center gap-1 bg-surface-container-low hover:bg-surface-container text-on-surface px-3 py-2 rounded-lg text-[12px] font-medium transition-colors" type="button">
+          <span class="material-symbols-outlined text-sm">receipt_long</span>
+          <span>Expense</span>
+        </button>
+        <button onclick="toggleDarkMode()" aria-label="Toggle color mode" class="w-9 h-9 flex items-center justify-center rounded-lg bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface transition-colors" type="button">
+          <span id="dark-mode-icon" class="material-symbols-outlined text-lg">light_mode</span>
+        </button>
+        <div class="relative">
+          <button onclick="toggleNotifications()" aria-label="Alerts" class="relative w-9 h-9 flex items-center justify-center rounded-lg bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface transition-colors" type="button">
+            <span class="material-symbols-outlined text-lg">notifications</span>
+            <span id="notif-dot" class="hidden absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span>
+          </button>
+          <div id="notif-popover" class="hidden absolute right-0 mt-2 w-80 bg-surface-container-lowest rounded-xl shadow-lg border border-surface-container-high p-3 z-50">
+            <div class="flex items-center justify-between pb-2 mb-2 border-b border-surface-container">
+              <span class="text-[12px] font-semibold uppercase tracking-wider text-secondary">Operational Alerts</span>
+              <span id="notif-count-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-surface-container">0</span>
+            </div>
+            <div id="notif-list" class="flex flex-col gap-2 max-h-64 overflow-y-auto text-[12px]"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 bg-black/30 z-30 lg:hidden"></div>
+
+  <!-- Left Sidebar -->
+  <aside id="sidebar" class="fixed left-0 top-16 bottom-0 w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-r border-surface-container/60 z-30 flex flex-col justify-between py-6 overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+    <div class="px-4 flex flex-col gap-4">
+      <div class="px-3">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-secondary">Commerce Suite</span>
+      </div>
+      <nav id="sidebar-nav" class="flex flex-col gap-1">
+        <button data-view="overview" onclick="switchView('overview')" class="nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors bg-primary-container text-on-primary-container font-semibold" type="button">
+          <span class="material-symbols-outlined text-lg">dashboard</span>
+          <span>Overview</span>
+        </button>
+        <button data-view="orders" onclick="switchView('orders')" class="nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-low" type="button">
+          <span class="material-symbols-outlined text-lg">shopping_cart</span>
+          <span>Orders</span>
+          <span id="nav-badge-orders" class="ml-auto text-[11px] font-semibold px-2 py-0.5 rounded-full bg-surface-container text-secondary">0</span>
+        </button>
+        <button data-view="products" onclick="switchView('products')" class="nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-low" type="button">
+          <span class="material-symbols-outlined text-lg">inventory_2</span>
+          <span>Products &amp; Stock</span>
+          <span id="nav-badge-stock" class="hidden ml-auto text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">0</span>
+        </button>
+        <button data-view="cashflow" onclick="switchView('cashflow')" class="nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-low" type="button">
+          <span class="material-symbols-outlined text-lg">account_balance_wallet</span>
+          <span>Cash &amp; Courier</span>
+        </button>
+        <button data-view="partners" onclick="switchView('partners')" class="nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-low" type="button">
+          <span class="material-symbols-outlined text-lg">handshake</span>
+          <span>Partners &amp; Capital</span>
+        </button>
+        <button data-view="rmb" onclick="switchView('rmb')" class="nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-low" type="button">
+          <span class="material-symbols-outlined text-lg">currency_yuan</span>
+          <span>RMB Wallet</span>
+        </button>
+        <button data-view="analytics" onclick="switchView('analytics')" class="nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-low" type="button">
+          <span class="material-symbols-outlined text-lg">monitoring</span>
+          <span>Analytics &amp; Ads</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="px-4 flex flex-col gap-2 mt-4">
+      <div class="px-3">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-secondary">Preferences</span>
+      </div>
+      <nav class="flex flex-col gap-1">
+        <button data-view="settings" onclick="switchView('settings')" class="nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-low" type="button">
+          <span class="material-symbols-outlined text-lg">settings</span>
+          <span>Settings &amp; FX Rates</span>
+        </button>
+        <button onclick="syncSheetAndRefresh()" class="w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-low" type="button">
+          <span class="material-symbols-outlined text-lg">sync</span>
+          <span>Sync Schema &amp; Calc</span>
+        </button>
+      </nav>
+      <div class="mt-2 mx-1 p-3 rounded-xl bg-surface-container-low text-[11px] text-secondary">
+        <div class="font-semibold text-on-surface mb-0.5">Sheets Source of Truth</div>
+        <div>Every order, withdrawal, RMB buy &amp; partner entry writes to your Sheet.</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="lg:pl-64 pt-16 min-h-screen">
+    <main class="max-w-7xl mx-auto px-4 lg:px-8 py-6">
+      <div id="loading-banner" class="flex items-center justify-center py-20">
+        <div class="flex flex-col items-center gap-3 text-secondary">
+          <div class="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin"></div>
+          <span class="text-[13px] font-medium">Loading live data from Google Sheets...</span>
+        </div>
+      </div>
+
+      <div id="error-banner" class="hidden mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined">error</span>
+          <span id="error-banner-msg" class="text-[13px]">Unable to load sheet data.</span>
+        </div>
+        <button onclick="loadDashboard()" class="px-3 py-1.5 rounded-lg bg-red-700 text-white text-[12px] font-medium" type="button">Retry</button>
+      </div>
+
+      <div id="app-content" class="hidden flex-col gap-6">
+
+        <!-- VIEW 1: OVERVIEW -->
+        <div id="view-overview" class="view-section flex flex-col gap-6">
+          <section class="flex flex-wrap items-center justify-between gap-4 bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-surface-container/50">
+            <div class="flex flex-wrap items-center gap-4">
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <span class="text-[16px] font-semibold text-on-surface">Ofio Operations</span>
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Live Sheet
+                  </span>
+                </div>
+                <span class="text-[12px] text-secondary">Base: BDT (৳) • Auto FX &amp; RMB Avg Rate</span>
+              </div>
+
+              <div class="flex items-center bg-surface-container-low rounded-lg px-2.5 h-9">
+                <span class="material-symbols-outlined text-secondary text-sm mr-1.5">calendar_today</span>
+                <select id="filter-date-range" onchange="onDateRangeChange()" class="bg-transparent text-[12px] font-medium text-on-surface focus:outline-none cursor-pointer">
+                  <option value="all">All Time</option>
+                  <option value="30d">Last 30 Days</option>
+                  <option value="7d">Last 7 Days</option>
+                  <option value="this_month">This Month</option>
+                  <option value="custom">Custom Range</option>
+                </select>
+              </div>
+
+              <div id="custom-date-inputs" class="hidden items-center gap-1.5">
+                <input id="filter-start-date" type="date" onchange="loadDashboard()" class="h-9 px-2 rounded-lg bg-surface-container-low text-[12px] focus:outline-none" />
+                <span class="text-secondary text-xs">to</span>
+                <input id="filter-end-date" type="date" onchange="loadDashboard()" class="h-9 px-2 rounded-lg bg-surface-container-low text-[12px] focus:outline-none" />
+              </div>
+
+              <div class="flex items-center bg-surface-container-low rounded-lg px-2.5 h-9">
+                <span class="material-symbols-outlined text-secondary text-sm mr-1.5">category</span>
+                <select id="filter-category" onchange="loadDashboard()" class="bg-transparent text-[12px] font-medium text-on-surface focus:outline-none cursor-pointer">
+                  <option value="all">All Collections</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 ml-auto">
+              <div class="hidden sm:flex items-center gap-1 text-secondary text-[12px] mr-1">
+                <span class="material-symbols-outlined text-sm">schedule</span>
+                <span id="last-updated-label">Synced just now</span>
+              </div>
+              <button onclick="loadDashboard()" aria-label="Refresh dashboard" class="w-9 h-9 rounded-lg bg-surface-container-low hover:bg-surface-container text-secondary hover:text-on-surface flex items-center justify-center transition-colors" type="button">
+                <span id="refresh-icon" class="material-symbols-outlined text-base">refresh</span>
+              </button>
+              <button onclick="exportReportCsv()" class="flex items-center gap-1.5 bg-primary text-on-primary px-4 h-9 rounded-lg text-[12px] font-medium hover:opacity-90 transition-opacity" type="button">
+                <span class="material-symbols-outlined text-base">file_download</span>
+                <span>Export Report</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Live Wallets Strip (Cash on Hand, bKash, RMB Wallet, Courier COD) -->
+          <section id="wallets-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></section>
+
+          <!-- Six KPI Metrics Grid -->
+          <section id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4"></section>
+
+          <!-- Charts Row -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-surface-container/50 flex flex-col justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h2 class="text-[16px] font-semibold text-on-surface">Weekly Profit Trend</h2>
+                  <p class="text-[12px] text-secondary">Net revenue minus COGS, ads, and operating expenses</p>
+                </div>
+                <div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-lg">
+                  <button id="trend-btn-profit" onclick="setTrendMetric('profit')" class="px-2.5 py-1 rounded text-[11px] font-semibold bg-surface-container-lowest text-on-surface shadow-sm" type="button">Net Profit</button>
+                  <button id="trend-btn-revenue" onclick="setTrendMetric('revenue')" class="px-2.5 py-1 rounded text-[11px] font-semibold text-secondary" type="button">Revenue</button>
+                </div>
+              </div>
+              <div id="weekly-chart-container" class="relative w-full h-56 flex items-center justify-center"></div>
+              <div id="weekly-chart-labels" class="grid gap-1 text-center text-secondary text-[11px] pt-2"></div>
+            </div>
+
+            <div class="lg:col-span-5 bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-surface-container/50 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-2">
+                <div>
+                  <h2 class="text-[16px] font-semibold text-on-surface">Expense Split</h2>
+                  <p id="expense-split-subtitle" class="text-[12px] text-secondary">Breakdown of total spend</p>
+                </div>
+                <span class="text-[11px] font-semibold text-secondary bg-surface-container px-2 py-0.5 rounded">Live</span>
+              </div>
+              <div class="flex flex-col sm:flex-row items-center gap-6 my-auto py-2">
+                <div id="donut-chart-container" class="relative w-40 h-40 flex-shrink-0 flex items-center justify-center"></div>
+                <div id="donut-legend" class="flex flex-col gap-2.5 w-full"></div>
+              </div>
+              <div class="mt-2 bg-surface-container-low px-4 py-2 rounded-lg flex items-center justify-between">
+                <span class="text-[12px] text-secondary">Delivery settlement ratio</span>
+                <span id="settlement-ratio-label" class="text-[12px] font-semibold text-emerald-700">—</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Product Performance Table -->
+          <section class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container/50 p-6 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h2 class="text-[16px] font-semibold text-on-surface">Product Performance</h2>
+                <p class="text-[12px] text-secondary">Live stock (with Opening Stock), selling price, colors, jack types &amp; profit</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="relative">
+                  <span class="material-symbols-outlined absolute left-3 top-2.5 text-secondary text-sm">search</span>
+                  <input id="sku-search" oninput="onProductFilterChange()" class="h-9 pl-9 pr-3 rounded-lg bg-surface-container-low text-[12px] text-on-surface placeholder:text-secondary focus:bg-surface-container-lowest focus:outline-none w-56" placeholder="Search SKU, product, color..." type="text" />
+                </div>
+                <select id="sku-status-filter" onchange="onProductFilterChange()" class="h-9 px-3 rounded-lg bg-surface-container-low text-[12px] font-medium text-on-surface focus:outline-none cursor-pointer">
+                  <option value="all">Status: All</option>
+                  <option value="Healthy">Healthy</option>
+                  <option value="Low Stock">Low Stock</option>
+                  <option value="Out of Stock">Out of Stock</option>
+                  <option value="Losing Money">Losing Money</option>
+                </select>
+                <select id="sku-sort" onchange="onProductFilterChange()" class="h-9 px-3 rounded-lg bg-surface-container-low text-[12px] font-medium text-on-surface focus:outline-none cursor-pointer">
+                  <option value="profit_desc">Sort: Profit High-Low</option>
+                  <option value="margin_desc">Sort: Margin % High-Low</option>
+                  <option value="stock_asc">Sort: Stock Low-High</option>
+                  <option value="sales_desc">Sort: Revenue High-Low</option>
+                  <option value="sku_asc">Sort: SKU A-Z</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead>
+                  <tr class="bg-surface-container-low text-secondary text-[11px] font-semibold uppercase tracking-wider">
+                    <th class="py-2.5 px-4 rounded-l-lg">Product Details</th>
+                    <th class="py-2.5 px-4">SKU / Variants</th>
+                    <th class="py-2.5 px-4 text-center">Stock</th>
+                    <th class="py-2.5 px-4 text-right">Sell Price</th>
+                    <th class="py-2.5 px-4 text-right">Net Profit (৳)</th>
+                    <th class="py-2.5 px-4 text-right">Margin %</th>
+                    <th class="py-2.5 px-4 rounded-r-lg text-center">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="product-perf-tbody" class="divide-y divide-surface-container-low text-[14px]"></tbody>
+              </table>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pt-1 text-[12px] text-secondary">
+              <span id="product-perf-count">Showing 0 products</span>
+              <div id="product-perf-pagination" class="flex items-center gap-1"></div>
+            </div>
+          </section>
+
+          <!-- Deep-Dive Financial Tabs -->
+          <section class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container/50 p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-surface-container-high pb-3">
+              <div class="flex flex-wrap items-center gap-2" id="financial-tabs">
+                <button class="fin-tab-btn px-4 py-2 rounded-lg text-[12px] font-medium bg-primary-container text-on-primary-container transition-colors" onclick="switchFinTab('cashflow', this)" type="button">
+                  Cash Flow &amp; Courier
+                </button>
+                <button class="fin-tab-btn px-4 py-2 rounded-lg text-[12px] font-medium bg-surface-container-low text-secondary hover:text-on-surface transition-colors" onclick="switchFinTab('expenses', this)" type="button">
+                  Operational Expenses
+                </button>
+                <button class="fin-tab-btn px-4 py-2 rounded-lg text-[12px] font-medium bg-surface-container-low text-secondary hover:text-on-surface transition-colors" onclick="switchFinTab('marketing', this)" type="button">
+                  Marketing Attribution
+                </button>
+              </div>
+              <div id="fin-tab-summary-note" class="text-secondary text-[12px]"></div>
+            </div>
+
+            <div id="fin-pane-cashflow" class="fin-pane flex flex-col gap-4"></div>
+            <div id="fin-pane-expenses" class="fin-pane hidden flex-col gap-4"></div>
+            <div id="fin-pane-marketing" class="fin-pane hidden flex-col gap-4"></div>
+          </section>
+        </div>
+
+        <!-- VIEW 2: ORDERS & FULFILLMENT -->
+        <div id="view-orders" class="view-section hidden flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-secondary">Logistics &amp; Fulfillment</span>
+              <h1 class="text-[28px] font-semibold tracking-tight text-on-surface">Orders &amp; Fulfillment</h1>
+              <p class="text-[13px] text-secondary">Auto Order IDs, color/jack variants, editable price &amp; courier charge, locked Due, color-coded notes, and refunds.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="exportOrdersCsv()" class="px-3.5 py-2 rounded-lg bg-surface-container-lowest border border-surface-container-high text-[12px] font-medium hover:bg-surface-container-low" type="button">Export Orders CSV</button>
+              <button onclick="openModal('sale')" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[12px] font-medium hover:opacity-90" type="button">+ Create Order</button>
+            </div>
+          </div>
+          <section id="orders-kpi-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></section>
+          <section class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container/50 p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-1.5" id="orders-status-tabs">
+                <button onclick="setOrdersStatusFilter('all', this)" class="ord-status-btn px-3 py-1.5 rounded-lg text-[12px] font-semibold bg-primary-container text-on-primary-container" type="button">All</button>
+                <button onclick="setOrdersStatusFilter('Delivered', this)" class="ord-status-btn px-3 py-1.5 rounded-lg text-[12px] font-medium bg-surface-container-low text-secondary" type="button">Delivered</button>
+                <button onclick="setOrdersStatusFilter('Pending', this)" class="ord-status-btn px-3 py-1.5 rounded-lg text-[12px] font-medium bg-surface-container-low text-secondary" type="button">Pending</button>
+                <button onclick="setOrdersStatusFilter('Returned', this)" class="ord-status-btn px-3 py-1.5 rounded-lg text-[12px] font-medium bg-surface-container-low text-secondary" type="button">Returned</button>
+                <button onclick="setOrdersStatusFilter('Refunded', this)" class="ord-status-btn px-3 py-1.5 rounded-lg text-[12px] font-medium bg-surface-container-low text-secondary" type="button">Refunded</button>
+              </div>
+              <input id="orders-search" oninput="renderOrdersView()" class="h-9 px-3 rounded-lg bg-surface-container-low text-[12px] w-64 focus:outline-none" placeholder="Search Order ID, buyer, phone, note..." type="text" />
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead>
+                  <tr class="bg-surface-container-low text-secondary text-[11px] font-semibold uppercase tracking-wider">
+                    <th class="py-2.5 px-3 rounded-l-lg">Order &amp; Date</th>
+                    <th class="py-2.5 px-3">Product &amp; Variant</th>
+                    <th class="py-2.5 px-3">Buyer</th>
+                    <th class="py-2.5 px-3 text-right">Total / Courier</th>
+                    <th class="py-2.5 px-3 text-right">Adv / Due</th>
+                    <th class="py-2.5 px-3">Note</th>
+                    <th class="py-2.5 px-3 text-center">Status</th>
+                    <th class="py-2.5 px-3 rounded-r-lg text-center">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-tbody" class="divide-y divide-surface-container-low text-[13px]"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- VIEW 3: PRODUCTS & INVENTORY -->
+        <div id="view-products" class="view-section hidden flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-secondary">Catalog Management</span>
+              <h1 class="text-[28px] font-semibold tracking-tight text-on-surface">Product Catalog &amp; Inventory</h1>
+              <p class="text-[13px] text-secondary">Opening stock, available colors, headphone jack types, selling prices, and RMB purchase batches.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openModal('purchase')" class="px-3.5 py-2 rounded-lg bg-surface-container-lowest border border-surface-container-high text-[12px] font-medium hover:bg-surface-container-low" type="button">+ Log Purchase Batch</button>
+              <button onclick="openModal('product')" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[12px] font-medium hover:opacity-90" type="button">+ Add New Product</button>
+            </div>
+          </div>
+          <section id="products-kpi-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></section>
+          <section class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container/50 p-6 flex flex-col gap-4">
+            <h2 class="text-[16px] font-semibold">SKU Stock &amp; Variant Ledger</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead>
+                  <tr class="bg-surface-container-low text-secondary text-[11px] font-semibold uppercase tracking-wider">
+                    <th class="py-2.5 px-3 rounded-l-lg">SKU / Product</th>
+                    <th class="py-2.5 px-3">Colors / Jack</th>
+                    <th class="py-2.5 px-3 text-right">Sell Price</th>
+                    <th class="py-2.5 px-3 text-right">Landed Cost</th>
+                    <th class="py-2.5 px-3 text-center">Opening + Pur</th>
+                    <th class="py-2.5 px-3 text-center">Sold</th>
+                    <th class="py-2.5 px-3 text-center">Stock</th>
+                    <th class="py-2.5 px-3 rounded-r-lg text-center">Status / Edit</th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-tbody" class="divide-y divide-surface-container-low text-[13px]"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container/50 p-6 flex flex-col gap-4">
+            <h2 class="text-[16px] font-semibold">Recent Purchase Batches (Purchases Tab)</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead>
+                  <tr class="bg-surface-container-low text-secondary text-[11px] font-semibold uppercase tracking-wider">
+                    <th class="py-2.5 px-3 rounded-l-lg">Date</th>
+                    <th class="py-2.5 px-3">SKU</th>
+                    <th class="py-2.5 px-3 text-center">Qty</th>
+                    <th class="py-2.5 px-3 text-right">Buying</th>
+                    <th class="py-2.5 px-3 text-center">Currency</th>
+                    <th class="py-2.5 px-3 text-right">Shipping + Courier</th>
+                    <th class="py-2.5 px-3 text-right">Total BDT</th>
+                    <th class="py-2.5 px-3 rounded-r-lg text-right">Landed/Unit</th>
+                  </tr>
+                </thead>
+                <tbody id="purchases-tbody" class="divide-y divide-surface-container-low text-[13px]"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- VIEW 4: CASH & COURIER -->
+        <div id="view-cashflow" class="view-section hidden flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-secondary">Treasury &amp; Payables</span>
+              <h1 class="text-[28px] font-semibold tracking-tight text-on-surface">Cash Flow, Courier &amp; Withdrawals</h1>
+              <p class="text-[13px] text-secondary">Live Cash on Hand, bKash Balance, Courier withdrawals, SteadFast settlements, and Expenses.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openModal('withdrawal')" class="px-3.5 py-2 rounded-lg bg-surface-container-lowest border border-surface-container-high text-[12px] font-medium hover:bg-surface-container-low" type="button">+ Record Withdrawal</button>
+              <button onclick="openModal('expense')" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[12px] font-medium hover:opacity-90" type="button">+ Add Expense</button>
+            </div>
+          </div>
+          <div id="cashflow-full-content" class="flex flex-col gap-6"></div>
+        </div>
+
+        <!-- VIEW 5: PARTNERS & CAPITAL -->
+        <div id="view-partners" class="view-section hidden flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-secondary">Equity &amp; Profit Sharing</span>
+              <h1 class="text-[28px] font-semibold tracking-tight text-on-surface">Partners &amp; Investment</h1>
+              <p class="text-[13px] text-secondary">Track invested capital, dynamic Ownership %, Profit Share, Partner Withdrawals, and New Investor payout routing.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openModal('withdrawal', 'Partner Withdrawal')" class="px-3.5 py-2 rounded-lg bg-surface-container-lowest border border-surface-container-high text-[12px] font-medium hover:bg-surface-container-low" type="button">+ Partner Withdrawal</button>
+              <button onclick="openModal('partner')" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[12px] font-medium hover:opacity-90" type="button">+ Add Investment</button>
+            </div>
+          </div>
+          <div id="partners-full-content" class="flex flex-col gap-6"></div>
+        </div>
+
+        <!-- VIEW 6: RMB WALLET -->
+        <div id="view-rmb" class="view-section hidden flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-secondary">Foreign Currency Treasury</span>
+              <h1 class="text-[28px] font-semibold tracking-tight text-on-surface">RMB Wallet &amp; Average Rate</h1>
+              <p class="text-[13px] text-secondary">Track RMB bought at multiple rates with automatic Weighted Average Rate, and auto-deduct when buying products in RMB.</p>
+            </div>
+            <button onclick="openModal('rmb')" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[12px] font-medium hover:opacity-90" type="button">+ Buy / Sell RMB</button>
+          </div>
+          <div id="rmb-full-content" class="flex flex-col gap-6"></div>
+        </div>
+
+        <!-- VIEW 7: ANALYTICS & ADS -->
+        <div id="view-analytics" class="view-section hidden flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-secondary">Analytics Suite</span>
+              <h1 class="text-[28px] font-semibold tracking-tight text-on-surface">Analytics &amp; Marketing ROAS</h1>
+              <p class="text-[13px] text-secondary">Ad spend attribution, CAC, break-even analysis, and SKU profit efficiency.</p>
+            </div>
+            <button onclick="openModal('marketing')" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[12px] font-medium hover:opacity-90" type="button">+ Log Ad Spend</button>
+          </div>
+          <div id="analytics-full-content" class="flex flex-col gap-6"></div>
+        </div>
+
+        <!-- VIEW 8: SETTINGS & FX RATES -->
+        <div id="view-settings" class="view-section hidden flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-secondary">Workbook Configuration</span>
+              <h1 class="text-[28px] font-semibold tracking-tight text-on-surface">Settings, Opening Balances &amp; FX</h1>
+              <p class="text-[13px] text-secondary">Configure Opening Cash, Opening bKash, Opening RMB, low-stock alerts, and daily FX rates.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="confirmImportJulyData()" class="px-3.5 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[12px] font-medium hover:bg-emerald-100" type="button">Import July Data</button>
+              <button onclick="confirmClearAllData()" class="px-3.5 py-2 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[12px] font-medium hover:bg-red-100" type="button">Clear All Data</button>
+              <button onclick="syncSheetAndRefresh()" class="px-3.5 py-2 rounded-lg bg-surface-container-lowest border border-surface-container-high text-[12px] font-medium hover:bg-surface-container-low" type="button">Sync Schema &amp; Calc</button>
+              <button onclick="openModal('fxrate')" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[12px] font-medium hover:opacity-90" type="button">+ Add FX Rate</button>
+            </div>
+          </div>
+          <div id="settings-full-content" class="grid grid-cols-1 lg:grid-cols-12 gap-6"></div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Interactive Modal Overlay -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
+    <div class="bg-surface-container-lowest rounded-2xl shadow-xl w-full max-w-xl max-h-[92vh] overflow-y-auto p-6 border border-surface-container-high">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-surface-container">
+        <h3 id="modal-title" class="text-[16px] font-semibold text-on-surface">Modal</h3>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-surface-container-low text-secondary hover:text-on-surface flex items-center justify-center" type="button">
+          <span class="material-symbols-outlined text-base">close</span>
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg bg-[#1a1c1c] text-white text-[13px] font-medium flex items-center gap-2">
+    <span class="material-symbols-outlined text-base text-emerald-400">check_circle</span>
+    <span id="toast-msg">Saved</span>
+  </div>
+
+  <script>
+    var STATE = {
+      data: null,
+      view: 'overview',
+      trendMetric: 'profit',
+      finTab: 'cashflow',
+      ordersStatusFilter: 'all',
+      productPage: 1,
+      productPageSize: 8
+    };
+
+    var CURRENCY_FMT = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+    var DECIMAL_FMT = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      loadDashboard();
+      document.addEventListener('keydown', function(e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          var el = document.getElementById('global-search');
+          if (el) el.focus();
+        }
+        if (e.key === 'Escape') closeModal();
+      });
+    });
+
+    function getCurrentFilters() {
+      var dateEl = document.getElementById('filter-date-range');
+      var catEl = document.getElementById('filter-category');
+      var sEl = document.getElementById('filter-start-date');
+      var eEl = document.getElementById('filter-end-date');
+      return {
+        dateRange: dateEl ? dateEl.value : 'all',
+        category: catEl ? catEl.value : 'all',
+        startDate: sEl ? sEl.value : '',
+        endDate: eEl ? eEl.value : ''
+      };
+    }
+
+    function onDateRangeChange() {
+      var val = document.getElementById('filter-date-range').value;
+      var box = document.getElementById('custom-date-inputs');
+      if (val === 'custom') {
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+      } else {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+        loadDashboard();
+      }
+    }
+
+    function callSheetApi(fnName, args, onSuccess, onFailure) {
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        var runner = google.script.run
+          .withSuccessHandler(onSuccess)
+          .withFailureHandler(onFailure || function(err) { showError(err && err.message ? err.message : String(err)); });
+        runner[fnName].apply(runner, args || []);
+        return;
+      }
+
+      fetch('/api/sheets', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fn: fnName, args: args || [] })
+      })
+        .then(function(resp) { return resp.json(); })
+        .then(function(json) {
+          if (!json || !json.ok) {
+            throw new Error((json && json.error) || 'Failed to reach Google Sheets API');
+          }
+          onSuccess(json.result);
+        })
+        .catch(function(err) {
+          if (onFailure) onFailure(err);
+          else showError(err && err.message ? err.message : String(err));
+        });
+    }
+
+    function loadDashboard() {
+      var refreshIcon = document.getElementById('refresh-icon');
+      if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
+      callSheetApi('getDashboardData', [getCurrentFilters()],
+        function(payload) {
+          if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+          onDashboardLoaded(payload);
+        },
+        function(err) {
+          if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+          document.getElementById('loading-banner').classList.add('hidden');
+          showError(err && err.message ? err.message : String(err));
+        }
+      );
+    }
+
+    function onDashboardLoaded(payload) {
+      STATE.data = payload;
+      document.getElementById('loading-banner').classList.add('hidden');
+      document.getElementById('error-banner').classList.add('hidden');
+      var app = document.getElementById('app-content');
+      app.classList.remove('hidden');
+      app.classList.add('flex');
+
+      document.getElementById('header-sheet-name').textContent = payload.meta.spreadsheetName || 'Google Sheet Live';
+      document.getElementById('last-updated-label').textContent = 'Synced ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      populateCategoryDropdown(payload.categories || []);
+      renderAlertsPopover(payload);
+      renderSidebarBadges(payload);
+      renderOverview();
+      renderOrdersView();
+      renderProductsView();
+      renderCashflowView();
+      renderPartnersView();
+      renderRmbView();
+      renderAnalyticsView();
+      renderSettingsView();
+    }
+
+    function showError(msg) {
+      var banner = document.getElementById('error-banner');
+      document.getElementById('error-banner-msg').textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    function populateCategoryDropdown(categories) {
+      var sel = document.getElementById('filter-category');
+      var current = sel.value || 'all';
+      var html = '<option value="all">All Collections (' + (STATE.data.products ? STATE.data.products.length : 0) + ' SKUs)</option>';
+      for (var i = 0; i < categories.length; i++) {
+        html += '<option value="' + esc(categories[i]) + '">' + esc(categories[i]) + '</option>';
+      }
+      sel.innerHTML = html;
+      sel.value = current;
+      if (!sel.value) sel.value = 'all';
+    }
+
+    function renderSidebarBadges(data) {
+      document.getElementById('nav-badge-orders').textContent = data.kpis.totalOrders || 0;
+      var lowTotal = (data.kpis.lowStockCount || 0) + (data.kpis.outOfStockCount || 0);
+      var stockBadge = document.getElementById('nav-badge-stock');
+      if (lowTotal > 0) {
+        stockBadge.textContent = lowTotal;
+        stockBadge.classList.remove('hidden');
+      } else {
+        stockBadge.classList.add('hidden');
+      }
+    }
+
+    function renderAlertsPopover(data) {
+      var alerts = [];
+      (data.products || []).forEach(function(p) {
+        if (p.healthStatus === 'Losing Money') {
+          alerts.push({ type: 'error', text: p.sku + ' losing ' + fmtBdt(Math.abs(p.profit)) });
+        } else if (p.healthStatus === 'Out of Stock') {
+          alerts.push({ type: 'error', text: p.sku + ' Out of Stock (0 left)' });
+        } else if (p.healthStatus === 'Low Stock') {
+          alerts.push({ type: 'warn', text: p.sku + ' Low Stock (' + p.stock + ' left)' });
+        }
+      });
+      if (data.kpis.pendingCod > 0) {
+        alerts.push({ type: 'warn', text: 'Pending SteadFast COD: ' + fmtBdt(data.kpis.pendingCod) });
+      }
+      document.getElementById('notif-count-badge').textContent = alerts.length;
+      var dot = document.getElementById('notif-dot');
+      if (alerts.length > 0) dot.classList.remove('hidden');
+      else dot.classList.add('hidden');
+
+      var list = document.getElementById('notif-list');
+      if (!alerts.length) {
+        list.innerHTML = '<div class="py-3 text-center text-secondary">All SKUs &amp; settlements healthy.</div>';
+        return;
+      }
+      list.innerHTML = alerts.map(function(a) {
+        var cls = a.type === 'error' ? 'bg-red-50 text-red-800' : 'bg-amber-50 text-amber-800';
+        return '<div class="px-2.5 py-2 rounded-lg ' + cls + '">' + esc(a.text) + '</div>';
+      }).join('');
+    }
+
+    /* ---------------- OVERVIEW RENDERING ---------------- */
+    function renderOverview() {
+      var d = STATE.data;
+      var k = d.kpis;
+      var rmb = d.rmbWallet || {};
+
+      document.getElementById('wallets-strip').innerHTML =
+        summaryMiniCard('Cash on Hand', fmtBdt(k.cashOnHand), 'Opening ' + fmtBdt(d.treasury.openingCash) + ' + Cash/Withdrawals', 'Cash') +
+        summaryMiniCard('bKash Balance', fmtBdt(k.bkashBalance), 'Opening ' + fmtBdt(d.treasury.openingBkash) + ' + Advances & bKash Sales', 'bKash') +
+        summaryMiniCard('RMB Wallet', DECIMAL_FMT.format(rmb.balanceRmb || 0) + ' RMB', 'Avg Rate: ৳' + (rmb.weightedAvgRate || 0).toFixed(2) + ' / RMB', 'RMB') +
+        summaryMiniCard('Courier Pending COD', fmtBdt(k.courierAvailableCod), 'Pending Orders + Unwithdrawn COD', 'Courier');
+
+      var trendRevs = (d.weeklyTrend || []).map(function(w) { return w.revenue; });
+      var trendProfs = (d.weeklyTrend || []).map(function(w) { return w.profit; });
+
+      var cards = [
+        {
+          title: 'Net Revenue',
+          value: fmtBdt(k.grossRevenue),
+          badge: k.deliveredOrders + ' delivered',
+          badgeClass: 'bg-emerald-50 text-emerald-700',
+          sub: k.totalRefunds > 0 ? ('Refunds -' + fmtCompact(k.totalRefunds)) : ('COGS ' + fmtCompact(k.cogs)),
+          spark: buildSparklineSvg(trendRevs, '#10B981')
+        },
+        {
+          title: 'Net Profit',
+          value: fmtBdt(k.netProfit),
+          badge: k.netMarginPct.toFixed(1) + '% margin',
+          badgeClass: k.netProfit >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700',
+          sub: 'After Ads & Ops',
+          spark: buildSparklineSvg(trendProfs, k.netProfit >= 0 ? '#10B981' : '#EF4444')
+        },
+        {
+          title: 'Settled Cash',
+          value: fmtBdt(k.settledCash),
+          badge: k.deliverySettlementRatioPct.toFixed(0) + '% ratio',
+          badgeClass: 'bg-emerald-50 text-emerald-700',
+          sub: 'SteadFast Payouts',
+          spark: ''
+        },
+        {
+          title: 'Pending Orders Due',
+          value: fmtBdt(k.pendingOrderValue),
+          badge: k.pendingOrders + ' pending',
+          badgeClass: 'bg-amber-50 text-amber-800',
+          sub: 'Due on Delivery',
+          spark: ''
+        },
+        {
+          title: 'Inventory Value',
+          value: fmtBdt(k.inventoryValue),
+          badge: k.totalActiveSkus + ' SKUs',
+          badgeClass: (k.lowStockCount + k.outOfStockCount) > 0 ? 'bg-amber-50 text-amber-800' : 'bg-surface-container text-secondary',
+          sub: (k.lowStockCount + k.outOfStockCount) + ' low/out stock',
+          spark: ''
+        },
+        {
+          title: 'Marketing • ROAS',
+          value: k.overallRoas > 0 ? k.overallRoas.toFixed(2) + 'x' : '—',
+          badge: fmtCompact(k.totalMarketing) + ' spend',
+          badgeClass: k.overallRoas >= 2 ? 'bg-emerald-50 text-emerald-700' : 'bg-surface-container text-secondary',
+          sub: 'CAC ' + (k.overallCac > 0 ? fmtBdt(k.overallCac) : '—'),
+          spark: ''
+        }
+      ];
+
+      document.getElementById('kpi-grid').innerHTML = cards.map(function(c) {
+        return '<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-surface-container/50 flex flex-col justify-between">' +
+          '<div>' +
+            '<div class="flex items-center justify-between gap-1">' +
+              '<span class="text-[11px] font-semibold text-secondary uppercase tracking-wider">' + esc(c.title) + '</span>' +
+              '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ' + c.badgeClass + '">' + esc(c.badge) + '</span>' +
+            '</div>' +
+            '<div class="mt-1.5 text-[22px] font-semibold tracking-tight tabular-nums text-on-surface">' + esc(c.value) + '</div>' +
+          '</div>' +
+          '<div class="mt-3 flex items-end justify-between gap-2">' +
+            '<span class="text-[12px] text-secondary">' + esc(c.sub) + '</span>' +
+            c.spark +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      renderWeeklyTrendChart();
+      renderExpenseSplitDonut();
+      renderProductPerfTable();
+      renderOverviewFinancialTabs();
+    }
+
+    function setTrendMetric(metric) {
+      STATE.trendMetric = metric;
+      var bProf = document.getElementById('trend-btn-profit');
+      var bRev = document.getElementById('trend-btn-revenue');
+      if (metric === 'profit') {
+        bProf.className = 'px-2.5 py-1 rounded text-[11px] font-semibold bg-surface-container-lowest text-on-surface shadow-sm';
+        bRev.className = 'px-2.5 py-1 rounded text-[11px] font-semibold text-secondary';
+      } else {
+        bRev.className = 'px-2.5 py-1 rounded text-[11px] font-semibold bg-surface-container-lowest text-on-surface shadow-sm';
+        bProf.className = 'px-2.5 py-1 rounded text-[11px] font-semibold text-secondary';
+      }
+      renderWeeklyTrendChart();
+    }
+
+    function renderWeeklyTrendChart() {
+      var series = (STATE.data && STATE.data.weeklyTrend) ? STATE.data.weeklyTrend : [];
+      var box = document.getElementById('weekly-chart-container');
+      var labelsBox = document.getElementById('weekly-chart-labels');
+
+      if (!series.length) {
+        box.innerHTML = '<div class="text-center text-secondary text-[13px] py-12">Add dated Sales, Marketing, or Expense rows to render the weekly curve.</div>';
+        labelsBox.innerHTML = '';
+        return;
+      }
+
+      var key = STATE.trendMetric === 'revenue' ? 'revenue' : 'profit';
+      var vals = series.map(function(s) { return s[key]; });
+      var minVal = Math.min.apply(null, vals.concat([0]));
+      var maxVal = Math.max.apply(null, vals.concat([1]));
+      if (maxVal === minVal) maxVal = minVal + 100;
+
+      var W = 600, H = 190, padX = 36, padY = 22;
+      var innerW = W - padX * 2;
+      var innerH = H - padY * 2;
+
+      var pts = series.map(function(s, idx) {
+        var x = series.length === 1 ? W / 2 : padX + (idx / (series.length - 1)) * innerW;
+        var norm = (s[key] - minVal) / (maxVal - minVal);
+        var y = padY + (1 - norm) * innerH;
+        return { x: x, y: y, row: s, val: s[key] };
+      });
+
+      var pathD = 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+      for (var i = 1; i < pts.length; i++) {
+        var prev = pts[i - 1], curr = pts[i];
+        var cx = (prev.x + curr.x) / 2;
+        pathD += ' C ' + cx.toFixed(1) + ' ' + prev.y.toFixed(1) + ', ' + cx.toFixed(1) + ' ' + curr.y.toFixed(1) + ', ' + curr.x.toFixed(1) + ' ' + curr.y.toFixed(1);
+      }
+      var areaD = pathD + ' L ' + pts[pts.length - 1].x.toFixed(1) + ' ' + (H - 8) + ' L ' + pts[0].x.toFixed(1) + ' ' + (H - 8) + ' Z';
+
+      var peak = pts.reduce(function(best, cur) { return cur.val > best.val ? cur : best; }, pts[0]);
+      var circles = pts.map(function(p) {
+        return '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.5" fill="#895029" stroke="#ffffff" stroke-width="2">' +
+          '<title>Week ' + esc(p.row.label) + ': ' + esc(fmtBdt(p.val)) + ' (Rev: ' + esc(fmtBdt(p.row.revenue)) + ')</title></circle>';
+      }).join('');
+
+      box.innerHTML =
+        '<svg class="w-full h-full overflow-visible" viewBox="0 0 ' + W + ' ' + H + '">' +
+          '<defs><linearGradient id="ofioTrendGrad" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#f0a678" stop-opacity="0.35" />' +
+            '<stop offset="100%" stop-color="#f0a678" stop-opacity="0" />' +
+          '</linearGradient></defs>' +
+          '<line x1="0" y1="' + (H - 8) + '" x2="' + W + '" y2="' + (H - 8) + '" stroke="#e8e8e8" stroke-width="1" />' +
+          (pts.length > 1 ? '<path d="' + areaD + '" fill="url(#ofioTrendGrad)" />' : '') +
+          '<path d="' + pathD + '" fill="none" stroke="#895029" stroke-linecap="round" stroke-width="3" />' +
+          circles +
+        '</svg>' +
+        '<div class="absolute right-3 top-1 bg-[#1a1c1c] text-white text-[11px] font-medium px-2.5 py-1 rounded shadow tabular-nums">' +
+          'Peak ' + esc(peak.row.label) + ': ' + esc(fmtCompact(peak.val)) +
+        '</div>';
+
+      labelsBox.style.gridTemplateColumns = 'repeat(' + series.length + ', minmax(0, 1fr))';
+      labelsBox.innerHTML = series.map(function(s) {
+        var isPeak = s.weekKey === peak.row.weekKey;
+        return '<span class="' + (isPeak ? 'text-primary font-semibold' : '') + '">' + esc(s.label) + '</span>';
+      }).join('');
+    }
+
+    function renderExpenseSplitDonut() {
+      var split = STATE.data.expenseSplit || { total: 0, items: [] };
+      document.getElementById('expense-split-subtitle').textContent = 'Breakdown of ' + fmtBdt(split.total) + ' total burn';
+      document.getElementById('settlement-ratio-label').textContent = STATE.data.kpis.deliverySettlementRatioPct.toFixed(1) + '% Settled';
+
+      var donutBox = document.getElementById('donut-chart-container');
+      var legendBox = document.getElementById('donut-legend');
+
+      if (!split.items.length || split.total <= 0) {
+        donutBox.innerHTML = '<div class="text-secondary text-[12px] text-center">No spend yet</div>';
+        legendBox.innerHTML = '<div class="text-secondary text-[12px]">Add purchases, ads, or expenses in Sheets.</div>';
+        return;
+      }
+
+      var C = 2 * Math.PI * 38;
+      var offset = 0;
+      var segs = split.items.map(function(item) {
+        var len = (item.pct / 100) * C;
+        var svg = '<circle cx="50" cy="50" r="38" fill="transparent" stroke="' + item.color + '" stroke-width="12" stroke-dasharray="' + len.toFixed(2) + ' ' + C.toFixed(2) + '" stroke-dashoffset="-' + offset.toFixed(2) + '" />';
+        offset += len;
+        return svg;
+      }).join('');
+
+      donutBox.innerHTML =
+        '<svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">' +
+          '<circle cx="50" cy="50" r="38" fill="transparent" stroke="#f3f3f3" stroke-width="12" />' +
+          segs +
+        '</svg>' +
+        '<div class="absolute flex flex-col items-center justify-center text-center">' +
+          '<span class="text-[11px] text-secondary">Total</span>' +
+          '<span class="text-[14px] font-semibold tabular-nums text-on-surface">' + esc(fmtCompact(split.total)) + '</span>' +
+        '</div>';
+
+      legendBox.innerHTML = split.items.map(function(item) {
+        return '<div class="flex items-center justify-between text-[12px]">' +
+          '<span class="flex items-center gap-2">' +
+            '<span class="w-2.5 h-2.5 rounded-full" style="background:' + item.color + '"></span>' +
+            '<span class="text-on-surface truncate max-w-[140px]">' + esc(item.label) + '</span>' +
+          '</span>' +
+          '<span class="font-medium tabular-nums text-on-surface">' + item.pct.toFixed(0) + '% <span class="text-secondary font-normal">(' + esc(fmtCompact(item.amount)) + ')</span></span>' +
+        '</div>';
+      }).join('');
+    }
+
+    function onProductFilterChange() {
+      STATE.productPage = 1;
+      renderProductPerfTable();
+    }
+
+    function renderProductPerfTable() {
+      var rows = (STATE.data.products || []).slice();
+      var q = ((document.getElementById('sku-search').value || '') || (document.getElementById('global-search').value || '')).trim().toLowerCase();
+      var statusFilter = document.getElementById('sku-status-filter').value;
+      var sortBy = document.getElementById('sku-sort').value;
+
+      rows = rows.filter(function(r) {
+        if (statusFilter !== 'all' && r.healthStatus !== statusFilter) return false;
+        if (q) {
+          return r.sku.toLowerCase().indexOf(q) !== -1 ||
+            r.name.toLowerCase().indexOf(q) !== -1 ||
+            r.category.toLowerCase().indexOf(q) !== -1 ||
+            (r.colors || '').toLowerCase().indexOf(q) !== -1;
+        }
+        return true;
+      });
+
+      rows.sort(function(a, b) {
+        if (sortBy === 'margin_desc') return b.marginPct - a.marginPct;
+        if (sortBy === 'stock_asc') return a.stock - b.stock;
+        if (sortBy === 'sales_desc') return b.salesValue - a.salesValue;
+        if (sortBy === 'sku_asc') return a.sku.localeCompare(b.sku);
+        return b.profit - a.profit;
+      });
+
+      var total = rows.length;
+      var totalPages = Math.max(1, Math.ceil(total / STATE.productPageSize));
+      if (STATE.productPage > totalPages) STATE.productPage = totalPages;
+      var start = (STATE.productPage - 1) * STATE.productPageSize;
+      var pageRows = rows.slice(start, start + STATE.productPageSize);
+
+      var tbody = document.getElementById('product-perf-tbody');
+      if (!pageRows.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-secondary text-[13px]">No matching SKUs found.</td></tr>';
+      } else {
+        tbody.innerHTML = pageRows.map(function(r) {
+          var badge = statusPillHtml(r.healthStatus);
+          var profitCls = r.profit < 0 ? 'text-error' : (r.profit > 0 ? 'text-emerald-800' : 'text-secondary');
+          var stockCls = r.stock <= 0 ? 'text-error' : (r.stock <= STATE.data.meta.lowStockThreshold ? 'text-amber-700' : 'text-on-surface');
+          var variantStr = [r.colors, (r.jackType && r.jackType !== 'None') ? r.jackType : ''].filter(Boolean).join(' • ') || 'Standard';
+          return '<tr onclick="openSkuDetail(\'' + escAttr(r.sku) + '\')" class="hover:bg-surface-container-low/70 cursor-pointer transition-colors">' +
+            '<td class="py-3 px-4">' +
+              '<div class="flex items-center gap-3">' +
+                '<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary font-semibold text-[11px]">' + esc(r.sku.slice(0, 3).toUpperCase()) + '</div>' +
+                '<div>' +
+                  '<div class="font-medium text-on-surface">' + esc(r.name) + '</div>' +
+                  '<div class="text-[12px] text-secondary">' + esc(r.category) + ' • Sold ' + r.soldQty + ' pcs</div>' +
+                '</div>' +
+              '</div>' +
+            '</td>' +
+            '<td class="py-3 px-4"><div class="font-mono text-[12px] text-secondary">' + esc(r.sku) + '</div><div class="text-[11px] text-secondary">' + esc(variantStr) + '</div></td>' +
+            '<td class="py-3 px-4 text-center font-medium tabular-nums ' + stockCls + '">' + r.stock + ' pcs</td>' +
+            '<td class="py-3 px-4 text-right tabular-nums">' + (r.sellingPrice > 0 ? esc(fmtBdt(r.sellingPrice)) : '—') + '</td>' +
+            '<td class="py-3 px-4 text-right font-medium tabular-nums ' + profitCls + '">' + esc(fmtBdt(r.profit)) + '</td>' +
+            '<td class="py-3 px-4 text-right font-medium tabular-nums">' + r.marginPct.toFixed(1) + '%</td>' +
+            '<td class="py-3 px-4 text-center">' + badge + '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      document.getElementById('product-perf-count').textContent =
+        'Showing ' + (total ? (start + 1) : 0) + '–' + (start + pageRows.length) + ' of ' + total + ' SKUs';
+
+      var pagHtml = '';
+      if (totalPages > 1) {
+        pagHtml += '<button onclick="goProductPage(' + Math.max(1, STATE.productPage - 1) + ')" class="px-2.5 py-1 rounded bg-surface-container text-[11px] font-semibold hover:bg-surface-container-high" type="button">Prev</button>';
+        for (var p = 1; p <= totalPages; p++) {
+          var cls = p === STATE.productPage ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface hover:bg-surface-container-high';
+          pagHtml += '<button onclick="goProductPage(' + p + ')" class="px-2.5 py-1 rounded text-[11px] font-semibold ' + cls + '" type="button">' + p + '</button>';
+        }
+        pagHtml += '<button onclick="goProductPage(' + Math.min(totalPages, STATE.productPage + 1) + ')" class="px-2.5 py-1 rounded bg-surface-container text-[11px] font-semibold hover:bg-surface-container-high" type="button">Next</button>';
+      }
+      document.getElementById('product-perf-pagination').innerHTML = pagHtml;
+    }
+
+    function goProductPage(page) { STATE.productPage = page; renderProductPerfTable(); }
+
+    function switchFinTab(tabId, btn) {
+      STATE.finTab = tabId;
+      document.querySelectorAll('.fin-pane').forEach(function(p) { p.classList.add('hidden'); p.classList.remove('flex'); });
+      document.querySelectorAll('#financial-tabs .fin-tab-btn').forEach(function(b) {
+        b.classList.remove('bg-primary-container', 'text-on-primary-container');
+        b.classList.add('bg-surface-container-low', 'text-secondary');
+      });
+      var pane = document.getElementById('fin-pane-' + tabId);
+      pane.classList.remove('hidden'); pane.classList.add('flex');
+      btn.classList.remove('bg-surface-container-low', 'text-secondary');
+      btn.classList.add('bg-primary-container', 'text-on-primary-container');
+    }
+
+    function renderOverviewFinancialTabs() {
+      var d = STATE.data;
+      document.getElementById('fin-tab-summary-note').innerHTML =
+        'SteadFast Settled: <span class="font-semibold text-on-surface tabular-nums">' + esc(fmtBdt(d.kpis.settledCash)) + '</span>';
+
+      var sfRows = (d.steadfast || []).slice(0, 6);
+      var cashHtml = '<div class="grid grid-cols-1 md:grid-cols-3 gap-4">' +
+        summaryMiniCard('SteadFast Cash Received', fmtBdt(d.kpis.settledCash), (d.steadfast || []).length + ' settlement batches', 'Paid') +
+        summaryMiniCard('Courier Withdrawals', fmtBdt(d.treasury.courierWithdrawals), 'Transferred from Courier -> Cash', 'Withdrawn') +
+        summaryMiniCard('Operating Expenses Burn', fmtBdt(d.kpis.operatingExpenses), (d.expenses || []).length + ' expense entries logged', 'Active') +
+      '</div>';
+      if (sfRows.length) cashHtml += renderSteadfastTableHtml(sfRows);
+      document.getElementById('fin-pane-cashflow').innerHTML = cashHtml;
+
+      var expRows = (d.expenses || []).slice(0, 8);
+      document.getElementById('fin-pane-expenses').innerHTML = expRows.length
+        ? renderExpensesTableHtml(expRows)
+        : '<div class="py-8 text-center text-secondary text-[13px]">No expense rows in this filter range.</div>';
+
+      var camps = d.campaigns || [];
+      document.getElementById('fin-pane-marketing').innerHTML = camps.length
+        ? renderCampaignsTableHtml(camps)
+        : '<div class="py-8 text-center text-secondary text-[13px]">No campaign rows in Marketing tab yet.</div>';
+    }
+
+    /* ---------------- ORDERS VIEW ---------------- */
+    function setOrdersStatusFilter(status, btn) {
+      STATE.ordersStatusFilter = status;
+      document.querySelectorAll('#orders-status-tabs .ord-status-btn').forEach(function(b) {
+        b.className = 'ord-status-btn px-3 py-1.5 rounded-lg text-[12px] font-medium bg-surface-container-low text-secondary';
+      });
+      btn.className = 'ord-status-btn px-3 py-1.5 rounded-lg text-[12px] font-semibold bg-primary-container text-on-primary-container';
+      renderOrdersView();
+    }
+
+    function renderOrdersView() {
+      var d = STATE.data;
+      var k = d.kpis;
+      document.getElementById('orders-kpi-strip').innerHTML =
+        kpiMiniCard('Total Orders', String(k.totalOrders), 'All statuses in range') +
+        kpiMiniCard('Pending Due', fmtBdt(k.pendingOrderValue), k.pendingOrders + ' orders awaiting delivery') +
+        kpiMiniCard('Net Delivered Revenue', fmtBdt(k.grossRevenue), k.deliveredOrders + ' delivered (Refunds: ' + fmtBdt(k.totalRefunds) + ')') +
+        kpiMiniCard('Return Rate', k.returnRatePct.toFixed(1) + '%', k.returnedOrders + ' returned orders');
+
+      var q = ((document.getElementById('orders-search').value || '') || (document.getElementById('global-search').value || '')).trim().toLowerCase();
+      var orders = (d.orders || []).filter(function(o) {
+        if (STATE.ordersStatusFilter !== 'all' && o.status !== STATE.ordersStatusFilter) return false;
+        if (q) {
+          return o.orderId.toLowerCase().indexOf(q) !== -1 ||
+            o.sku.toLowerCase().indexOf(q) !== -1 ||
+            o.productName.toLowerCase().indexOf(q) !== -1 ||
+            (o.buyerName || '').toLowerCase().indexOf(q) !== -1 ||
+            (o.phone || '').toLowerCase().indexOf(q) !== -1 ||
+            (o.orderNote || '').toLowerCase().indexOf(q) !== -1;
+        }
+        return true;
+      });
+
+      var tbody = document.getElementById('orders-tbody');
+      if (!orders.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-secondary">No matching orders found. Click "+ Create Order" to log a sale.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = orders.map(function(o) {
+        var variant = [o.color, (o.jackType && o.jackType !== 'None') ? o.jackType : ''].filter(Boolean).join(' • ');
+        var noteHtml = o.orderNote
+          ? '<span class="inline-block px-2 py-1 rounded-md text-[11px] font-medium ' + noteColorClass(o.noteColor) + '">' + esc(o.orderNote) + '</span>'
+          : '<span class="text-secondary text-[11px]">—</span>';
+        var buyerHtml = (o.buyerName || o.phone)
+          ? '<div class="font-medium">' + esc(o.buyerName || 'Customer') + '</div><div class="text-[11px] text-secondary">' + esc(o.phone) + '</div><div class="text-[11px] text-secondary truncate max-w-[150px]" title="' + escAttr(o.address) + '">' + esc(o.address) + '</div>'
+          : '<span class="text-secondary text-[11px]">' + esc(o.channel) + '</span>';
+        return '<tr class="hover:bg-surface-container-low/60">' +
+          '<td class="py-3 px-3"><div class="font-mono font-semibold">' + esc(o.orderId) + '</div><div class="text-[11px] text-secondary">' + esc(o.date) + ' • ' + esc(o.paymentMethod) + '</div></td>' +
+          '<td class="py-3 px-3"><div class="font-medium">' + esc(o.productName) + ' <span class="text-secondary">×' + o.qty + '</span></div><div class="text-[11px] font-mono text-secondary">' + esc(o.sku) + (variant ? ' • ' + esc(variant) : '') + '</div></td>' +
+          '<td class="py-3 px-3">' + buyerHtml + '</td>' +
+          '<td class="py-3 px-3 text-right tabular-nums"><div class="font-semibold">' + esc(fmtBdt(o.totalValue)) + '</div><div class="text-[11px] text-secondary">Courier: ' + esc(fmtBdt(o.courierCharge)) + '</div></td>' +
+          '<td class="py-3 px-3 text-right tabular-nums"><div class="text-[11px] text-emerald-700">Adv: ' + esc(fmtBdt(o.advancePayment)) + '</div><div class="font-semibold">Due: ' + esc(fmtBdt(o.dueOnDelivery)) + '</div>' + (o.refundAmount > 0 ? '<div class="text-[11px] text-error">' + (o.status === 'Returned' ? 'Returned: ' : 'Refund: ') + esc(fmtBdt(o.refundAmount)) + '</div>' : '') + '</td>' +
+          '<td class="py-3 px-3 max-w-[170px]">' + noteHtml + '</td>' +
+          '<td class="py-3 px-3 text-center">' +
+            '<select onchange="updateOrderStatus(' + o.rowIndex + ', this.value)" class="px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer border-0 focus:outline-none ' + orderStatusSelectClass(o.status) + '">' +
+              '<option value="Delivered"' + (o.status === 'Delivered' ? ' selected' : '') + '>Delivered</option>' +
+              '<option value="Pending"' + (o.status === 'Pending' ? ' selected' : '') + '>Pending</option>' +
+              '<option value="Returned"' + (o.status === 'Returned' ? ' selected' : '') + '>Returned</option>' +
+              '<option value="Refunded"' + (o.status === 'Refunded' ? ' selected' : '') + '>Refunded</option>' +
+            '</select>' +
+          '</td>' +
+          '<td class="py-3 px-3 text-center">' +
+            '<div class="flex items-center justify-center gap-1">' +
+              '<button onclick="openReturnModal(' + o.rowIndex + ')" class="px-2 py-1 rounded bg-amber-50 text-amber-800 hover:bg-amber-100 text-[11px] font-semibold" type="button">' + (o.status === 'Returned' ? 'Edit Return' : 'Return') + '</button>' +
+              '<button onclick="openRefundModal(' + o.rowIndex + ')" class="px-2 py-1 rounded bg-red-50 text-red-700 hover:bg-red-100 text-[11px] font-semibold" type="button">Refund</button>' +
+            '</div>' +
+          '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function updateOrderStatus(rowIndex, newStatus) {
+      if (newStatus === 'Returned') {
+        renderOrdersView();
+        openReturnModal(rowIndex);
+        return;
+      }
+      if (newStatus === 'Refunded') {
+        renderOrdersView();
+        openRefundModal(rowIndex);
+        return;
+      }
+      callSheetApi('webUpdateOrderStatus', [rowIndex, newStatus, getCurrentFilters()],
+        function(res) { onDashboardLoaded(res.data); showToast('Order updated to ' + newStatus); },
+        function(err) { showError(err && err.message ? err.message : String(err)); loadDashboard(); }
+      );
+    }
+
+    /* ---------------- PRODUCTS VIEW ---------------- */
+    function renderProductsView() {
+      var d = STATE.data;
+      var k = d.kpis;
+      document.getElementById('products-kpi-strip').innerHTML =
+        kpiMiniCard('Total Active SKUs', String(k.totalActiveSkus), 'Tracked across catalog') +
+        kpiMiniCard('Low Stock Alerts', String(k.lowStockCount), 'Threshold <= ' + d.meta.lowStockThreshold + ' units') +
+        kpiMiniCard('Out of Stock', String(k.outOfStockCount), 'Needs restock or opening stock') +
+        kpiMiniCard('Avg Catalog Margin', k.avgCatalogMarginPct.toFixed(1) + '%', 'Inventory value ' + fmtBdt(k.inventoryValue));
+
+      var invBody = document.getElementById('inventory-tbody');
+      invBody.innerHTML = (d.products || []).map(function(p) {
+        var varInfo = [p.colors || 'No colors', (p.jackType && p.jackType !== 'None') ? ('Jack: ' + p.jackType) : ''].filter(Boolean).join(' • ');
+        return '<tr class="hover:bg-surface-container-low/60">' +
+          '<td onclick="openSkuDetail(\'' + escAttr(p.sku) + '\')" class="py-2.5 px-3 cursor-pointer"><div class="font-medium">' + esc(p.name) + '</div><div class="text-[11px] font-mono text-secondary">' + esc(p.sku) + ' • ' + esc(p.category) + '</div></td>' +
+          '<td class="py-2.5 px-3 text-[12px] text-secondary">' + esc(varInfo) + '</td>' +
+          '<td class="py-2.5 px-3 text-right tabular-nums font-medium">' + (p.sellingPrice > 0 ? esc(fmtBdt(p.sellingPrice)) : '—') + '</td>' +
+          '<td class="py-2.5 px-3 text-right tabular-nums">' + esc(fmtBdt(p.landedCostPerUnit)) + '</td>' +
+          '<td class="py-2.5 px-3 text-center tabular-nums">' + p.openingStock + ' + ' + p.allTimePurchasedQty + '</td>' +
+          '<td class="py-2.5 px-3 text-center tabular-nums">' + p.soldQty + '</td>' +
+          '<td class="py-2.5 px-3 text-center font-semibold tabular-nums">' + p.stock + '</td>' +
+          '<td class="py-2.5 px-3 text-center"><div class="flex items-center justify-center gap-1.5">' + statusPillHtml(p.healthStatus) +
+            (p.rowIndex ? '<button onclick="openEditProductModal(\'' + escAttr(p.sku) + '\')" class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-[11px] font-medium" type="button">Edit</button>' : '') +
+          '</div></td>' +
+        '</tr>';
+      }).join('') || '<tr><td colspan="8" class="py-8 text-center text-secondary">No products found.</td></tr>';
+
+      var purBody = document.getElementById('purchases-tbody');
+      purBody.innerHTML = (d.purchases || []).slice(0, 30).map(function(p) {
+        var shippingSum = p.shipmentCost + p.chinaCourier + p.bdCourier + p.otherExpenses;
+        return '<tr class="hover:bg-surface-container-low/60">' +
+          '<td class="py-2.5 px-3 text-secondary">' + esc(p.date) + '</td>' +
+          '<td class="py-2.5 px-3 font-mono font-medium">' + esc(p.sku) + '</td>' +
+          '<td class="py-2.5 px-3 text-center tabular-nums">' + p.qty + '</td>' +
+          '<td class="py-2.5 px-3 text-right tabular-nums">' + DECIMAL_FMT.format(p.buyingPrice) + '</td>' +
+          '<td class="py-2.5 px-3 text-center">' + esc(p.currency) + '</td>' +
+          '<td class="py-2.5 px-3 text-right tabular-nums">' + DECIMAL_FMT.format(shippingSum) + '</td>' +
+          '<td class="py-2.5 px-3 text-right font-semibold tabular-nums">' + esc(fmtBdt(p.totalCostBdt)) + '</td>' +
+          '<td class="py-2.5 px-3 text-right tabular-nums">' + esc(fmtBdt(p.landedCostPerUnit)) + '</td>' +
+        '</tr>';
+      }).join('') || '<tr><td colspan="8" class="py-8 text-center text-secondary">No purchases logged.</td></tr>';
+    }
+
+    /* ---------------- CASHFLOW, PARTNERS, RMB, ANALYTICS & SETTINGS ---------------- */
+    function renderCashflowView() {
+      var d = STATE.data;
+      var t = d.treasury || {};
+      document.getElementById('cashflow-full-content').innerHTML =
+        '<div class="grid grid-cols-1 md:grid-cols-4 gap-4">' +
+          summaryMiniCard('Cash on Hand', fmtBdt(t.cashOnHand), 'Opening: ' + fmtBdt(t.openingCash), 'Live') +
+          summaryMiniCard('bKash Balance', fmtBdt(t.bkashBalance), 'Withdrawn: ' + fmtBdt(t.bkashWithdrawals), 'bKash') +
+          summaryMiniCard('Courier Pending COD', fmtBdt(t.courierAvailable), 'Withdrawn: ' + fmtBdt(t.courierWithdrawals), 'Courier') +
+          summaryMiniCard('Operating Expenses', fmtBdt(d.kpis.operatingExpenses), (d.expenses || []).length + ' expense rows', 'BDT') +
+        '</div>' +
+        '<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container/50 p-6 flex flex-col gap-4">' +
+          '<h2 class="text-[16px] font-semibold">Withdrawals &amp; Transfers (Courier, bKash, Partner)</h2>' +
+          renderWithdrawalsTableHtml(d.withdrawals || []) +
+        '</div>' +
+        '<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container/50 p-6 flex flex-col gap-4">' +
+          '<h2 class="text-[16px] font-semibold">SteadFast Settlement Batches</h2>' +
+          renderSteadfastTableHtml(d.steadfast || []) +
+        '</div>' +
+        '<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container/50 p-6 flex flex-col gap-4">' +
+          '<h2 class="text-[16px] font-semibold">Operational Expenses Ledger</h2>' +
+          renderExpensesTableHtml(d.expenses || []) +
+        '</div>';
+    }
+
+    function renderPartnersView() {
+      var d = STATE.data;
+      var p = d.partners || { totalCapital: 0, list: [], transactions: [] };
+      var cardsHtml = p.list.length
+        ? p.list.map(function(item) {
+            return '<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm border border-surface-container/50 flex flex-col gap-2">' +
+              '<div class="flex items-center justify-between">' +
+                '<span class="text-[16px] font-semibold">' + esc(item.partnerName) + '</span>' +
+                '<span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container text-[11px] font-semibold">' + item.ownershipPct.toFixed(1) + '% Equity</span>' +
+              '</div>' +
+              '<div class="grid grid-cols-2 gap-2 pt-2 text-[12px]">' +
+                '<div><div class="text-secondary">Net Invested</div><div class="font-semibold tabular-nums">' + esc(fmtBdt(item.netInvested)) + '</div></div>' +
+                '<div><div class="text-secondary">Profit Share</div><div class="font-semibold tabular-nums text-emerald-700">' + esc(fmtBdt(item.profitShare)) + '</div></div>' +
+                '<div><div class="text-secondary">Withdrawn</div><div class="font-semibold tabular-nums">' + esc(fmtBdt(item.withdrawn)) + '</div></div>' +
+                '<div><div class="text-secondary">Available Profit</div><div class="font-semibold tabular-nums ' + (item.availableProfit >= 0 ? 'text-emerald-800' : 'text-error') + '">' + esc(fmtBdt(item.availableProfit)) + '</div></div>' +
+              '</div>' +
+            '</div>';
+          }).join('')
+        : '<div class="col-span-3 p-6 bg-surface-container-lowest rounded-xl text-center text-secondary">No partner investments recorded yet. Click "+ Add Investment" to set up partner equity.</div>';
+
+      var txHtml = (p.transactions || []).length
+        ? '<div class="overflow-x-auto"><table class="w-full text-left"><thead><tr class="bg-surface-container-low text-secondary text-[11px] font-semibold uppercase"><th class="py-2 px-3 rounded-l-lg">Date</th><th class="py-2 px-3">Partner</th><th class="py-2 px-3">Type</th><th class="py-2 px-3">Money Routed To</th><th class="py-2 px-3 text-right">Amount</th><th class="py-2 px-3 rounded-r-lg">Note</th></tr></thead><tbody class="divide-y divide-surface-container-low text-[13px]">' +
+          p.transactions.map(function(tx) {
+            return '<tr><td class="py-2.5 px-3 text-secondary">' + esc(tx.date) + '</td><td class="py-2.5 px-3 font-medium">' + esc(tx.partnerName) + '</td><td class="py-2.5 px-3">' + esc(tx.transactionType) + '</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-surface-container text-[11px] font-medium">' + esc(tx.paidTo) + '</span></td><td class="py-2.5 px-3 text-right font-semibold tabular-nums">' + esc(fmtBdt(tx.amount)) + '</td><td class="py-2.5 px-3 text-secondary">' + esc(tx.note) + '</td></tr>';
+          }).join('') + '</tbody></table></div>'
+        : '<div class="py-6 text-center text-secondary text-[13px]">No investment ledger entries yet.</div>';
+
+      document.getElementById('partners-full-content').innerHTML =
+        '<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">' +
+          kpiMiniCard('Total Partner Capital', fmtBdt(p.totalCapital), p.list.length + ' active partners') +
+          kpiMiniCard('Business Net Profit', fmtBdt(d.kpis.netProfit), 'Distributed by Ownership %') +
+          kpiMiniCard('New Investor Rule', 'Treasury or Payout', 'Choose whether new cash enters business or reimburses a partner') +
+        '</div>' +
+        '<div class="grid grid-cols-1 md:grid-cols-3 gap-4">' + cardsHtml + '</div>' +
+        '<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container/50 p-6 flex flex-col gap-4">' +
+          '<h2 class="text-[16px] font-semibold">Partner Investment Ledger</h2>' + txHtml +
+        '</div>';
+    }
+
+    function renderRmbView() {
+      var r = STATE.data.rmbWallet || {};
+      var txs = r.transactions || [];
+      var tableHtml = txs.length
+        ? '<div class="overflow-x-auto"><table class="w-full text-left"><thead><tr class="bg-surface-container-low text-secondary text-[11px] font-semibold uppercase"><th class="py-2 px-3 rounded-l-lg">Date</th><th class="py-2 px-3">Type</th><th class="py-2 px-3 text-right">RMB Amount</th><th class="py-2 px-3 text-right">Rate (BDT/RMB)</th><th class="py-2 px-3 text-right">BDT Amount</th><th class="py-2 px-3 rounded-r-lg">Note</th></tr></thead><tbody class="divide-y divide-surface-container-low text-[13px]">' +
+          txs.map(function(tx) {
+            return '<tr><td class="py-2.5 px-3 text-secondary">' + esc(tx.date) + '</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[11px] font-semibold ' + (tx.type === 'Buy' ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800') + '">' + esc(tx.type) + '</span></td><td class="py-2.5 px-3 text-right font-semibold tabular-nums">' + DECIMAL_FMT.format(tx.rmbAmount) + '</td><td class="py-2.5 px-3 text-right tabular-nums">৳' + tx.rate.toFixed(2) + '</td><td class="py-2.5 px-3 text-right tabular-nums">' + esc(fmtBdt(tx.bdtAmount)) + '</td><td class="py-2.5 px-3 text-secondary">' + esc(tx.note || tx.reference) + '</td></tr>';
+          }).join('') + '</tbody></table></div>'
+        : '<div class="py-6 text-center text-secondary text-[13px]">No RMB Buy/Sell entries yet. Product purchases in RMB still deduct automatically!</div>';
+
+      document.getElementById('rmb-full-content').innerHTML =
+        '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">' +
+          kpiMiniCard('RMB Balance on Hand', DECIMAL_FMT.format(r.balanceRmb || 0) + ' RMB', 'Worth ~' + fmtBdt(r.balanceBdtValue || 0)) +
+          kpiMiniCard('Weighted Avg RMB Rate', '৳' + (r.weightedAvgRate || 0).toFixed(2) + ' / RMB', 'Blended across all RMB buys') +
+          kpiMiniCard('RMB Bought', DECIMAL_FMT.format(r.rmbBought || 0) + ' RMB', 'Paid ' + fmtBdt(r.rmbBoughtBdt || 0) + ' + Opening ' + (r.openingRmb || 0)) +
+          kpiMiniCard('RMB Used on Purchases', DECIMAL_FMT.format(r.rmbUsedOnPurchases || 0) + ' RMB', 'Auto-deducted from RMB Purchases') +
+        '</div>' +
+        '<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container/50 p-6 flex flex-col gap-4">' +
+          '<h2 class="text-[16px] font-semibold">RMB Bought &amp; Sold Ledger</h2>' + tableHtml +
+        '</div>';
+    }
+
+    function renderAnalyticsView() {
+      var d = STATE.data;
+      var k = d.kpis;
+      document.getElementById('analytics-full-content').innerHTML =
+        '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">' +
+          kpiMiniCard('Marketing ROAS', k.overallRoas > 0 ? k.overallRoas.toFixed(2) + 'x' : '—', 'Total Spend ' + fmtBdt(k.totalMarketing)) +
+          kpiMiniCard('Blended CAC', k.overallCac > 0 ? fmtBdt(k.overallCac) : '—', k.deliveredOrders + ' acquired orders') +
+          kpiMiniCard('Gross SKU Profit After Ads', fmtBdt(k.grossSkuProfitAfterAds), 'Direct Ads ' + fmtBdt(k.directMarketing)) +
+          kpiMiniCard('Return / Failed Rate', k.returnRatePct.toFixed(1) + '%', k.returnedOrders + ' returns') +
+        '</div>' +
+        '<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container/50 p-6 flex flex-col gap-4">' +
+          '<h2 class="text-[16px] font-semibold">Campaign ROAS &amp; Attribution</h2>' +
+          (d.campaigns && d.campaigns.length ? renderCampaignsTableHtml(d.campaigns) : '<div class="py-8 text-center text-secondary">No marketing campaigns logged yet.</div>') +
+        '</div>';
+    }
+
+    function renderSettingsView() {
+      var d = STATE.data;
+      var sRows = (d.settings && d.settings.rows) ? d.settings.rows : [];
+      var fx = d.fxRates || [];
+
+      document.getElementById('settings-full-content').innerHTML =
+        '<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container/50 p-6 flex flex-col gap-4">' +
+          '<h2 class="text-[16px] font-semibold">Opening Balances &amp; Thresholds</h2>' +
+          '<div class="flex flex-col gap-3">' +
+            sRows.map(function(r) {
+              var id = 'setting-input-' + r.rowIndex;
+              return '<div class="flex items-center justify-between gap-2 p-3 rounded-lg bg-surface-container-low">' +
+                '<div class="text-[12px] font-medium">' + esc(r.key) + '</div>' +
+                '<div class="flex items-center gap-2">' +
+                  '<input id="' + id + '" value="' + escAttr(r.value) + '" class="h-8 px-2.5 rounded bg-surface-container-lowest border border-surface-container-high text-[12px] w-36 focus:outline-none" />' +
+                  '<button onclick="saveSetting(\'' + escAttr(r.key) + '\', \'' + id + '\')" class="px-2.5 h-8 rounded bg-primary text-on-primary text-[11px] font-semibold" type="button">Save</button>' +
+                '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+        '</div>' +
+        '<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container/50 p-6 flex flex-col gap-4">' +
+          '<h2 class="text-[16px] font-semibold">FX Rates History (RMB &amp; USD to BDT)</h2>' +
+          '<div class="overflow-x-auto max-h-96 overflow-y-auto"><table class="w-full text-left"><thead><tr class="bg-surface-container-low text-secondary text-[11px] font-semibold uppercase"><th class="py-2 px-3 rounded-l-lg">Date</th><th class="py-2 px-3 text-right">RMB -> BDT</th><th class="py-2 px-3 rounded-r-lg text-right">USD -> BDT</th></tr></thead><tbody class="divide-y divide-surface-container-low text-[13px]">' +
+          fx.map(function(r) {
+            return '<tr><td class="py-2 px-3 text-secondary">' + esc(r.date) + '</td><td class="py-2 px-3 text-right tabular-nums">' + (r.rmbToBdt !== null ? r.rmbToBdt.toFixed(4) : '—') + '</td><td class="py-2 px-3 text-right tabular-nums">' + (r.usdToBdt !== null ? r.usdToBdt.toFixed(4) : '—') + '</td></tr>';
+          }).join('') +
+          '</tbody></table></div>' +
+        '</div>';
+    }
+
+    function saveSetting(key, inputId) {
+      var val = document.getElementById(inputId).value;
+      callSheetApi('webUpdateSetting', [key, val, getCurrentFilters()],
+        function(res) { onDashboardLoaded(res.data); showToast('Saved "' + key + '"'); },
+        function(err) { showError(err.message || String(err)); }
+      );
+    }
+
+    function syncSheetAndRefresh() {
+      showToast('Syncing new tabs, columns & Calc...');
+      callSheetApi('webRefreshCalcTab', [getCurrentFilters()],
+        function(res) { onDashboardLoaded(res.data); showToast('Sheet schema & Calc synced'); },
+        function(err) { showError(err.message || String(err)); }
+      );
+    }
+
+    function confirmClearAllData() {
+      if (!confirm('Clear all current rows from Products, Purchases, Sales, Expenses, Marketing, SteadFast, FX Rates, Partners, Withdrawals, and RMB Wallet? Headers and Settings categories will stay intact.')) {
+        return;
+      }
+      showToast('Clearing all data...');
+      callSheetApi('webClearAllData', [getCurrentFilters()],
+        function(res) { onDashboardLoaded(res.data); showToast('All data cleared — ready for month-wise input'); },
+        function(err) { showError(err.message || String(err)); }
+      );
+    }
+
+    function confirmImportJulyData() {
+      if (!confirm('Import the complete July dataset (105 orders, 26 purchases, 4 partners, 5 RMB buys, 3 SteadFast payouts)?')) {
+        return;
+      }
+      showToast('Importing July data into Google Sheets...');
+      callSheetApi('webImportJulyData', [getCurrentFilters()],
+        function(res) { onDashboardLoaded(res.data); showToast('July data imported (' + res.summary.sales + ' orders)'); },
+        function(err) { showError(err.message || String(err)); }
+      );
+    }
+
+    /* ---------------- MODALS & AUTO-CALC FORMS ---------------- */
+    function openModal(type, defaultSubType) {
+      var titleEl = document.getElementById('modal-title');
+      var bodyEl = document.getElementById('modal-body');
+      var today = (STATE.data && STATE.data.meta && STATE.data.meta.filterApplied.todayIso) || new Date().toISOString().slice(0, 10);
+      var products = (STATE.data && STATE.data.products) || [];
+      var skus = products.map(function(p) { return p.sku; });
+      var expCats = (STATE.data && STATE.data.settings && STATE.data.settings.expenseCategories) || [];
+      var prodCats = (STATE.data && STATE.data.settings && STATE.data.settings.productCategories) || [];
+      var partnerList = ((STATE.data && STATE.data.partners && STATE.data.partners.list) || []).map(function(p) { return p.partnerName; });
+      var skuOptions = products.map(function(p) {
+        return '<option value="' + escAttr(p.sku) + '">' + esc(p.name + ' (' + p.sku + ')') + '</option>';
+      }).join('');
+
+      if (type === 'sale') {
+        titleEl.textContent = 'Create Order (Auto Order ID & Locked Due)';
+        bodyEl.innerHTML =
+          '<form id="sale-modal-form" onsubmit="submitModalForm(event, \'sale\')" class="flex flex-col gap-3">' +
+            '<div class="grid grid-cols-2 gap-3">' +
+              inputRow('Date', '<input name="date" type="date" required value="' + today + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Order ID (Auto)', '<input name="orderId" value="AUTO" readonly class="w-full h-9 px-3 rounded-lg bg-surface-container text-[13px] font-mono text-secondary cursor-not-allowed" />') +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-3">' +
+              inputRow('Product / SKU', '<select id="sale-sku-select" name="sku" onchange="onSaleSkuChange()" required class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]">' + skuOptions + '</select>') +
+              inputRow('Color', '<input id="sale-color-input" name="color" list="sale-color-list" placeholder="e.g. Black" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" /><datalist id="sale-color-list"></datalist>') +
+            '</div>' +
+            '<div class="grid grid-cols-3 gap-3">' +
+              inputRow('Jack Type', '<select id="sale-jack-select" name="jackType" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="None">None</option><option value="Wireless">Wireless</option><option value="3.5mm">3.5mm</option><option value="Lightning">Lightning</option><option value="Type-C">Type-C</option></select>') +
+              inputRow('Qty', '<input id="sale-qty-input" name="qty" type="number" min="1" step="1" value="1" oninput="recalcSaleTotals()" required class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Unit Price (Editable)', '<input id="sale-price-input" name="unitPrice" type="number" min="0" step="0.01" oninput="recalcSaleTotals()" required class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            '</div>' +
+            '<div class="grid grid-cols-3 gap-3">' +
+              inputRow('Courier Charge (Editable)', '<input id="sale-courier-input" name="courierCharge" type="number" min="0" step="0.01" value="0" oninput="recalcSaleTotals()" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Advance (Auto -> bKash)', '<input id="sale-advance-input" name="advancePayment" type="number" min="0" step="0.01" value="0" oninput="recalcSaleTotals()" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Due on Delivery (Locked)', '<input id="sale-due-input" name="dueOnDelivery" type="number" readonly value="0" class="w-full h-9 px-3 rounded-lg bg-surface-container font-semibold text-primary text-[13px] cursor-not-allowed" />') +
+            '</div>' +
+            '<div class="grid grid-cols-3 gap-3">' +
+              inputRow('Payment Method', '<select name="paymentMethod" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="Courier">Courier</option><option value="bKash">bKash</option><option value="Cash">Cash</option></select>') +
+              inputRow('Channel', '<input name="channel" value="Facebook" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Status', '<select name="status" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="Pending">Pending</option><option value="Delivered">Delivered</option><option value="Returned">Returned</option></select>') +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-3">' +
+              inputRow('Buyer Name', '<input name="buyerName" placeholder="Customer name" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Phone Number', '<input name="phone" placeholder="+880 1..." class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            '</div>' +
+            inputRow('Delivery Address', '<input name="address" placeholder="Full delivery address" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            '<div class="grid grid-cols-3 gap-3">' +
+              '<div class="col-span-2">' + inputRow('Order Note (Delivery/Packing)', '<input name="orderNote" placeholder="e.g. Deliver after 5 PM / add gift box" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') + '</div>' +
+              inputRow('Note Color Tag', '<select name="noteColor" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="Amber">Amber (Important)</option><option value="Red">Red (Urgent)</option><option value="Blue">Blue (Info)</option><option value="Green">Green (VIP)</option><option value="Neutral">Neutral</option></select>') +
+            '</div>' +
+            '<input type="hidden" id="sale-pname-input" name="productName" value="" />' +
+            submitButtonsHtml('Save Order') +
+          '</form>';
+        document.getElementById('modal-backdrop').classList.remove('hidden');
+        onSaleSkuChange();
+        return;
+      }
+
+      if (type === 'product') {
+        titleEl.textContent = 'Add New Product (With Opening Stock & Variants)';
+        var pCatOpts = prodCats.map(function(c) { return '<option value="' + escAttr(c) + '">' + esc(c) + '</option>'; }).join('');
+        bodyEl.innerHTML =
+          '<form onsubmit="submitModalForm(event, \'product\')" class="flex flex-col gap-3">' +
+            '<div class="grid grid-cols-2 gap-3">' +
+              inputRow('SKU Code', '<input name="sku" required placeholder="e.g. HP-01" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Product Name', '<input name="name" required placeholder="e.g. Studio Headphone" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-3">' +
+              inputRow('Category', pCatOpts ? '<select name="category" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]">' + pCatOpts + '</select>' : '<input name="category" placeholder="Category" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Selling Price (BDT)', '<input name="sellingPrice" type="number" min="0" step="0.01" value="0" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-3">' +
+              inputRow('Colors (comma-separated)', '<input name="colors" placeholder="Black, White, Silver" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Headphone Jack Type', '<select name="jackType" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="None">None</option><option value="Wireless">Wireless</option><option value="3.5mm">3.5mm</option><option value="Lightning">Lightning</option><option value="Type-C">Type-C</option></select>') +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-3">' +
+              inputRow('Opening Stock (Qty)', '<input name="openingStock" type="number" min="0" step="1" value="0" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Opening Cost / Unit (BDT)', '<input name="openingCostPerUnit" type="number" min="0" step="0.01" value="0" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            '</div>' +
+            submitButtonsHtml('Add Product') +
+          '</form>';
+      } else if (type === 'partner') {
+        titleEl.textContent = 'Add Partner Investment';
+        var paidToOpts = '<option value="Company Treasury">Company Treasury (Adds to Business Cash &amp; Recomputes %)</option>' +
+          partnerList.map(function(pn) { return '<option value="' + escAttr(pn) + '">Pay Existing Partner: ' + esc(pn) + ' (Equity Buy-in)</option>'; }).join('');
+        bodyEl.innerHTML =
+          '<form onsubmit="submitModalForm(event, \'partner\')" class="flex flex-col gap-3">' +
+            '<div class="grid grid-cols-2 gap-3">' +
+              inputRow('Date', '<input name="date" type="date" required value="' + today + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Partner Name', '<input name="partnerName" required placeholder="Partner name" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-3">' +
+              inputRow('Transaction Type', '<select name="transactionType" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="Investment">New Investment</option><option value="Equity Buy-In">Equity Buy-In</option></select>') +
+              inputRow('Amount (BDT)', '<input name="amount" type="number" min="1" step="0.01" required class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            '</div>' +
+            inputRow('Who Receives This Money?', '<select name="paidTo" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]">' + paidToOpts + '</select>') +
+            inputRow('Note', '<input name="note" placeholder="Optional details" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            submitButtonsHtml('Save Investment') +
+          '</form>';
+      } else if (type === 'withdrawal') {
+        titleEl.textContent = 'Record Withdrawal (Courier / bKash / Partner)';
+        var wType = defaultSubType || 'Courier Withdrawal';
+        var partnerOpts = partnerList.map(function(pn) { return '<option value="' + escAttr(pn) + '">' + esc(pn) + '</option>'; }).join('');
+        bodyEl.innerHTML =
+          '<form onsubmit="submitModalForm(event, \'withdrawal\')" class="flex flex-col gap-3">' +
+            '<div class="grid grid-cols-2 gap-3">' +
+              inputRow('Date', '<input name="date" type="date" required value="' + today + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Withdrawal Type', '<select id="w-type-sel" name="withdrawalType" onchange="onWithdrawalTypeChange()" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="Courier Withdrawal"' + (wType === 'Courier Withdrawal' ? ' selected' : '') + '>Courier Withdrawal</option><option value="bKash Withdrawal"' + (wType === 'bKash Withdrawal' ? ' selected' : '') + '>bKash Withdrawal</option><option value="Partner Withdrawal"' + (wType === 'Partner Withdrawal' ? ' selected' : '') + '>Partner Withdrawal</option></select>') +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-3">' +
+              inputRow('From Account', '<select id="w-from-sel" name="fromAccount" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="Courier">Courier</option><option value="bKash">bKash</option><option value="Cash on Hand">Cash on Hand</option></select>') +
+              inputRow('To Account / Partner', '<input id="w-to-input" name="toAccount" list="w-partner-list" value="Cash on Hand" required class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" /><datalist id="w-partner-list"><option value="Cash on Hand"></option>' + partnerOpts + '</datalist>') +
+            '</div>' +
+            inputRow('Amount (BDT)', '<input name="amount" type="number" min="1" step="0.01" required class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            inputRow('Note', '<input name="note" placeholder="e.g. SteadFast payout / bKash cash-out" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            submitButtonsHtml('Save Withdrawal') +
+          '</form>';
+        document.getElementById('modal-backdrop').classList.remove('hidden');
+        onWithdrawalTypeChange();
+        return;
+      } else if (type === 'rmb') {
+        titleEl.textContent = 'Buy or Sell RMB (Updates Weighted Avg Rate)';
+        bodyEl.innerHTML =
+          '<form onsubmit="submitModalForm(event, \'rmb\')" class="flex flex-col gap-3">' +
+            '<div class="grid grid-cols-2 gap-3">' +
+              inputRow('Date', '<input name="date" type="date" required value="' + today + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Transaction Type', '<select name="type" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="Buy">Buy RMB</option><option value="Sold">Sell RMB</option></select>') +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-3">' +
+              inputRow('RMB Amount', '<input name="rmbAmount" type="number" min="0.01" step="0.01" required placeholder="500" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Rate (BDT per RMB)', '<input name="rate" type="number" min="0.01" step="0.0001" required placeholder="17.85" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            '</div>' +
+            inputRow('Note / Supplier', '<input name="note" placeholder="e.g. Batch 1 RMB purchase" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            submitButtonsHtml('Save RMB Transaction') +
+          '</form>';
+      } else if (type === 'expense') {
+        titleEl.textContent = 'Add Expense (Auto FX to BDT)';
+        var catOpts = expCats.map(function(c) { return '<option value="' + escAttr(c) + '">' + esc(c) + '</option>'; }).join('') + '<option value="Other">Other</option>';
+        bodyEl.innerHTML =
+          '<form onsubmit="submitModalForm(event, \'expense\')" class="flex flex-col gap-3">' +
+            inputRow('Date', '<input name="date" type="date" required value="' + today + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            inputRow('Item Description', '<input name="itemDescription" required placeholder="e.g. Packaging boxes" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            '<div class="grid grid-cols-2 gap-3">' +
+              inputRow('Category', '<select name="category" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]">' + catOpts + '</select>') +
+              inputRow('Qty / Details', '<input name="qtyDetails" placeholder="e.g. 200 pcs" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            '</div>' +
+            '<div class="grid grid-cols-3 gap-3">' +
+              inputRow('Amount', '<input name="amount" type="number" min="0.01" step="0.01" required class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Currency', '<select name="currency" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="BDT">BDT</option><option value="RMB">RMB</option><option value="USD">USD</option></select>') +
+              inputRow('FX Override', '<input name="overrideRate" type="number" step="0.0001" placeholder="Auto" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            '</div>' +
+            submitButtonsHtml('Save Expense') +
+          '</form>';
+      } else if (type === 'marketing') {
+        titleEl.textContent = 'Log Ad Spend (Writes to Marketing Tab)';
+        bodyEl.innerHTML =
+          '<form onsubmit="submitModalForm(event, \'marketing\')" class="flex flex-col gap-3">' +
+            inputRow('Date', '<input name="date" type="date" required value="' + today + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            '<div class="grid grid-cols-2 gap-3">' +
+              inputRow('Platform', '<input name="platform" value="Meta Ads" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('SKU Tag (or General)', '<select name="sku" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="General">General</option>' + skuOptions + '</select>') +
+            '</div>' +
+            inputRow('Campaign Name', '<input name="campaign" required placeholder="e.g. M9 Camera Promo" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            '<div class="grid grid-cols-3 gap-3">' +
+              inputRow('Amount', '<input name="amount" type="number" min="0.01" step="0.01" required class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Currency', '<select name="currency" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="USD">USD</option><option value="BDT">BDT</option><option value="RMB">RMB</option></select>') +
+              inputRow('FX Override', '<input name="overrideRate" type="number" step="0.0001" placeholder="Auto" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            '</div>' +
+            submitButtonsHtml('Save Ad Spend') +
+          '</form>';
+      } else if (type === 'purchase') {
+        titleEl.textContent = 'Log Purchase Restock Batch (RMB Deducts From RMB Wallet)';
+        bodyEl.innerHTML =
+          '<form onsubmit="submitModalForm(event, \'purchase\')" class="flex flex-col gap-3">' +
+            '<div class="grid grid-cols-2 gap-3">' +
+              inputRow('Date', '<input name="date" type="date" required value="' + today + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('SKU', '<select name="sku" required class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]">' + skuOptions + '</select>') +
+            '</div>' +
+            '<div class="grid grid-cols-3 gap-3">' +
+              inputRow('Qty', '<input name="qty" type="number" min="1" step="1" required class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Buying Price (Total)', '<input name="buyingPrice" type="number" min="0" step="0.01" required class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Currency', '<select name="currency" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="RMB">RMB</option><option value="BDT">BDT</option><option value="USD">USD</option></select>') +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-3">' +
+              inputRow('Shipment Cost', '<input name="shipmentCost" type="number" step="0.01" value="0" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('China Courier', '<input name="chinaCourier" type="number" step="0.01" value="0" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            '</div>' +
+            '<div class="grid grid-cols-3 gap-3">' +
+              inputRow('BD Courier', '<input name="bdCourier" type="number" step="0.01" value="0" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Other Costs', '<input name="otherExpenses" type="number" step="0.01" value="0" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('FX Override', '<input name="overrideRate" type="number" step="0.0001" placeholder="Auto" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            '</div>' +
+            submitButtonsHtml('Save Purchase') +
+          '</form>';
+      } else if (type === 'fxrate') {
+        titleEl.textContent = 'Add FX Rate (FX Rates Tab)';
+        bodyEl.innerHTML =
+          '<form onsubmit="submitModalForm(event, \'fxrate\')" class="flex flex-col gap-3">' +
+            inputRow('Date', '<input name="date" type="date" required value="' + today + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            '<div class="grid grid-cols-2 gap-3">' +
+              inputRow('RMB -> BDT', '<input name="rmbToBdt" type="number" step="0.0001" placeholder="17.85" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('USD -> BDT', '<input name="usdToBdt" type="number" step="0.0001" placeholder="122.00" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            '</div>' +
+            submitButtonsHtml('Save FX Rate') +
+          '</form>';
+      }
+
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+    }
+
+    function onSaleSkuChange() {
+      var sku = document.getElementById('sale-sku-select').value;
+      var prod = (STATE.data.products || []).find(function(p) { return p.sku === sku; });
+      if (!prod) return;
+      document.getElementById('sale-pname-input').value = prod.name || sku;
+      var priceEl = document.getElementById('sale-price-input');
+      if (prod.sellingPrice > 0) priceEl.value = prod.sellingPrice;
+      var dl = document.getElementById('sale-color-list');
+      dl.innerHTML = (prod.colors || '').split(',').map(function(c) {
+        c = c.trim();
+        return c ? '<option value="' + escAttr(c) + '"></option>' : '';
+      }).join('');
+      var jackSel = document.getElementById('sale-jack-select');
+      if (prod.jackType && jackSel) jackSel.value = prod.jackType;
+      recalcSaleTotals();
+    }
+
+    function recalcSaleTotals() {
+      var qty = Number(document.getElementById('sale-qty-input').value) || 0;
+      var price = Number(document.getElementById('sale-price-input').value) || 0;
+      var courier = Number(document.getElementById('sale-courier-input').value) || 0;
+      var adv = Number(document.getElementById('sale-advance-input').value) || 0;
+      var due = Math.max(0, (qty * price) + courier - adv);
+      document.getElementById('sale-due-input').value = due.toFixed(2);
+    }
+
+    function onWithdrawalTypeChange() {
+      var wt = document.getElementById('w-type-sel').value;
+      var fromSel = document.getElementById('w-from-sel');
+      var toInput = document.getElementById('w-to-input');
+      if (wt === 'Courier Withdrawal') {
+        fromSel.value = 'Courier';
+        toInput.value = 'Cash on Hand';
+      } else if (wt === 'bKash Withdrawal') {
+        fromSel.value = 'bKash';
+        toInput.value = 'Cash on Hand';
+      } else {
+        fromSel.value = 'Cash on Hand';
+        toInput.value = '';
+        toInput.placeholder = 'Partner Name';
+      }
+    }
+
+    function openReturnModal(rowIndex) {
+      var order = (STATE.data.orders || []).find(function(o) { return o.rowIndex === rowIndex; });
+      if (!order) return;
+      var defaultReturned = order.refundAmount > 0 ? order.refundAmount : (order.advancePayment || 0);
+      document.getElementById('modal-title').textContent = 'Return Order ' + order.orderId;
+      document.getElementById('modal-body').innerHTML =
+        '<form onsubmit="submitReturnForm(event, ' + rowIndex + ')" class="flex flex-col gap-3">' +
+          '<div class="p-3 rounded-lg bg-surface-container-low text-[12px]">' +
+            'Product: <b>' + esc(order.productName) + '</b> (×' + order.qty + ') • Order Total: <b>' + esc(fmtBdt(order.totalValue)) + '</b> • Advance: <b>' + esc(fmtBdt(order.advancePayment)) + '</b>' +
+          '</div>' +
+          '<div class="grid grid-cols-2 gap-3">' +
+            inputRow('Amount Returned to Customer (BDT)', '<input name="returnedAmount" type="number" min="0" step="0.01" value="' + defaultReturned + '" required class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            inputRow('Returned From Wallet', '<select name="refundMethod" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="Cash">Cash</option><option value="bKash">bKash</option><option value="None">None (৳0 returned)</option></select>') +
+          '</div>' +
+          inputRow('Return Reason / Notes', '<textarea name="returnReason" rows="3" required placeholder="Describe why the customer returned this order (e.g. wrong color, damaged, refused COD)..." class="w-full p-3 rounded-lg bg-surface-container-low text-[13px]"></textarea>') +
+          submitButtonsHtml('Save Return Details') +
+        '</form>';
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+    }
+
+    function submitReturnForm(e, rowIndex) {
+      e.preventDefault();
+      var fd = new FormData(e.target);
+      callSheetApi('webReturnOrder', [rowIndex, fd.get('returnedAmount'), fd.get('refundMethod'), fd.get('returnReason'), getCurrentFilters()],
+        function(res) { closeModal(); onDashboardLoaded(res.data); showToast('Return amount & reason saved'); },
+        function(err) { alert(err.message || String(err)); }
+      );
+    }
+
+    function openRefundModal(rowIndex) {
+      var order = (STATE.data.orders || []).find(function(o) { return o.rowIndex === rowIndex; });
+      if (!order) return;
+      document.getElementById('modal-title').textContent = 'Refund Order ' + order.orderId;
+      document.getElementById('modal-body').innerHTML =
+        '<form onsubmit="submitRefundForm(event, ' + rowIndex + ')" class="flex flex-col gap-3">' +
+          '<div class="p-3 rounded-lg bg-surface-container-low text-[12px]">' +
+            'Order Total: <b>' + esc(fmtBdt(order.totalValue)) + '</b> • Product: ' + esc(order.productName) +
+          '</div>' +
+          '<div class="grid grid-cols-2 gap-3">' +
+            inputRow('Refund Amount (BDT)', '<input name="refundAmount" type="number" min="1" step="0.01" value="' + order.totalValue + '" required class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            inputRow('Refund From Wallet', '<select name="refundMethod" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="bKash">bKash</option><option value="Cash">Cash</option></select>') +
+          '</div>' +
+          inputRow('Refund Reason / Note', '<input name="refundNote" required placeholder="e.g. Damaged item / customer return" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+          submitButtonsHtml('Confirm Refund') +
+        '</form>';
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+    }
+
+    function submitRefundForm(e, rowIndex) {
+      e.preventDefault();
+      var fd = new FormData(e.target);
+      callSheetApi('webRefundOrder', [rowIndex, fd.get('refundAmount'), fd.get('refundMethod'), fd.get('refundNote'), getCurrentFilters()],
+        function(res) { closeModal(); onDashboardLoaded(res.data); showToast('Refund recorded'); },
+        function(err) { alert(err.message || String(err)); }
+      );
+    }
+
+    function openEditProductModal(sku) {
+      var p = (STATE.data.products || []).find(function(x) { return x.sku === sku; });
+      if (!p || !p.rowIndex) return;
+      document.getElementById('modal-title').textContent = 'Edit ' + p.name + ' (' + p.sku + ')';
+      document.getElementById('modal-body').innerHTML =
+        '<form onsubmit="submitEditProductForm(event, ' + p.rowIndex + ')" class="flex flex-col gap-3">' +
+          '<div class="grid grid-cols-2 gap-3">' +
+            inputRow('Selling Price (BDT)', '<input name="sellingPrice" type="number" min="0" step="0.01" value="' + (p.sellingPrice || 0) + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            inputRow('Headphone Jack Type', '<select name="jackType" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="None"' + (p.jackType === 'None' ? ' selected' : '') + '>None</option><option value="Wireless"' + (p.jackType === 'Wireless' ? ' selected' : '') + '>Wireless</option><option value="3.5mm"' + (p.jackType === '3.5mm' ? ' selected' : '') + '>3.5mm</option><option value="Lightning"' + (p.jackType === 'Lightning' ? ' selected' : '') + '>Lightning</option><option value="Type-C"' + (p.jackType === 'Type-C' ? ' selected' : '') + '>Type-C</option></select>') +
+          '</div>' +
+          inputRow('Colors (comma-separated)', '<input name="colors" value="' + escAttr(p.colors || '') + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+          '<div class="grid grid-cols-2 gap-3">' +
+            inputRow('Opening Stock (Qty)', '<input name="openingStock" type="number" min="0" step="1" value="' + (p.openingStock || 0) + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            inputRow('Opening Cost / Unit (BDT)', '<input name="openingCostPerUnit" type="number" min="0" step="0.01" value="' + (p.openingCostPerUnit || 0) + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+          '</div>' +
+          submitButtonsHtml('Update Product') +
+        '</form>';
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+    }
+
+    function submitEditProductForm(e, rowIndex) {
+      e.preventDefault();
+      var payload = {};
+      new FormData(e.target).forEach(function(v, k) { payload[k] = v; });
+      callSheetApi('webUpdateProduct', [rowIndex, payload, getCurrentFilters()],
+        function(res) { closeModal(); onDashboardLoaded(res.data); showToast('Product updated'); },
+        function(err) { alert(err.message || String(err)); }
+      );
+    }
+
+    function openSkuDetail(sku) {
+      var p = (STATE.data.products || []).find(function(x) { return x.sku === sku; });
+      if (!p) return;
+      document.getElementById('modal-title').textContent = p.name + ' (' + p.sku + ')';
+      document.getElementById('modal-body').innerHTML =
+        '<div class="flex flex-col gap-3 text-[13px]">' +
+          '<div class="flex items-center justify-between"><span class="text-secondary">' + esc(p.category) + ' • Colors: ' + esc(p.colors || '—') + '</span>' + statusPillHtml(p.healthStatus) + '</div>' +
+          '<div class="grid grid-cols-2 gap-3">' +
+            statCell('Stock on Hand', p.stock + ' pcs (Open ' + p.openingStock + ' + Pur ' + p.allTimePurchasedQty + ')') +
+            statCell('Inventory Value', fmtBdt(p.inventoryValue)) +
+            statCell('Landed Cost / Unit', fmtBdt(p.landedCostPerUnit)) +
+            statCell('Selling Price', fmtBdt(p.sellingPrice || p.avgUnitPrice)) +
+            statCell('Net Revenue', fmtBdt(p.salesValue) + ' (' + p.soldQty + ' pcs)') +
+            statCell('Net SKU Profit', fmtBdt(p.profit) + ' (' + p.marginPct.toFixed(1) + '%)') +
+          '</div>' +
+        '</div>';
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+    }
+
+    function submitModalForm(e, type) {
+      e.preventDefault();
+      var formEl = e.target;
+      var btn = formEl.querySelector('button[type="submit"]');
+      if (btn) { btn.disabled = true; btn.textContent = 'Saving to Sheet...'; }
+      var payload = {};
+      new FormData(formEl).forEach(function(v, k) { payload[k] = v; });
+
+      var fnMap = {
+        sale: 'webAddSale',
+        expense: 'webAddExpense',
+        marketing: 'webAddMarketing',
+        purchase: 'webAddPurchase',
+        product: 'webAddProduct',
+        fxrate: 'webAddFxRate',
+        partner: 'webAddPartnerInvestment',
+        withdrawal: 'webAddWithdrawal',
+        rmb: 'webAddRmbTransaction'
+      };
+      callSheetApi(fnMap[type], [payload, getCurrentFilters()],
+        function(res) { closeModal(); onDashboardLoaded(res.data); showToast('Saved to Google Sheet'); },
+        function(err) {
+          if (btn) { btn.disabled = false; btn.textContent = 'Retry Save'; }
+          alert(err && err.message ? err.message : String(err));
+        }
+      );
+    }
+
+    function closeModal() { document.getElementById('modal-backdrop').classList.add('hidden'); }
+
+    /* ---------------- NAVIGATION & HELPERS ---------------- */
+    function switchView(viewId) {
+      STATE.view = viewId;
+      document.querySelectorAll('.view-section').forEach(function(el) { el.classList.add('hidden'); el.classList.remove('flex'); });
+      var active = document.getElementById('view-' + viewId);
+      if (active) { active.classList.remove('hidden'); active.classList.add('flex'); }
+      document.querySelectorAll('#sidebar .nav-item').forEach(function(btn) {
+        if (btn.getAttribute('data-view') === viewId) {
+          btn.className = 'nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors bg-primary-container text-on-primary-container font-semibold';
+        } else {
+          btn.className = 'nav-item w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-low';
+        }
+      });
+      toggleMobileSidebar(false);
+    }
+
+    function onGlobalSearch(val) {
+      var skuInput = document.getElementById('sku-search');
+      if (skuInput) skuInput.value = val;
+      if (STATE.data) { STATE.productPage = 1; renderProductPerfTable(); renderOrdersView(); }
+    }
+
+    function toggleDarkMode() {
+      var root = document.documentElement;
+      root.classList.toggle('dark');
+      document.getElementById('dark-mode-icon').textContent = root.classList.contains('dark') ? 'dark_mode' : 'light_mode';
+    }
+
+    function toggleNotifications() { document.getElementById('notif-popover').classList.toggle('hidden'); }
+
+    function toggleMobileSidebar(forceState) {
+      var sb = document.getElementById('sidebar');
+      var bd = document.getElementById('sidebar-backdrop');
+      var open = typeof forceState === 'boolean' ? forceState : sb.classList.contains('-translate-x-full');
+      if (open) { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); }
+      else { sb.classList.add('-translate-x-full'); bd.classList.add('hidden'); }
+    }
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(function() { t.classList.add('hidden'); }, 3200);
+    }
+
+    function exportReportCsv() {
+      if (!STATE.data) return;
+      var lines = [['SKU', 'Product Name', 'Category', 'Opening Stock', 'Purchased Qty', 'Sold Qty', 'Stock', 'Selling Price', 'Landed Cost BDT', 'Revenue BDT', 'Net Profit BDT', 'Margin %', 'Status']];
+      (STATE.data.products || []).forEach(function(p) {
+        lines.push([p.sku, p.name, p.category, p.openingStock, p.allTimePurchasedQty, p.soldQty, p.stock, p.sellingPrice, p.landedCostPerUnit, p.salesValue, p.profit, p.marginPct, p.healthStatus]);
+      });
+      downloadCsv('ofio-product-report.csv', lines);
+    }
+
+    function exportOrdersCsv() {
+      if (!STATE.data) return;
+      var lines = [['Date', 'Order ID', 'SKU', 'Product', 'Color', 'Jack', 'Qty', 'Unit Price', 'Courier', 'Advance', 'Due', 'Method', 'Buyer', 'Phone', 'Address', 'Note', 'Status', 'Refund']];
+      (STATE.data.orders || []).forEach(function(o) {
+        lines.push([o.date, o.orderId, o.sku, o.productName, o.color, o.jackType, o.qty, o.unitPrice, o.courierCharge, o.advancePayment, o.dueOnDelivery, o.paymentMethod, o.buyerName, o.phone, o.address, o.orderNote, o.status, o.refundAmount]);
+      });
+      downloadCsv('ofio-orders-export.csv', lines);
+    }
+
+    function downloadCsv(filename, rows) {
+      var csv = rows.map(function(r) {
+        return r.map(function(cell) { return '"' + String(cell == null ? '' : cell).replace(/"/g, '""') + '"'; }).join(',');
+      }).join('\n');
+      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a'); a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    }
+
+    function renderWithdrawalsTableHtml(rows) {
+      if (!rows.length) return '<div class="py-6 text-center text-secondary text-[13px]">No withdrawals recorded yet.</div>';
+      return '<div class="overflow-x-auto"><table class="w-full text-left"><thead><tr class="bg-surface-container-low text-secondary text-[11px] font-semibold uppercase"><th class="py-2 px-3 rounded-l-lg">Date</th><th class="py-2 px-3">Type</th><th class="py-2 px-3">From</th><th class="py-2 px-3">To / Partner</th><th class="py-2 px-3 text-right">Amount</th><th class="py-2 px-3 rounded-r-lg">Note</th></tr></thead><tbody class="divide-y divide-surface-container-low text-[13px]">' +
+        rows.map(function(w) {
+          return '<tr><td class="py-2.5 px-3 text-secondary">' + esc(w.date) + '</td><td class="py-2.5 px-3 font-medium">' + esc(w.withdrawalType) + '</td><td class="py-2.5 px-3">' + esc(w.fromAccount) + '</td><td class="py-2.5 px-3">' + esc(w.toAccount) + '</td><td class="py-2.5 px-3 text-right font-semibold tabular-nums">' + esc(fmtBdt(w.amount)) + '</td><td class="py-2.5 px-3 text-secondary">' + esc(w.note) + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+
+    function renderSteadfastTableHtml(rows) {
+      return '<div class="overflow-x-auto"><table class="w-full text-left"><thead><tr class="bg-surface-container-low text-secondary text-[11px] font-semibold uppercase"><th class="py-2 px-3 rounded-l-lg">Date</th><th class="py-2 px-3 text-right">Delivered</th><th class="py-2 px-3 text-right">Delivery Fee</th><th class="py-2 px-3 text-right">COD Charge</th><th class="py-2 px-3 text-right">Cash Received</th><th class="py-2 px-3 rounded-r-lg text-center">Status</th></tr></thead><tbody class="divide-y divide-surface-container-low text-[13px]">' +
+        rows.map(function(s) {
+          return '<tr><td class="py-2.5 px-3 text-secondary">' + esc(s.date) + '</td><td class="py-2.5 px-3 text-right tabular-nums">' + esc(fmtBdt(s.amountDelivered)) + '</td><td class="py-2.5 px-3 text-right tabular-nums">' + esc(fmtBdt(s.payableDeliveryCharge)) + '</td><td class="py-2.5 px-3 text-right tabular-nums">' + esc(fmtBdt(s.codCharge)) + '</td><td class="py-2.5 px-3 text-right font-semibold tabular-nums text-emerald-800">' + esc(fmtBdt(s.amountReceived)) + '</td><td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ' + (s.status.toLowerCase() === 'paid' ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800') + '">' + esc(s.status) + '</span></td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+
+    function renderExpensesTableHtml(rows) {
+      return '<div class="overflow-x-auto"><table class="w-full text-left"><thead><tr class="bg-surface-container-low text-secondary text-[11px] font-semibold uppercase"><th class="py-2 px-3 rounded-l-lg">Date</th><th class="py-2 px-3">Description</th><th class="py-2 px-3">Category</th><th class="py-2 px-3 text-right">Original</th><th class="py-2 px-3 text-right">FX Rate</th><th class="py-2 px-3 rounded-r-lg text-right">Amount BDT</th></tr></thead><tbody class="divide-y divide-surface-container-low text-[13px]">' +
+        rows.map(function(e) {
+          return '<tr><td class="py-2.5 px-3 text-secondary">' + esc(e.date) + '</td><td class="py-2.5 px-3 font-medium">' + esc(e.itemDescription) + '</td><td class="py-2.5 px-3 text-secondary">' + esc(e.category) + '</td><td class="py-2.5 px-3 text-right tabular-nums">' + DECIMAL_FMT.format(e.amount) + ' ' + esc(e.currency) + '</td><td class="py-2.5 px-3 text-right tabular-nums">' + (e.fxRateUsed ? e.fxRateUsed.toFixed(2) : '1.00') + '</td><td class="py-2.5 px-3 text-right font-semibold tabular-nums">' + esc(fmtBdt(e.amountBdt)) + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+
+    function renderCampaignsTableHtml(rows) {
+      return '<div class="overflow-x-auto"><table class="w-full text-left"><thead><tr class="bg-surface-container-low text-secondary text-[11px] font-semibold uppercase"><th class="py-2 px-3 rounded-l-lg">Campaign</th><th class="py-2 px-3">Platform</th><th class="py-2 px-3">SKU Tag</th><th class="py-2 px-3 text-right">Spend (BDT)</th><th class="py-2 px-3 text-right">Attributed Rev</th><th class="py-2 px-3 text-right">ROAS</th><th class="py-2 px-3 rounded-r-lg text-center">Status</th></tr></thead><tbody class="divide-y divide-surface-container-low text-[13px]">' +
+        rows.map(function(c) {
+          return '<tr><td class="py-2.5 px-3 font-medium">' + esc(c.campaign) + '</td><td class="py-2.5 px-3 text-secondary">' + esc(c.platform) + '</td><td class="py-2.5 px-3 font-mono text-[12px]">' + esc(c.skuTag) + '</td><td class="py-2.5 px-3 text-right tabular-nums">' + esc(fmtBdt(c.spendBdt)) + '</td><td class="py-2.5 px-3 text-right tabular-nums">' + esc(fmtBdt(c.attributedRevenue)) + '</td><td class="py-2.5 px-3 text-right font-semibold tabular-nums">' + (c.roas > 0 ? c.roas.toFixed(2) + 'x' : '—') + '</td><td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ' + (c.statusFlag === 'Profitable' ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800') + '">' + esc(c.statusFlag) + '</span></td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+
+    function kpiMiniCard(title, value, sub) {
+      return '<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-surface-container/50"><div class="text-[11px] font-semibold uppercase tracking-wider text-secondary">' + esc(title) + '</div><div class="mt-1 text-[22px] font-semibold tabular-nums text-on-surface">' + esc(value) + '</div><div class="mt-1 text-[12px] text-secondary">' + esc(sub) + '</div></div>';
+    }
+
+    function summaryMiniCard(title, value, sub, badge) {
+      return '<div class="bg-surface-container-low p-4 rounded-lg flex flex-col justify-between"><div class="flex items-center justify-between gap-2"><span class="text-[12px] font-semibold text-on-surface">' + esc(title) + '</span><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-semibold">' + esc(badge) + '</span></div><div class="my-2 text-[22px] font-semibold tabular-nums">' + esc(value) + '</div><div class="text-[12px] text-secondary">' + esc(sub) + '</div></div>';
+    }
+
+    function statusPillHtml(status) {
+      if (status === 'Healthy') return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Healthy</span>';
+      if (status === 'Low Stock') return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-[11px] font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Low Stock</span>';
+      return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 text-red-800 text-[11px] font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>' + esc(status) + '</span>';
+    }
+
+    function noteColorClass(color) {
+      if (color === 'Red') return 'bg-red-100 text-red-800 border border-red-200';
+      if (color === 'Amber') return 'bg-amber-100 text-amber-900 border border-amber-200';
+      if (color === 'Blue') return 'bg-sky-100 text-sky-900 border border-sky-200';
+      if (color === 'Green') return 'bg-emerald-100 text-emerald-900 border border-emerald-200';
+      return 'bg-surface-container text-on-surface';
+    }
+
+    function orderStatusSelectClass(status) {
+      if (status === 'Delivered') return 'bg-emerald-50 text-emerald-800';
+      if (status === 'Returned' || status === 'Refunded') return 'bg-red-50 text-red-800';
+      return 'bg-amber-50 text-amber-800';
+    }
+
+    function statCell(label, val) {
+      return '<div class="p-3 rounded-lg bg-surface-container-low"><div class="text-[11px] text-secondary uppercase">' + esc(label) + '</div><div class="mt-0.5 font-semibold tabular-nums">' + esc(val) + '</div></div>';
+    }
+
+    function inputRow(label, controlHtml) {
+      return '<label class="flex flex-col gap-1"><span class="text-[11px] font-semibold uppercase tracking-wider text-secondary">' + esc(label) + '</span>' + controlHtml + '</label>';
+    }
+
+    function submitButtonsHtml(label) {
+      return '<div class="flex items-center justify-end gap-2 pt-3 border-t border-surface-container mt-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-surface-container-low text-[12px] font-medium">Cancel</button><button type="submit" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[12px] font-medium hover:opacity-90">' + esc(label) + '</button></div>';
+    }
+
+    function buildSparklineSvg(values, color) {
+      if (!values || values.length < 2) return '';
+      var min = Math.min.apply(null, values), max = Math.max.apply(null, values);
+      if (max === min) max = min + 1;
+      var W = 72, H = 22;
+      var d = values.map(function(v, idx) {
+        var x = (idx / (values.length - 1)) * W;
+        var y = H - ((v - min) / (max - min)) * (H - 4) - 2;
+        return (idx === 0 ? 'M ' : 'L ') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }).join(' ');
+      return '<svg class="w-16 h-6 overflow-visible" fill="none" viewBox="0 0 ' + W + ' ' + H + '"><path d="' + d + '" stroke="' + color + '" stroke-width="2" stroke-linecap="round" /></svg>';
+    }
+
+    function fmtMoney(n) { return CURRENCY_FMT.format(Math.round(Number(n) || 0)); }
+    function fmtBdt(n) { var num = Number(n) || 0; return (num < 0 ? '-৳' : '৳') + CURRENCY_FMT.format(Math.abs(Math.round(num))); }
+    function fmtCompact(n) {
+      var num = Number(n) || 0, abs = Math.abs(num), sign = num < 0 ? '-' : '';
+      if (abs >= 1000000) return sign + '৳' + (abs / 1000000).toFixed(2) + 'M';
+      if (abs >= 1000) return sign + '৳' + (abs / 1000).toFixed(1) + 'k';
+      return fmtBdt(num);
+    }
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function escAttr(s) { return esc(s).replace(/'/g, '&#39;'); }
+  </script>
+</body>
+</html>

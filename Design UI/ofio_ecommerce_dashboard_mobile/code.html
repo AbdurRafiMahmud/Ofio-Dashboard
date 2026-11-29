@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-tertiary-fixed": "#191c1f", "error": "#ba1a1a", "on-secondary-fixed": "#141b2b", "inverse-primary": "#ffb68a", "on-primary-fixed-variant": "#6d3914", "on-tertiary": "#ffffff", "on-primary-container": "#6e3a15", "secondary": "#575e70", "surface-tint": "#895029", "secondary-fixed-dim": "#c0c6db", "surface-dim": "#dadada", "tertiary": "#5c5f62", "on-tertiary-container": "#45484b", "surface": "#f9f9f9", "secondary-container": "#d9dff5", "surface-container-highest": "#e2e2e2", "on-background": "#1a1c1c", "tertiary-fixed-dim": "#c4c7ca", "inverse-on-surface": "#f0f1f1", "on-surface": "#1a1c1c", "primary": "#895029", "on-primary-fixed": "#321300", "tertiary-fixed": "#e0e2e6", "inverse-surface": "#2f3131", "on-secondary-container": "#5c6274", "surface-bright": "#f9f9f9", "secondary-fixed": "#dce2f7", "on-tertiary-fixed-variant": "#44474a", "primary-fixed-dim": "#ffb68a", "background": "#f9f9f9", "primary-container": "#f0a678", "surface-variant": "#e2e2e2", "on-error": "#ffffff", "surface-container-low": "#f3f3f3", "primary-fixed": "#ffdbc8", "on-error-container": "#93000a", "on-primary": "#ffffff", "outline": "#85746a", "on-surface-variant": "#52443c", "on-secondary": "#ffffff", "surface-container": "#eeeeee", "tertiary-container": "#b4b7bb", "error-container": "#ffdad6", "surface-container-lowest": "#ffffff", "surface-container-high": "#e8e8e8", "on-secondary-fixed-variant": "#404758", "outline-variant": "#d7c2b7" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-lg": "1.5rem", "margin-mobile": "1rem", "margin": "2rem", "gutter-sm": "1rem", "space-xs": "0.25rem", "space-xl": "2rem", "gutter": "1.5rem", "space-sm": "0.5rem", "space-md": "1rem" }, fontFamily: { "headline-sm": ["Inter"], "label-md": ["Inter"], "label-sm": ["Inter"], "headline-lg-mobile": ["Inter"], "headline-lg": ["Inter"], "body-lg": ["Inter"], "body-sm": ["Inter"], "body-md": ["Inter"], "tabular-stat": ["Inter"], "headline-xl": ["Inter"], "headline-xl-mobile": ["Inter"], "headline-md": ["Inter"], "label-lg": ["Inter"] }, fontSize: { "headline-sm": ["16px", { lineHeight: "24px", letterSpacing: "-0.01em", fontWeight: "600" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "500" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }], "headline-lg-mobile": ["22px", { lineHeight: "30px", letterSpacing: "-0.015em", fontWeight: "600" }], "headline-lg": ["28px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "600" }], "body-lg": ["16px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "400" }], "body-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "400" }], "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }], "tabular-stat": ["24px", { lineHeight: "32px", letterSpacing: "-0.02em", fontWeight: "600" }], "headline-xl": ["36px", { lineHeight: "44px", letterSpacing: "-0.025em", fontWeight: "600" }], "headline-xl-mobile": ["28px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "600" }], "headline-md": ["20px", { lineHeight: "28px", letterSpacing: "-0.015em", fontWeight: "600" }], "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "500" }] } } } };</script><style>@layer base { html, body { width: 100vw; margin: 0; padding: 0; min-height: 100%; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-16 px-gutter-sm flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">Ofio</span><span class="text-outline-variant font-body-sm text-body-sm">/</span><h1 class="font-headline-sm text-headline-sm text-on-surface truncate max-w-[140px]">Overview</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Toggle Light and Dark Mode" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">dark_mode</span></button><button aria-label="Merchant Profile" class="w-11 h-11 flex items-center justify-center rounded-full"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrClxT0ZUUb7z9DSYQbDUeqDdaqqETHHc9dLK8qUjAKmiP7uKObYbp_YWXzfVjZF9Ao034_z-jCp0h-c4Jfi5Ed-DEvNQ5MvUkgFtUtv66nj0oY1FigDNRGPue4nEHijHTB3emIxTilLZAMmn-xxuqAkckBHNUusv9QnokcR14uGXNm09aYKZIx6blJJJpXVKdFLomXJqYFTeXjUEPz08SwIDCRKdorSJL5LwkMsm7MBQF27wXpvtm5K"/></button></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full px-margin-mobile pb-space-lg gap-space-lg">
+<!-- Mobile Sub-Header & Live Operational Context -->
+<section class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium uppercase tracking-wider">Live Store Health</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md shadow-sm active:scale-95 transition-transform" id="timeRangeBtn">
+<span class="material-symbols-outlined text-[16px] text-primary">calendar_today</span>
+<span>Last 30 Days</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<button aria-label="Refresh Data" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant active:rotate-180 transition-transform duration-500" id="refreshBtn">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+</button>
+</div>
+</div>
+<!-- Store Profile & Channel Tag -->
+<div class="flex items-center justify-between bg-surface-container-lowest p-space-md rounded-xl shadow-[0_1px_3px_0_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary font-bold font-headline-sm text-headline-sm">
+          OF
+        </div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Ofio Flagship</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Dhaka, Bangladesh · BDT (৳)</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 bg-secondary-fixed/50 px-2.5 py-1 rounded-full text-on-secondary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">storefront</span>
+<span>Omnichannel</span>
+</div>
+</div>
+</section>
+<!-- KPI Grid (3 rows x 2 columns) -->
+<section class="grid grid-cols-2 gap-space-sm">
+<!-- 1. Revenue -->
+<div class="flex flex-col justify-between p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_3px_0_rgba(0,0,0,0.04)]">
+<div class="flex items-start justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Revenue</span>
+<span class="px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm font-semibold flex items-center">
+          +14.2%
+        </span>
+</div>
+<div class="mt-space-sm">
+<div class="font-tabular-stat text-tabular-stat text-on-surface">৳1,485,200</div>
+<!-- Sparkline Revenue -->
+<div class="h-6 w-full mt-2">
+<svg class="w-full h-full text-emerald-600 overflow-visible" preserveaspectratio="none" viewbox="0 0 100 24">
+<path d="M0,20 Q20,16 35,18 T65,8 T100,2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- 2. Net Profit -->
+<div class="flex flex-col justify-between p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_3px_0_rgba(0,0,0,0.04)]">
+<div class="flex items-start justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Net Profit</span>
+<span class="px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm font-semibold flex items-center">
+          +8.6%
+        </span>
+</div>
+<div class="mt-space-sm">
+<div class="font-tabular-stat text-tabular-stat text-on-surface">৳362,400</div>
+<!-- Sparkline Net Profit -->
+<div class="h-6 w-full mt-2">
+<svg class="w-full h-full text-primary overflow-visible" preserveaspectratio="none" viewbox="0 0 100 24">
+<path d="M0,18 Q25,22 45,14 T75,9 T100,4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- 3. Cash Received -->
+<div class="flex flex-col justify-between p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_3px_0_rgba(0,0,0,0.04)]">
+<div class="flex items-start justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Cash In</span>
+<span class="px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm font-semibold flex items-center">
+          +11.0%
+        </span>
+</div>
+<div class="mt-space-sm">
+<div class="font-tabular-stat text-tabular-stat text-on-surface">৳980,500</div>
+<!-- Sparkline Cash Received -->
+<div class="h-6 w-full mt-2">
+<svg class="w-full h-full text-emerald-600 overflow-visible" preserveaspectratio="none" viewbox="0 0 100 24">
+<path d="M0,19 Q30,12 50,15 T80,7 T100,5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- 4. Pending COD -->
+<div class="flex flex-col justify-between p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_3px_0_rgba(0,0,0,0.04)]">
+<div class="flex items-start justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Pending COD</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-medium">
+          -3.4%
+        </span>
+</div>
+<div class="mt-space-sm">
+<div class="font-tabular-stat text-tabular-stat text-on-surface">৳214,800</div>
+<!-- Sparkline COD -->
+<div class="h-6 w-full mt-2">
+<svg class="w-full h-full text-secondary overflow-visible" preserveaspectratio="none" viewbox="0 0 100 24">
+<path d="M0,10 Q25,12 50,8 T80,14 T100,16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- 5. Inventory Value -->
+<div class="flex flex-col justify-between p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_3px_0_rgba(0,0,0,0.04)]">
+<div class="flex items-start justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Inventory Val.</span>
+<span class="px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> 6 Low
+        </span>
+</div>
+<div class="mt-space-sm">
+<div class="font-tabular-stat text-tabular-stat text-on-surface">৳845,000</div>
+<!-- Sparkline Inventory -->
+<div class="h-6 w-full mt-2">
+<svg class="w-full h-full text-amber-600 overflow-visible" preserveaspectratio="none" viewbox="0 0 100 24">
+<path d="M0,14 Q30,10 50,15 T85,11 T100,15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- 6. Ad Spend / ROAS -->
+<div class="flex flex-col justify-between p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_3px_0_rgba(0,0,0,0.04)]">
+<div class="flex items-start justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Ad Spend · ROAS</span>
+<span class="px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm font-semibold">
+          +18.5%
+        </span>
+</div>
+<div class="mt-space-sm">
+<div class="font-tabular-stat text-tabular-stat text-on-surface">৳68.2k <span class="text-label-md text-primary font-bold">/ 5.3x</span></div>
+<!-- Sparkline Ads -->
+<div class="h-6 w-full mt-2">
+<svg class="w-full h-full text-primary-container overflow-visible" preserveaspectratio="none" viewbox="0 0 100 24">
+<path d="M0,22 Q25,18 45,9 T75,7 T100,3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"></path>
+</svg>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Charts Section -->
+<section class="flex flex-col gap-space-md">
+<!-- Chart 1: Weekly Profit Trend -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_3px_0_rgba(0,0,0,0.04)] flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Weekly Profit Trend</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Net margin performance over 6 weeks</p>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm font-semibold">
+          Avg 24.4%
+        </span>
+</div>
+<!-- Trend Area SVG -->
+<div class="relative w-full h-36 mt-1 flex flex-col justify-end">
+<svg class="w-full h-28" preserveaspectratio="none" viewbox="0 0 320 100">
+<defs>
+<lineargradient id="profitGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#f0a678" stop-opacity="0.38"></stop>
+<stop offset="100%" stop-color="#f0a678" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line stroke="#eeeeee" stroke-dasharray="3,3" stroke-width="1" x1="0" x2="320" y1="20" y2="20"></line>
+<line stroke="#eeeeee" stroke-dasharray="3,3" stroke-width="1" x1="0" x2="320" y1="55" y2="55"></line>
+<line stroke="#eeeeee" stroke-width="1" x1="0" x2="320" y1="90" y2="90"></line>
+<!-- Area & Line -->
+<polygon fill="url(#profitGrad)" points="10,85 60,65 120,72 180,38 240,45 300,18 300,90 10,90"></polygon>
+<polyline fill="none" points="10,85 60,65 120,72 180,38 240,45 300,18" stroke="#895029" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></polyline>
+<!-- Highlight Nodes -->
+<circle cx="60" cy="65" fill="#ffffff" r="3.5" stroke="#895029" stroke-width="2"></circle>
+<circle cx="180" cy="38" fill="#ffffff" r="3.5" stroke="#895029" stroke-width="2"></circle>
+<circle cx="300" cy="18" fill="#895029" r="4.5" stroke="#ffffff" stroke-width="2"></circle>
+</svg>
+<!-- X-Axis Labels -->
+<div class="flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm pt-2">
+<span>W1 (৳48k)</span>
+<span>W2</span>
+<span>W3</span>
+<span>W4</span>
+<span>W5</span>
+<span class="font-semibold text-primary">W6 (৳82k)</span>
+</div>
+</div>
+</div>
+<!-- Chart 2: Expense Split (Donut Chart + Breakdown) -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_3px_0_rgba(0,0,0,0.04)] flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Operating Outflow</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Expense breakdown (৳1,122,800 total)</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">pie_chart</span>
+</div>
+<div class="flex items-center gap-space-md mt-2">
+<!-- Minimal SVG Donut -->
+<div class="relative w-28 h-28 flex-shrink-0 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 42 42">
+<!-- Background base -->
+<circle cx="21" cy="21" fill="transparent" r="15.91549430918954" stroke="#f3f3f3" stroke-width="6"></circle>
+<!-- COGS (48%) -->
+<circle cx="21" cy="21" fill="transparent" r="15.91549430918954" stroke="#895029" stroke-dasharray="48 52" stroke-dashoffset="0" stroke-width="6"></circle>
+<!-- Logistics (24%) -->
+<circle cx="21" cy="21" fill="transparent" r="15.91549430918954" stroke="#f0a678" stroke-dasharray="24 76" stroke-dashoffset="-48" stroke-width="6"></circle>
+<!-- Marketing & Ads (16%) -->
+<circle cx="21" cy="21" fill="transparent" r="15.91549430918954" stroke="#575e70" stroke-dasharray="16 84" stroke-dashoffset="-72" stroke-width="6"></circle>
+<!-- Operations & Fees (12%) -->
+<circle cx="21" cy="21" fill="transparent" r="15.91549430918954" stroke="#dadada" stroke-dasharray="12 88" stroke-dashoffset="-88" stroke-width="6"></circle>
+</svg>
+<div class="absolute flex flex-col items-center justify-center text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Spend</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">75%</span>
+</div>
+</div>
+<!-- Legend and Percentages -->
+<div class="flex-1 flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="text-on-surface">Product COGS</span>
+</div>
+<span class="font-medium text-on-surface">48%</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="text-on-surface">Courier &amp; Packaging</span>
+</div>
+<span class="font-medium text-on-surface">24%</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="text-on-surface">Meta &amp; Google Ads</span>
+</div>
+<span class="font-medium text-on-surface">16%</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-dim"></span>
+<span class="text-on-surface">Gateway &amp; Platform</span>
+</div>
+<span class="font-medium text-on-surface">12%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Segmented Tabs Section -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex p-1 bg-surface-container rounded-xl">
+<button class="tab-button flex-1 py-2 text-center rounded-lg font-label-md text-label-md font-semibold transition-all bg-surface-container-lowest text-primary shadow-sm" data-tab="tab-cashflow">
+        Cash Flow
+      </button>
+<button class="tab-button flex-1 py-2 text-center rounded-lg font-label-md text-label-md font-medium text-on-surface-variant transition-all hover:text-on-surface" data-tab="tab-expenses">
+        Expenses
+      </button>
+<button class="tab-button flex-1 py-2 text-center rounded-lg font-label-md text-label-md font-medium text-on-surface-variant transition-all hover:text-on-surface" data-tab="tab-marketing">
+        Marketing
+      </button>
+</div>
+<!-- Tab Content 1: Cash Flow & Courier COD -->
+<div class="tab-content flex flex-col gap-space-sm" id="tab-cashflow">
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_3px_0_rgba(0,0,0,0.04)] flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">local_shipping</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Courier COD Payouts</span>
+</div>
+<span class="font-label-sm text-label-sm text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full font-semibold">
+            Next Payout: Tomorrow
+          </span>
+</div>
+<!-- Pathao Courier Entry -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-red-600 font-bold font-label-sm text-label-sm">
+              P
+            </div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Pathao Logistics</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">114 Parcels Delivered</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">৳132,450</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Auto transfer</span>
+</div>
+</div>
+<!-- Steadfast Courier Entry -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-sky-100 flex items-center justify-center text-sky-700 font-bold font-label-sm text-label-sm">
+              S
+            </div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Steadfast Courier</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">68 Parcels Delivered</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">৳82,350</span>
+<span class="font-label-sm text-label-sm text-amber-700">Verifying POD</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Tab Content 2: Expenses Details (hidden by default) -->
+<div class="tab-content hidden flex flex-col gap-space-sm" id="tab-expenses">
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_3px_0_rgba(0,0,0,0.04)] flex flex-col gap-2">
+<div class="flex justify-between items-center text-on-surface font-body-md text-body-md py-1">
+<span>Garment Manufacturing &amp; Fabric</span>
+<span class="font-semibold">৳538,900</span>
+</div>
+<div class="flex justify-between items-center text-on-surface font-body-md text-body-md py-1">
+<span>Packaging Box &amp; Eco Poly</span>
+<span class="font-semibold">৳42,200</span>
+</div>
+<div class="flex justify-between items-center text-on-surface font-body-md text-body-md py-1">
+<span>Delivery Fleet Surcharges</span>
+<span class="font-semibold">৳226,800</span>
+</div>
+<div class="flex justify-between items-center text-on-surface font-body-md text-body-md py-1">
+<span>bkash / Nagad Gateway Fees (1.5%)</span>
+<span class="font-semibold">৳22,278</span>
+</div>
+</div>
+</div>
+<!-- Tab Content 3: Marketing Details (hidden by default) -->
+<div class="tab-content hidden flex flex-col gap-space-sm" id="tab-marketing">
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_3px_0_rgba(0,0,0,0.04)] flex flex-col gap-2.5">
+<div class="flex justify-between items-center">
+<div>
+<div class="font-label-lg text-label-lg font-semibold text-on-surface">Meta Advantage+ Shopping</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">৳48,500 spend · 5.8x ROAS</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm font-semibold">Active</span>
+</div>
+<div class="flex justify-between items-center">
+<div>
+<div class="font-label-lg text-label-lg font-semibold text-on-surface">Google Search Brand Key</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">৳19,700 spend · 4.2x ROAS</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm font-semibold">Active</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Performance List -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Product Unit Economics</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Stock, margin &amp; profit health</p>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-semibold">View All</span>
+</div>
+<!-- SKU Search & Quick Filter -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-[20px] text-on-surface-variant">search</span>
+<input class="w-full h-10 pl-10 pr-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md placeholder:text-outline-variant outline-none shadow-sm focus:shadow-md transition-shadow" id="skuSearchInput" placeholder="Search SKU or product title..." type="text"/>
+</div>
+<!-- Product Cards -->
+<div class="flex flex-col gap-space-sm" id="productList">
+<!-- Product 1: Linen Overshirt Olive -->
+<div class="product-item p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_3px_0_rgba(0,0,0,0.04)] flex flex-col gap-2">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">SKU: OF-LNN-OLV</span>
+<span class="product-title font-label-lg text-label-lg text-on-surface font-semibold">Linen Overshirt Olive</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm font-semibold flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Healthy
+          </span>
+</div>
+<div class="flex items-center justify-between pt-1 border-t-0 bg-surface-container-low/40 p-2 rounded-lg">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Stock Available</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">42 units</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Profit</span>
+<span class="font-headline-sm text-headline-sm text-emerald-700 font-semibold">৳42.8k</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Margin</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">38.5%</span>
+</div>
+</div>
+</div>
+<!-- Product 2: Silk Blend Scarf Beige -->
+<div class="product-item p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_3px_0_rgba(0,0,0,0.04)] flex flex-col gap-2">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">SKU: OF-SCARF-BGE</span>
+<span class="product-title font-label-lg text-label-lg text-on-surface font-semibold">Silk Blend Scarf Beige</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-label-sm text-label-sm font-semibold flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Low Stock
+          </span>
+</div>
+<div class="flex items-center justify-between pt-1 bg-surface-container-low/40 p-2 rounded-lg">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Stock Available</span>
+<span class="font-headline-sm text-headline-sm text-amber-800 font-semibold">4 units</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Profit</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">৳14.5k</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Margin</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">29.2%</span>
+</div>
+</div>
+</div>
+<!-- Product 3: Printed Graphic Tee V2 -->
+<div class="product-item p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_3px_0_rgba(0,0,0,0.04)] flex flex-col gap-2">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">SKU: OF-TEE-GPH2</span>
+<span class="product-title font-label-lg text-label-lg text-on-surface font-semibold">Printed Graphic Tee V2</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-red-50 text-red-800 font-label-sm text-label-sm font-semibold flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-red-600"></span> Losing Money
+          </span>
+</div>
+<div class="flex items-center justify-between pt-1 bg-surface-container-low/40 p-2 rounded-lg">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Stock Available</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">85 units</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Profit</span>
+<span class="font-headline-sm text-headline-sm text-red-700 font-semibold">-৳4.2k</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Margin</span>
+<span class="font-headline-sm text-headline-sm text-red-700 font-semibold">-6.5%</span>
+</div>
+</div>
+</div>
+<!-- Product 4: Minimalist Leather Tote -->
+<div class="product-item p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_3px_0_rgba(0,0,0,0.04)] flex flex-col gap-2">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">SKU: OF-TOTE-LTH</span>
+<span class="product-title font-label-lg text-label-lg text-on-surface font-semibold">Minimalist Leather Tote</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm font-semibold flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Healthy
+          </span>
+</div>
+<div class="flex items-center justify-between pt-1 bg-surface-container-low/40 p-2 rounded-lg">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Stock Available</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">31 units</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Profit</span>
+<span class="font-headline-sm text-headline-sm text-emerald-700 font-semibold">৳58.9k</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Margin</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">44.0%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Scripts for Tabs, Search & Theme Micro-interactions -->
+<script>
+    // Tab Switching Logic
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetTab = btn.getAttribute('data-tab');
+        
+        tabButtons.forEach(b => {
+          b.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-semibold');
+          b.classList.add('text-on-surface-variant', 'font-medium');
+        });
+        
+        btn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-semibold');
+        btn.classList.remove('text-on-surface-variant', 'font-medium');
+
+        tabContents.forEach(content => {
+          if (content.id === targetTab) {
+            content.classList.remove('hidden');
+          } else {
+            content.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // SKU Client Search Filter
+    const searchInput = document.getElementById('skuSearchInput');
+    const productItems = document.querySelectorAll('.product-item');
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        productItems.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          if (text.includes(query)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    }
+
+    // Refresh Micro-Interaction
+    const refreshBtn = document.getElementById('refreshBtn');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', () => {
+        refreshBtn.classList.add('animate-spin');
+        setTimeout(() => {
+          refreshBtn.classList.remove('animate-spin');
+        }, 600);
+      });
+    }
+
+    // Time Range Micro Toggle
+    const timeRangeBtn = document.getElementById('timeRangeBtn');
+    const ranges = ['Today', 'Last 7 Days', 'Last 30 Days', 'This Quarter'];
+    let currentIdx = 2;
+    if (timeRangeBtn) {
+      timeRangeBtn.addEventListener('click', () => {
+        currentIdx = (currentIdx + 1) % ranges.length;
+        const spanText = timeRangeBtn.querySelector('span:nth-child(2)');
+        if (spanText) spanText.textContent = ranges[currentIdx];
+      });
+    }
+  </script>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a aria-current="page" class="flex-1 flex flex-col items-center justify-center min-h-[44px] gap-0.5 transition-colors text-primary font-semibold" data-path="overview" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-sm text-label-sm">Overview</span></a><a class="flex-1 flex flex-col items-center justify-center min-h-[44px] gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" data-path="orders" href="#"><span class="material-symbols-outlined text-[22px]">receipt_long</span><span class="font-label-sm text-label-sm">Orders</span></a><a class="flex-1 flex flex-col items-center justify-center min-h-[44px] gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" data-path="products" href="#"><span class="material-symbols-outlined text-[22px]">inventory_2</span><span class="font-label-sm text-label-sm">Products</span></a><a class="flex-1 flex flex-col items-center justify-center min-h-[44px] gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" data-path="analytics" href="#"><span class="material-symbols-outlined text-[22px]">monitoring</span><span class="font-label-sm text-label-sm">Analytics</span></a></div></nav></body></html>

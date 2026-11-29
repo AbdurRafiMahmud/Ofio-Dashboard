@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        margin: 0;
+        padding: 16px;
+        color: #111827;
+        background: #ffffff;
+      }
+      .field { margin-bottom: 12px; }
+      label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 4px;
+      }
+      input, select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      .row { display: flex; gap: 10px; }
+      .row .field { flex: 1; }
+      .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      button {
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid #d1d5db;
+        background: #ffffff;
+        color: #374151;
+      }
+      button.primary {
+        background: #111827;
+        border-color: #111827;
+        color: #ffffff;
+      }
+      button:disabled { opacity: 0.6; cursor: not-allowed; }
+      #msg {
+        margin-top: 10px;
+        font-size: 12px;
+        min-height: 16px;
+      }
+      .ok { color: #166534; }
+      .err { color: #991b1b; }
+    </style>
+  </head>
+  <body>
+    <form id="saleForm" onsubmit="return handleSubmit(event)">
+      <div class="row">
+        <div class="field">
+          <label for="date">Date</label>
+          <input id="date" type="date" required />
+        </div>
+        <div class="field">
+          <label for="orderId">Order ID</label>
+          <input id="orderId" type="text" placeholder="e.g. ORD-1001" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="sku">SKU</label>
+        <select id="sku" required></select>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="qty">Qty</label>
+          <input id="qty" type="number" min="1" step="1" value="1" required />
+        </div>
+        <div class="field">
+          <label for="unitPrice">Unit Price (BDT)</label>
+          <input id="unitPrice" type="number" min="0" step="0.01" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="channel">Channel</label>
+          <input id="channel" type="text" placeholder="e.g. Facebook, Website" />
+        </div>
+        <div class="field">
+          <label for="status">Status</label>
+          <select id="status" required></select>
+        </div>
+      </div>
+
+      <div id="msg"></div>
+
+      <div class="actions">
+        <button type="button" onclick="google.script.host.close()">Close</button>
+        <button type="submit" id="saveBtn" class="primary">Save Sale</button>
+      </div>
+    </form>
+
+    <script>
+      function init() {
+        google.script.run
+          .withSuccessHandler(function (opts) {
+            document.getElementById('date').value = opts.today || '';
+            fillSelect('sku', opts.skus, 'No SKUs in Products tab');
+            fillSelect('status', opts.statuses);
+          })
+          .withFailureHandler(showError)
+          .getSaleFormOptions();
+      }
+
+      function fillSelect(id, items, emptyLabel) {
+        var el = document.getElementById(id);
+        el.textContent = '';
+        if (!items || items.length === 0) {
+          var opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = emptyLabel || '— None —';
+          el.appendChild(opt);
+          return;
+        }
+        items.forEach(function (val) {
+          var opt = document.createElement('option');
+          opt.value = val;
+          opt.textContent = val;
+          el.appendChild(opt);
+        });
+      }
+
+      function handleSubmit(e) {
+        e.preventDefault();
+        var btn = document.getElementById('saveBtn');
+        btn.disabled = true;
+        setMsg('Saving...', '');
+
+        var payload = {
+          date: document.getElementById('date').value,
+          orderId: document.getElementById('orderId').value,
+          sku: document.getElementById('sku').value,
+          qty: document.getElementById('qty').value,
+          unitPrice: document.getElementById('unitPrice').value,
+          channel: document.getElementById('channel').value,
+          status: document.getElementById('status').value
+        };
+
+        google.script.run
+          .withSuccessHandler(function (res) {
+            btn.disabled = false;
+            setMsg('Saved Order ' + res.orderId + ' (' + res.sku + ') at row ' + res.row + '.', 'ok');
+            document.getElementById('orderId').value = '';
+            document.getElementById('qty').value = '1';
+            document.getElementById('unitPrice').value = '';
+          })
+          .withFailureHandler(function (err) {
+            btn.disabled = false;
+            showError(err);
+          })
+          .submitAddSale(payload);
+        return false;
+      }
+
+      function showError(err) {
+        setMsg(err && err.message ? err.message : String(err), 'err');
+      }
+
+      function setMsg(text, cls) {
+        var el = document.getElementById('msg');
+        el.className = cls || '';
+        el.textContent = text;
+      }
+
+      init();
+    </script>
+  </body>
+</html>

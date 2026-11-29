@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-fixed": "#191c1f", "error": "#ba1a1a", "on-secondary-fixed": "#141b2b", "inverse-primary": "#ffb68a", "on-primary-fixed-variant": "#6d3914", "on-tertiary": "#ffffff", "on-primary-container": "#6e3a15", "secondary": "#575e70", "surface-tint": "#895029", "secondary-fixed-dim": "#c0c6db", "surface-dim": "#dadada", "tertiary": "#5c5f62", "on-tertiary-container": "#45484b", "surface": "#f9f9f9", "secondary-container": "#d9dff5", "surface-container-highest": "#e2e2e2", "on-background": "#1a1c1c", "tertiary-fixed-dim": "#c4c7ca", "inverse-on-surface": "#f0f1f1", "on-surface": "#1a1c1c", "primary": "#895029", "on-primary-fixed": "#321300", "tertiary-fixed": "#e0e2e6", "inverse-surface": "#2f3131", "on-secondary-container": "#5c6274", "surface-bright": "#f9f9f9", "secondary-fixed": "#dce2f7", "on-tertiary-fixed-variant": "#44474a", "primary-fixed-dim": "#ffb68a", "background": "#f9f9f9", "primary-container": "#f0a678", "surface-variant": "#e2e2e2", "on-error": "#ffffff", "surface-container-low": "#f3f3f3", "primary-fixed": "#ffdbc8", "on-error-container": "#93000a", "on-primary": "#ffffff", "outline": "#85746a", "on-surface-variant": "#52443c", "on-secondary": "#ffffff", "surface-container": "#eeeeee", "tertiary-container": "#b4b7bb", "error-container": "#ffdad6", "surface-container-lowest": "#ffffff", "surface-container-high": "#e8e8e8", "on-secondary-fixed-variant": "#404758", "outline-variant": "#d7c2b7" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1.5rem", "margin-mobile": "1rem", "margin": "2rem", "gutter-sm": "1rem", "space-xs": "0.25rem", "space-xl": "2rem", "gutter": "1.5rem", "space-sm": "0.5rem", "space-md": "1rem" }, "fontFamily": { "headline-sm": ["Inter"], "label-md": ["Inter"], "label-sm": ["Inter"], "headline-lg-mobile": ["Inter"], "headline-lg": ["Inter"], "body-lg": ["Inter"], "body-sm": ["Inter"], "body-md": ["Inter"], "tabular-stat": ["Inter"], "headline-xl": ["Inter"], "headline-xl-mobile": ["Inter"], "headline-md": ["Inter"], "label-lg": ["Inter"] }, "fontSize": { "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }], "headline-lg-mobile": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "tabular-stat": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "600" }], "headline-xl-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container font-headline-sm text-headline-sm">O</div><span class="font-headline-md text-headline-md text-on-surface tracking-tight">Ofio</span></div><div class="hidden md:flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-xs rounded-lg cursor-pointer hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-secondary text-sm">storefront</span><span class="font-label-md text-label-md text-on-surface">Ofio Lifestyle Store</span><span class="material-symbols-outlined text-secondary text-sm">expand_more</span></div></div><div class="flex-1 max-w-md hidden sm:block"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-space-md text-secondary text-base pointer-events-none">search</span><input class="w-full h-10 pl-10 pr-space-md bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-secondary focus:outline-none focus:bg-surface-container-lowest transition-all" placeholder="Search products, orders, or customers (⌘K)..." type="text"/></div></div><div class="flex items-center gap-space-md"><button aria-label="Toggle color mode" class="w-9 h-9 flex items-center justify-center rounded-lg bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-lg">light_mode</span></button><button aria-label="Notifications" class="relative w-9 h-9 flex items-center justify-center rounded-lg bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-lg">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span></button><div class="flex items-center gap-space-sm pl-space-xs cursor-pointer"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrClxT0ZUUb7z9DSYQbDUeqDdaqqETHHc9dLK8qUjAKmiP7uKObYbp_YWXzfVjZF9Ao034_z-jCp0h-c4Jfi5Ed-DEvNQ5MvUkgFtUtv66nj0oY1FigDNRGPue4nEHijHTB3emIxTilLZAMmn-xxuqAkckBHNUusv9QnokcR14uGXNm09aYKZIx6blJJJpXVKdFLomXJqYFTeXjUEPz08SwIDCRKdorSJL5LwkMsm7MBQF27wXpvtm5K"/><div class="hidden lg:flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface leading-none">Alex Vance</span><span class="font-label-sm text-label-sm text-secondary">Merchant Admin</span></div></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex flex-col justify-between py-space-lg"><div class="px-space-md flex flex-col gap-space-md"><div class="px-space-md py-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Commerce Suite</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="overview" href="#"><span class="font-body-md text-body-md">Overview</span></a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="orders" href="#"><span class="font-body-md text-body-md">Orders</span></a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="products" href="#"><span class="font-body-md text-body-md">Products</span></a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="customers" href="#"><span class="font-body-md text-body-md">Customers</span></a><a aria-current="page" class="flex items-center px-space-md py-space-sm rounded-lg transition-colors bg-primary-container text-on-primary-container font-headline-sm" data-path="analytics" href="#"><span class="font-body-md text-body-md">Analytics</span></a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="discounts" href="#"><span class="font-body-md text-body-md">Discounts</span></a></nav></div><div class="px-space-md flex flex-col gap-space-xs"><div class="px-space-md py-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Preferences</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="settings" href="#"><span class="font-body-md text-body-md">Settings</span></a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="support" href="#"><span class="font-body-md text-body-md">Support</span></a></nav></div></aside><div class="pl-64"><main class="relative pt-16 min-h-screen bg-surface"><div class="flex flex-col w-full">
+<div class="p-margin flex flex-col gap-space-lg max-w-[1600px] mx-auto w-full">
+<!-- Top Action & Title Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Analytics Suite</span>
+<span class="w-1 h-1 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-primary">Live Data Active</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Analytics &amp; Performance</h1>
+<p class="font-body-md text-body-md text-secondary">
+          Comprehensive breakdown of revenue, marketing ROI, courier settlement cycles, and cohort margins.
+        </p>
+</div>
+<!-- Action Controls -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Date Selector -->
+<div class="relative inline-flex items-center">
+<button class="h-10 px-space-md bg-surface-container-lowest text-on-surface rounded-lg shadow-sm flex items-center gap-space-sm hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-secondary text-sm">calendar_today</span>
+<span class="font-label-lg text-label-lg">Last 30 Days</span>
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container px-space-xs py-0.5 rounded">Oct 14 - Nov 13</span>
+<span class="material-symbols-outlined text-secondary text-xs">expand_more</span>
+</button>
+</div>
+<!-- Compare Toggle Button -->
+<button class="h-10 px-space-md bg-surface-container-lowest text-on-surface rounded-lg shadow-sm flex items-center gap-space-sm hover:bg-surface-container-low transition-colors group" type="button">
+<span class="w-2 h-2 rounded-full bg-primary-container group-hover:scale-110 transition-transform"></span>
+<span class="font-label-lg text-label-lg">Compare: Previous Period</span>
+</button>
+<!-- Export / Download Action -->
+<button class="h-10 px-space-md bg-primary-container text-on-primary-container rounded-lg shadow-sm flex items-center gap-space-xs font-label-lg text-label-lg hover:brightness-95 transition-all" type="button">
+<span class="material-symbols-outlined text-base">download</span>
+<span>Download Report</span>
+</button>
+</div>
+</div>
+<!-- 4 KPI Overview Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter">
+<!-- Card 1: Net Sales -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary">Net Sales</span>
+<span class="font-tabular-stat text-tabular-stat text-on-surface tracking-tight">৳1,485,200</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg">payments</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="font-label-sm text-label-sm font-semibold">+14.2%</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary">vs. ৳1,300,500 prev</span>
+</div>
+</div>
+<!-- Card 2: ROAS -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary">Marketing ROAS</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-tabular-stat text-tabular-stat text-on-surface tracking-tight">5.3x</span>
+<span class="font-body-sm text-body-sm text-secondary">blended</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg">ad_group</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="font-label-sm text-label-sm font-semibold">+0.6x lift</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary">Meta &amp; Google Ads</span>
+</div>
+</div>
+<!-- Card 3: Courier Return Loss -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary">Courier Return Loss</span>
+<span class="font-tabular-stat text-tabular-stat text-on-surface tracking-tight">৳14,200</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg">local_shipping</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="font-label-sm text-label-sm font-semibold">-18.0% improved</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary">31 RTO cases</span>
+</div>
+</div>
+<!-- Card 4: Operating Margin -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary">Operating Margin</span>
+<span class="font-tabular-stat text-tabular-stat text-on-surface tracking-tight">24.4%</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg">pie_chart</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="font-label-sm text-label-sm font-semibold">+2.1% pts</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary">After COGS &amp; Logistics</span>
+</div>
+</div>
+</div>
+<!-- Main Analytics Section (2x2 Balanced Bento Grid) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Chart 1: Revenue & Profit Margin 6-Month Trend (Col 7) -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Revenue &amp; Margin Velocity</h2>
+<span class="font-label-sm text-label-sm bg-surface-container-low text-secondary px-space-xs py-0.5 rounded">6 Months</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">Monthly total GMV vs actual realized operating margin percentage</p>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container"></span>
+<span class="font-label-sm text-label-sm text-secondary">GMV (৳)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-sm bg-on-secondary-container"></span>
+<span class="font-label-sm text-label-sm text-secondary">Margin %</span>
+</div>
+</div>
+</div>
+<!-- Custom SVG Area / Line Chart with Tooltip aesthetics -->
+<div class="relative w-full h-64 select-none my-space-sm">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 700 240">
+<defs>
+<lineargradient id="ofioGmvGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#f0a678" stop-opacity="0.38"></stop>
+<stop offset="100%" stop-color="#f0a678" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Horizontal Guide Lines -->
+<line stroke="#f3f3f3" stroke-width="1" x1="0" x2="700" y1="40" y2="40"></line>
+<line stroke="#f3f3f3" stroke-width="1" x1="0" x2="700" y1="90" y2="90"></line>
+<line stroke="#f3f3f3" stroke-width="1" x1="0" x2="700" y1="140" y2="140"></line>
+<line stroke="#f3f3f3" stroke-width="1" x1="0" x2="700" y1="190" y2="190"></line>
+<!-- Area Path for Revenue -->
+<path d="M 20 180 C 130 165, 170 140, 270 120 C 370 100, 430 85, 540 60 C 610 45, 650 35, 680 30 L 680 200 L 20 200 Z" fill="url(#ofioGmvGradient)"></path>
+<!-- Stroke Path for Revenue -->
+<path d="M 20 180 C 130 165, 170 140, 270 120 C 370 100, 430 85, 540 60 C 610 45, 650 35, 680 30" fill="none" stroke="#f0a678" stroke-linecap="round" stroke-width="3"></path>
+<!-- Line for Margin % -->
+<path d="M 20 150 C 140 145, 180 135, 270 130 C 370 125, 430 105, 540 95 C 610 88, 650 78, 680 72" fill="none" stroke="#5c6274" stroke-dasharray="4 4" stroke-linecap="round" stroke-width="2.2"></path>
+<!-- Active Point Dot at Peak Month (Oct/Nov) -->
+<circle cx="540" cy="60" fill="#895029" r="5" stroke="#ffffff" stroke-width="2"></circle>
+<circle cx="680" cy="30" fill="#895029" r="5" stroke="#ffffff" stroke-width="2"></circle>
+</svg>
+<!-- Floating Data Badge for Last Month Peak -->
+<div class="absolute right-4 top-1 bg-on-surface text-surface px-space-sm py-1 rounded shadow-md flex items-center gap-space-xs pointer-events-none">
+<span class="font-label-sm text-label-sm text-primary-fixed">৳1.48M</span>
+<span class="font-label-sm text-label-sm text-surface-variant font-normal">24.4% Margin</span>
+</div>
+</div>
+<!-- Month Labels -->
+<div class="grid grid-cols-6 text-center pt-space-xs text-secondary font-label-sm text-label-sm">
+<span>Jun</span>
+<span>Jul</span>
+<span>Aug</span>
+<span>Sep</span>
+<span>Oct</span>
+<span class="font-semibold text-on-surface">Nov (Curr)</span>
+</div>
+<!-- Bottom Stat Footnote -->
+<div class="mt-space-md p-space-sm bg-surface-container-low rounded-lg flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Average Order Value (AOV): <strong class="text-on-surface">৳2,140</strong></span>
+<span class="text-secondary">Gross Margin target (+22%) reached on 4 consecutive cohorts</span>
+</div>
+</div>
+<!-- Chart 2: Traffic & Conversion Funnel (Col 5) -->
+<div class="lg:col-span-5 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex flex-col gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Conversion Funnel</h2>
+<p class="font-body-sm text-body-sm text-secondary">Session progression from browse to settlement</p>
+</div>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-emerald-50 text-emerald-800 font-semibold">2.59% CVR</span>
+</div>
+<!-- Funnel Step Breakdown -->
+<div class="flex flex-col gap-space-md my-auto">
+<!-- Stage 1 -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface">1. Store Visits</span>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-semibold text-on-surface">48,200</span>
+<span class="font-label-sm text-label-sm text-secondary">100%</span>
+</div>
+</div>
+<div class="w-full h-3 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 100%;"></div>
+</div>
+</div>
+<!-- Stage 2 -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface">2. Added to Cart</span>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-semibold text-on-surface">6,840</span>
+<span class="font-label-sm text-label-sm text-secondary">14.19%</span>
+</div>
+</div>
+<div class="w-full h-3 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary-container/80 rounded-full" style="width: 48%;"></div>
+</div>
+</div>
+<!-- Stage 3 -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface">3. Checkout Initiated</span>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-semibold text-on-surface">2,120</span>
+<span class="font-label-sm text-label-sm text-secondary">30.9% of Cart</span>
+</div>
+</div>
+<div class="w-full h-3 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary-container/60 rounded-full" style="width: 26%;"></div>
+</div>
+</div>
+<!-- Stage 4 -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-medium">4. Paid &amp; Confirmed Orders</span>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-semibold text-primary">1,248</span>
+<span class="font-label-sm text-label-sm text-emerald-700 font-medium">58.8% Close</span>
+</div>
+</div>
+<div class="w-full h-3 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 16%;"></div>
+</div>
+</div>
+</div>
+<div class="mt-space-md p-space-sm bg-surface-container-low rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-sm">flash_on</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cart Abandonment: <strong>69.1%</strong></span>
+</div>
+<span class="font-label-sm text-label-sm text-primary cursor-pointer hover:underline">Launch Recovery SMS</span>
+</div>
+</div>
+<!-- Chart 3: Acquisition Channel Performance (Col 6) -->
+<div class="lg:col-span-6 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex flex-col gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Acquisition Channel Performance</h2>
+<p class="font-body-sm text-body-sm text-secondary">ROAS and Customer Acquisition Cost (CPA) distribution</p>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container px-space-xs py-0.5 rounded">Attributed 30d</span>
+</div>
+<!-- Channel Performance Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="py-space-xs px-space-sm font-label-sm text-label-sm text-secondary rounded-l">Channel</th>
+<th class="py-space-xs px-space-sm font-label-sm text-label-sm text-secondary text-right">Share</th>
+<th class="py-space-xs px-space-sm font-label-sm text-label-sm text-secondary text-right">Avg CPA</th>
+<th class="py-space-xs px-space-sm font-label-sm text-label-sm text-secondary text-right">ROAS</th>
+<th class="py-space-xs px-space-sm font-label-sm text-label-sm text-secondary text-right rounded-r">Revenue</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low font-body-sm text-body-sm">
+<!-- Meta Ads -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-sm flex items-center gap-space-xs font-label-md text-label-md text-on-surface">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                  Meta Ads (FB/IG)
+                </td>
+<td class="py-space-sm px-space-sm text-right font-medium">62%</td>
+<td class="py-space-sm px-space-sm text-right text-secondary">৳218</td>
+<td class="py-space-sm px-space-sm text-right font-semibold text-emerald-700">5.8x</td>
+<td class="py-space-sm px-space-sm text-right font-semibold text-on-surface">৳920,820</td>
+</tr>
+<!-- Organic Social -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-sm flex items-center gap-space-xs font-label-md text-label-md text-on-surface">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                  Organic Social
+                </td>
+<td class="py-space-sm px-space-sm text-right font-medium">18%</td>
+<td class="py-space-sm px-space-sm text-right text-secondary">৳0</td>
+<td class="py-space-sm px-space-sm text-right font-semibold text-emerald-700">—</td>
+<td class="py-space-sm px-space-sm text-right font-semibold text-on-surface">৳267,330</td>
+</tr>
+<!-- Direct & Search -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-sm flex items-center gap-space-xs font-label-md text-label-md text-on-surface">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+                  Direct &amp; Search
+                </td>
+<td class="py-space-sm px-space-sm text-right font-medium">12%</td>
+<td class="py-space-sm px-space-sm text-right text-secondary">৳85</td>
+<td class="py-space-sm px-space-sm text-right font-semibold text-emerald-700">7.2x</td>
+<td class="py-space-sm px-space-sm text-right font-semibold text-on-surface">৳178,220</td>
+</tr>
+<!-- Referral & SMS -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-sm flex items-center gap-space-xs font-label-md text-label-md text-on-surface">
+<span class="w-2 h-2 rounded-full bg-primary-fixed-dim"></span>
+                  Referral / SMS
+                </td>
+<td class="py-space-sm px-space-sm text-right font-medium">8%</td>
+<td class="py-space-sm px-space-sm text-right text-secondary">৳42</td>
+<td class="py-space-sm px-space-sm text-right font-semibold text-emerald-700">9.4x</td>
+<td class="py-space-sm px-space-sm text-right font-semibold text-on-surface">৳118,830</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-space-md flex items-center justify-between text-body-sm font-body-sm text-secondary">
+<span>Ad Spend this month: <strong class="text-on-surface">৳158,760</strong></span>
+<span class="font-label-sm text-label-sm text-primary cursor-pointer hover:underline">Manage Pixel Events</span>
+</div>
+</div>
+<!-- Chart 4: Logistics & Delivery Performance (Col 6) -->
+<div class="lg:col-span-6 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex flex-col gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Logistics &amp; Settlement Cycles</h2>
+<p class="font-body-sm text-body-sm text-secondary">Courier delivery success rate, RTO friction, and payout cadence</p>
+</div>
+<span class="font-label-sm text-label-sm text-emerald-700 bg-emerald-50 px-space-xs py-0.5 rounded font-semibold">94.8% Fulfilled</span>
+</div>
+<!-- Courier Breakdown Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm my-auto">
+<!-- Pathao -->
+<div class="p-space-md bg-surface rounded-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Pathao</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">Fastest</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">96.4%</span>
+<span class="font-body-sm text-body-sm text-secondary">Delivery Success</span>
+</div>
+<div class="pt-space-xs border-t border-surface-container flex flex-col gap-0.5 text-body-sm font-body-sm text-secondary">
+<div class="flex justify-between"><span>Settlement:</span> <strong class="text-on-surface">T+2 Days</strong></div>
+<div class="flex justify-between"><span>RTO Ratio:</span> <span class="text-emerald-700 font-medium">3.6%</span></div>
+</div>
+</div>
+<!-- Steadfast -->
+<div class="p-space-md bg-surface rounded-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Steadfast</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-secondary">Volume</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">94.1%</span>
+<span class="font-body-sm text-body-sm text-secondary">Delivery Success</span>
+</div>
+<div class="pt-space-xs border-t border-surface-container flex flex-col gap-0.5 text-body-sm font-body-sm text-secondary">
+<div class="flex justify-between"><span>Settlement:</span> <strong class="text-on-surface">T+3 Days</strong></div>
+<div class="flex justify-between"><span>RTO Ratio:</span> <span class="text-amber-700 font-medium">5.9%</span></div>
+</div>
+</div>
+<!-- Paperfly -->
+<div class="p-space-md bg-surface rounded-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Paperfly</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-secondary">Regional</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">92.0%</span>
+<span class="font-body-sm text-body-sm text-secondary">Delivery Success</span>
+</div>
+<div class="pt-space-xs border-t border-surface-container flex flex-col gap-0.5 text-body-sm font-body-sm text-secondary">
+<div class="flex justify-between"><span>Settlement:</span> <strong class="text-on-surface">T+4 Days</strong></div>
+<div class="flex justify-between"><span>RTO Ratio:</span> <span class="text-rose-700 font-medium">8.0%</span></div>
+</div>
+</div>
+</div>
+<div class="mt-space-md p-space-sm bg-surface-container-low rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-space-xs text-body-sm font-body-sm">
+<span class="material-symbols-outlined text-secondary text-sm">account_balance_wallet</span>
+<span class="text-on-surface-variant">Pending Courier Settlement COD: <strong class="text-on-surface">৳248,910</strong></span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-medium cursor-pointer hover:underline">Reconcile Invoices</span>
+</div>
+</div>
+</div>
+<!-- Product Affinity & Inventory Efficiency Row -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col lg:flex-row items-center justify-between gap-space-lg">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary-container/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">insights</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Operational Insight of the Week</span>
+<p class="font-body-sm text-body-sm text-secondary">
+            Dhaka Metro deliveries processed via Pathao converted 1.8 days quicker with an 82% lower return rate than divisional orders.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm w-full lg:w-auto justify-end">
+<button class="h-9 px-space-md rounded-lg bg-surface-container-low text-secondary font-label-md text-label-md hover:bg-surface-container hover:text-on-surface transition-colors" type="button">
+          Dismiss
+        </button>
+<button class="h-9 px-space-md rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:brightness-95 transition-all" type="button">
+          Optimize Courier Routing
+        </button>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

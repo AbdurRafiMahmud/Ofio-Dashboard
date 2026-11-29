@@ -1,0 +1,11 @@
+Design UI/**
+Export/**
+api/**
+public/**
+.git/**
+.vercel/**
+node_modules/**
+vercel.json
+package.json
+.gitignore
+WhatsApp Audio*
