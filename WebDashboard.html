@@ -254,10 +254,6 @@
               <button onclick="loadDashboard()" aria-label="Refresh dashboard" class="w-9 h-9 rounded-lg bg-surface-container-low hover:bg-surface-container text-secondary hover:text-on-surface flex items-center justify-center transition-colors" type="button">
                 <span id="refresh-icon" class="material-symbols-outlined text-base">refresh</span>
               </button>
-              <button onclick="exportReportCsv()" class="flex items-center gap-1.5 bg-surface-container-low hover:bg-surface-container text-on-surface px-3 h-9 rounded-lg text-[12px] font-medium transition-colors" type="button">
-                <span class="material-symbols-outlined text-base">file_download</span>
-                <span>Export CSV</span>
-              </button>
               <button onclick="exportBusinessPdf()" class="flex items-center gap-1.5 bg-primary text-on-primary px-4 h-9 rounded-lg text-[12px] font-medium hover:opacity-90 transition-opacity" type="button">
                 <span class="material-symbols-outlined text-base">picture_as_pdf</span>
                 <span>Export PDF</span>
@@ -391,7 +387,7 @@
               <p class="text-[13px] text-secondary">Auto Order IDs, color/jack variants, editable price &amp; courier charge, locked Due, color-coded notes, and refunds.</p>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="exportOrdersCsv()" class="px-3.5 py-2 rounded-lg bg-surface-container-lowest border border-surface-container-high text-[12px] font-medium hover:bg-surface-container-low" type="button">Export Orders CSV</button>
+              <button onclick="exportBusinessPdf()" class="px-3.5 py-2 rounded-lg bg-surface-container-lowest border border-surface-container-high text-[12px] font-medium hover:bg-surface-container-low" type="button">Export PDF</button>
               <button onclick="openModal('sale')" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[12px] font-medium hover:opacity-90" type="button">+ Create Order</button>
             </div>
           </div>
@@ -1826,24 +1822,6 @@
       document.getElementById('toast-msg').textContent = msg;
       t.classList.remove('hidden');
       setTimeout(function() { t.classList.add('hidden'); }, 3200);
-    }
-
-    function exportReportCsv() {
-      if (!STATE.data) return;
-      var lines = [['SKU', 'Product Name', 'Category', 'Opening Stock', 'Purchased Qty', 'Sold Qty', 'Stock', 'Selling Price', 'Landed Cost BDT', 'Revenue BDT', 'Net Profit BDT', 'Margin %', 'Status']];
-      (STATE.data.products || []).forEach(function(p) {
-        lines.push([p.sku, p.name, p.category, p.openingStock, p.allTimePurchasedQty, p.soldQty, p.stock, p.sellingPrice, p.landedCostPerUnit, p.salesValue, p.profit, p.marginPct, p.healthStatus]);
-      });
-      downloadCsv('ofio-product-report.csv', lines);
-    }
-
-    function exportOrdersCsv() {
-      if (!STATE.data) return;
-      var lines = [['Date', 'Order ID', 'SKU', 'Product', 'Color', 'Jack', 'Qty', 'Unit Price', 'Courier', 'Advance', 'Due', 'Method', 'Buyer', 'Phone', 'Address', 'Note', 'Status', 'Refund']];
-      (STATE.data.orders || []).forEach(function(o) {
-        lines.push([o.date, o.orderId, o.sku, o.productName, o.color, o.jackType, o.qty, o.unitPrice, o.courierCharge, o.advancePayment, o.dueOnDelivery, o.paymentMethod, o.buyerName, o.phone, o.address, o.orderNote, o.status, o.refundAmount]);
-      });
-      downloadCsv('ofio-orders-export.csv', lines);
     }
 
     function exportBusinessPdf() {
