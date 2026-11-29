@@ -254,9 +254,13 @@
               <button onclick="loadDashboard()" aria-label="Refresh dashboard" class="w-9 h-9 rounded-lg bg-surface-container-low hover:bg-surface-container text-secondary hover:text-on-surface flex items-center justify-center transition-colors" type="button">
                 <span id="refresh-icon" class="material-symbols-outlined text-base">refresh</span>
               </button>
-              <button onclick="exportReportCsv()" class="flex items-center gap-1.5 bg-primary text-on-primary px-4 h-9 rounded-lg text-[12px] font-medium hover:opacity-90 transition-opacity" type="button">
+              <button onclick="exportReportCsv()" class="flex items-center gap-1.5 bg-surface-container-low hover:bg-surface-container text-on-surface px-3 h-9 rounded-lg text-[12px] font-medium transition-colors" type="button">
                 <span class="material-symbols-outlined text-base">file_download</span>
-                <span>Export Report</span>
+                <span>Export CSV</span>
+              </button>
+              <button onclick="exportBusinessPdf()" class="flex items-center gap-1.5 bg-primary text-on-primary px-4 h-9 rounded-lg text-[12px] font-medium hover:opacity-90 transition-opacity" type="button">
+                <span class="material-symbols-outlined text-base">picture_as_pdf</span>
+                <span>Export PDF</span>
               </button>
             </div>
           </section>
@@ -1840,6 +1844,164 @@
         lines.push([o.date, o.orderId, o.sku, o.productName, o.color, o.jackType, o.qty, o.unitPrice, o.courierCharge, o.advancePayment, o.dueOnDelivery, o.paymentMethod, o.buyerName, o.phone, o.address, o.orderNote, o.status, o.refundAmount]);
       });
       downloadCsv('ofio-orders-export.csv', lines);
+    }
+
+    function exportBusinessPdf() {
+      if (!STATE.data) return;
+      var f = (STATE.data.meta && STATE.data.meta.filterApplied) || {};
+      var rangeLabel = f.dateRange === 'all'
+        ? 'All Time'
+        : ((f.startDate || '') + ' to ' + (f.endDate || ''));
+      var catLabel = (f.category && f.category !== 'all') ? f.category : 'All Collections';
+      var reportHtml = buildBusinessReportHtml_(STATE.data, rangeLabel, catLabel);
+
+      var prevTitle = document.title;
+      document.title = 'Ofio-Business-Report-' + rangeLabel.replace(/[^a-zA-Z0-9_-]+/g, '_');
+
+      var iframe = document.getElementById('ofio-pdf-iframe');
+      if (!iframe) {
+        iframe = document.createElement('iframe');
+        iframe.id = 'ofio-pdf-iframe';
+        iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
+        document.body.appendChild(iframe);
+      }
+      var doc = iframe.contentWindow.document;
+      doc.open();
+      doc.write(reportHtml);
+      doc.close();
+      setTimeout(function() {
+        iframe.contentWindow.focus();
+        iframe.contentWindow.print();
+        setTimeout(function() { document.title = prevTitle; }, 1000);
+      }, 250);
+    }
+
+    function buildBusinessReportHtml_(d, rangeLabel, catLabel) {
+      var k = d.kpis || {};
+      var t = d.treasury || {};
+      var rmb = d.rmbWallet || {};
+      var f = (d.meta && d.meta.filterApplied) || {};
+      var inRange = function(iso) {
+        if (!f.dateRange || f.dateRange === 'all') return true;
+        if (!iso) return false;
+        if (f.startDate && iso < f.startDate) return false;
+        if (f.endDate && iso > f.endDate) return false;
+        return true;
+      };
+      var withdrawals = (d.withdrawals || []).filter(function(w) { return inRange(w.isoDate); });
+      var rmbTxs = (rmb.transactions || []).filter(function(r) { return inRange(r.isoDate); });
+
+      var tbl = function(headers, rowsHtml, emptyMsg) {
+        if (!rowsHtml) return '<p class="empty">' + esc(emptyMsg || 'No records in selected range.') + '</p>';
+        return '<table><thead><tr>' + headers.map(function(h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' + rowsHtml + '</tbody></table>';
+      };
+
+      var prodRows = (d.products || []).map(function(p) {
+        return '<tr><td><b>' + esc(p.sku) + '</b><br/><span class="muted">' + esc(p.name) + '</span></td>' +
+          '<td>' + esc(p.category) + '</td>' +
+          '<td class="num">' + p.openingStock + ' + ' + p.allTimePurchasedQty + '</td>' +
+          '<td class="num">' + p.soldQty + '</td>' +
+          '<td class="num"><b>' + p.stock + '</b></td>' +
+          '<td class="num">' + esc(fmtBdt(p.landedCostPerUnit)) + '</td>' +
+          '<td class="num">' + esc(fmtBdt(p.sellingPrice || p.avgUnitPrice)) + '</td>' +
+          '<td class="num">' + esc(fmtBdt(p.salesValue)) + '</td>' +
+          '<td class="num"><b>' + esc(fmtBdt(p.profit)) + '</b></td>' +
+          '<td class="num">' + p.marginPct.toFixed(1) + '%</td>' +
+          '<td>' + esc(p.healthStatus) + '</td></tr>';
+      }).join('');
+
+      var orderRows = (d.orders || []).map(function(o) {
+        return '<tr><td><b>' + esc(o.orderId) + '</b><br/><span class="muted">' + esc(o.date) + '</span></td>' +
+          '<td>' + esc(o.buyerName || '—') + '<br/><span class="muted">' + esc(o.phone) + '</span></td>' +
+          '<td>' + esc(o.productName) + ' ×' + o.qty + (o.color ? ' (' + esc(o.color) + ')' : '') + '</td>' +
+          '<td class="num">' + esc(fmtBdt(o.totalValue)) + '</td>' +
+          '<td class="num">' + esc(fmtBdt(o.courierCharge)) + '</td>' +
+          '<td class="num">' + esc(fmtBdt(o.advancePayment)) + '</td>' +
+          '<td class="num"><b>' + esc(fmtBdt(o.dueOnDelivery)) + '</b></td>' +
+          '<td>' + esc(o.paymentMethod) + '</td>' +
+          '<td><b>' + esc(o.status) + '</b>' + (o.refundAmount > 0 ? '<br/><span class="muted">Ret/Ref: ' + esc(fmtBdt(o.refundAmount)) + '</span>' : '') + '</td>' +
+          '<td>' + esc(o.orderNote || '—') + '</td></tr>';
+      }).join('');
+
+      var partnerRows = ((d.partners && d.partners.list) || []).map(function(p) {
+        return '<tr><td><b>' + esc(p.partnerName) + '</b></td><td class="num">' + esc(fmtBdt(p.netInvested)) + '</td><td class="num">' + p.ownershipPct.toFixed(1) + '%</td><td class="num">' + esc(fmtBdt(p.profitShare)) + '</td><td class="num">' + esc(fmtBdt(p.withdrawn)) + '</td><td class="num"><b>' + esc(fmtBdt(p.availableProfit)) + '</b></td></tr>';
+      }).join('');
+
+      var expSplitRows = ((d.expenseSplit && d.expenseSplit.items) || []).map(function(e) {
+        return '<tr><td>' + esc(e.label) + '</td><td class="num">' + esc(fmtBdt(e.amount)) + '</td><td class="num">' + e.pct.toFixed(1) + '%</td></tr>';
+      }).join('');
+
+      var purRows = (d.purchases || []).map(function(p) {
+        return '<tr><td>' + esc(p.date) + '</td><td><b>' + esc(p.sku) + '</b></td><td class="num">' + p.qty + '</td><td class="num">' + DECIMAL_FMT.format(p.buyingPrice) + ' ' + esc(p.currency) + '</td><td class="num">' + esc(fmtBdt(p.totalCostBdt)) + '</td><td class="num">' + esc(fmtBdt(p.landedCostPerUnit)) + '</td></tr>';
+      }).join('');
+
+      var expRows = (d.expenses || []).map(function(e) {
+        return '<tr><td>' + esc(e.date) + '</td><td>' + esc(e.itemDescription) + '</td><td>' + esc(e.category) + '</td><td class="num">' + DECIMAL_FMT.format(e.amount) + ' ' + esc(e.currency) + '</td><td class="num"><b>' + esc(fmtBdt(e.amountBdt)) + '</b></td></tr>';
+      }).join('');
+
+      var mktRows = (d.campaigns || []).map(function(c) {
+        return '<tr><td><b>' + esc(c.campaign) + '</b></td><td>' + esc(c.platform) + '</td><td>' + esc(c.skuTag) + '</td><td class="num">' + esc(fmtBdt(c.spendBdt)) + '</td><td class="num">' + esc(fmtBdt(c.attributedRevenue)) + '</td><td class="num">' + (c.roas > 0 ? c.roas.toFixed(2) + 'x' : '—') + '</td><td>' + esc(c.statusFlag) + '</td></tr>';
+      }).join('');
+
+      var sfRows = (d.steadfast || []).map(function(s) {
+        return '<tr><td>' + esc(s.date) + '</td><td class="num">' + esc(fmtBdt(s.amountDelivered)) + '</td><td class="num">' + esc(fmtBdt(s.payableDeliveryCharge)) + '</td><td class="num">' + esc(fmtBdt(s.codCharge)) + '</td><td class="num"><b>' + esc(fmtBdt(s.amountReceived)) + '</b></td><td>' + esc(s.status) + '</td></tr>';
+      }).join('');
+
+      var wRows = withdrawals.map(function(w) {
+        return '<tr><td>' + esc(w.date) + '</td><td>' + esc(w.withdrawalType) + '</td><td>' + esc(w.fromAccount) + '</td><td>' + esc(w.toAccount) + '</td><td class="num"><b>' + esc(fmtBdt(w.amount)) + '</b></td><td>' + esc(w.note) + '</td></tr>';
+      }).join('');
+
+      var rmbRowsHtml = rmbTxs.map(function(r) {
+        return '<tr><td>' + esc(r.date) + '</td><td>' + esc(r.type) + '</td><td class="num">' + DECIMAL_FMT.format(r.rmbAmount) + '</td><td class="num">৳' + r.rate.toFixed(2) + '</td><td class="num">' + esc(fmtBdt(r.bdtAmount)) + '</td><td>' + esc(r.note || r.reference) + '</td></tr>';
+      }).join('');
+
+      return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Ofio Business Report</title><style>' +
+        '@page{size:A4;margin:12mm 10mm;}' +
+        'body{font-family:Inter,"Noto Sans Bengali",system-ui,sans-serif;color:#1a1c1c;font-size:10.5px;line-height:1.45;margin:0;}' +
+        '.hdr{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #895029;padding-bottom:8px;margin-bottom:12px;}' +
+        '.hdr h1{margin:0;font-size:18px;color:#895029;}.meta{text-align:right;font-size:10px;color:#575e70;}' +
+        '.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}' +
+        '.kpi{border:1px solid #e2e2e2;border-radius:6px;padding:7px 9px;background:#fafafa;}' +
+        '.kpi .lbl{font-size:9px;text-transform:uppercase;color:#575e70;font-weight:600;}.kpi .val{font-size:13px;font-weight:700;margin-top:2px;}' +
+        'h2{font-size:12.5px;color:#895029;margin:14px 0 5px 0;border-bottom:1px solid #eee;padding-bottom:3px;page-break-after:avoid;}' +
+        'table{width:100%;border-collapse:collapse;margin-bottom:8px;font-size:9.5px;}' +
+        'th,td{border:1px solid #e5e5e5;padding:4px 5px;text-align:left;vertical-align:top;}' +
+        'th{background:#f3f3f3;color:#444;font-weight:600;font-size:9px;text-transform:uppercase;}' +
+        '.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}.muted{color:#666;font-size:8.5px;}' +
+        '.empty{color:#666;font-style:italic;margin:4px 0 10px 0;}tr{page-break-inside:avoid;}' +
+      '</style></head><body>' +
+        '<div class="hdr"><div><h1>Ofio — Business Financial &amp; Operations Report</h1><div class="muted">Source: ' + esc((d.meta && d.meta.spreadsheetName) || 'Google Sheets') + '</div></div>' +
+        '<div class="meta"><div><b>Period:</b> ' + esc(rangeLabel) + '</div><div><b>Collection:</b> ' + esc(catLabel) + '</div><div><b>Generated:</b> ' + esc(new Date().toLocaleString()) + '</div></div></div>' +
+        '<div class="kpis">' +
+          '<div class="kpi"><div class="lbl">Net Revenue</div><div class="val">' + esc(fmtBdt(k.grossRevenue)) + '</div><div class="muted">' + k.deliveredOrders + ' delivered • Refunds ' + esc(fmtBdt(k.totalRefunds)) + '</div></div>' +
+          '<div class="kpi"><div class="lbl">Net Profit</div><div class="val">' + esc(fmtBdt(k.netProfit)) + ' (' + (k.netMarginPct || 0).toFixed(1) + '%)</div><div class="muted">COGS ' + esc(fmtBdt(k.cogs)) + '</div></div>' +
+          '<div class="kpi"><div class="lbl">Cash on Hand</div><div class="val">' + esc(fmtBdt(k.cashOnHand)) + '</div><div class="muted">Opening ' + esc(fmtBdt(t.openingCash)) + '</div></div>' +
+          '<div class="kpi"><div class="lbl">bKash Balance</div><div class="val">' + esc(fmtBdt(k.bkashBalance)) + '</div><div class="muted">Opening ' + esc(fmtBdt(t.openingBkash)) + '</div></div>' +
+          '<div class="kpi"><div class="lbl">RMB Wallet</div><div class="val">' + DECIMAL_FMT.format(rmb.balanceRmb || 0) + ' RMB</div><div class="muted">Avg ৳' + (rmb.weightedAvgRate || 0).toFixed(2) + ' • Worth ' + esc(fmtBdt(rmb.balanceBdtValue || 0)) + '</div></div>' +
+          '<div class="kpi"><div class="lbl">SteadFast Settled</div><div class="val">' + esc(fmtBdt(k.settledCash)) + '</div><div class="muted">Pending COD ' + esc(fmtBdt(k.courierAvailableCod)) + '</div></div>' +
+          '<div class="kpi"><div class="lbl">Inventory Value</div><div class="val">' + esc(fmtBdt(k.inventoryValue)) + '</div><div class="muted">' + k.totalActiveSkus + ' SKUs • Low/Out: ' + (k.lowStockCount + k.outOfStockCount) + '</div></div>' +
+          '<div class="kpi"><div class="lbl">Marketing &amp; Ops</div><div class="val">ROAS ' + (k.overallRoas > 0 ? k.overallRoas.toFixed(2) + 'x' : '—') + '</div><div class="muted">Ads ' + esc(fmtBdt(k.totalMarketing)) + ' • Ops ' + esc(fmtBdt(k.operatingExpenses)) + '</div></div>' +
+        '</div>' +
+        '<h2>1. Partners &amp; Capital Summary (Total Capital: ' + esc(fmtBdt((d.partners && d.partners.totalCapital) || 0)) + ')</h2>' +
+        tbl(['Partner', 'Net Invested', 'Ownership %', 'Profit Share', 'Withdrawn', 'Available Profit'], partnerRows, 'No partner entries.') +
+        '<h2>2. Expense Split</h2>' +
+        tbl(['Category', 'Amount (BDT)', 'Share %'], expSplitRows, 'No spend in selected range.') +
+        '<h2>3. Product Performance &amp; Stock (' + (d.products || []).length + ' SKUs)</h2>' +
+        tbl(['SKU / Product', 'Category', 'Open+Pur', 'Sold', 'Stock', 'Landed Cost', 'Sell Price', 'Revenue', 'Net Profit', 'Margin', 'Status'], prodRows, 'No products.') +
+        '<h2>4. Orders Ledger (' + (d.orders || []).length + ' Orders)</h2>' +
+        tbl(['Order / Date', 'Buyer', 'Product & Qty', 'Total', 'Courier', 'Advance', 'Due', 'Method', 'Status', 'Note'], orderRows, 'No orders in selected range.') +
+        '<h2>5. Purchases (' + (d.purchases || []).length + ' Batches)</h2>' +
+        tbl(['Date', 'SKU', 'Qty', 'Buying', 'Total BDT', 'Landed/Unit'], purRows, 'No purchases in selected range.') +
+        '<h2>6. Operational Expenses (' + (d.expenses || []).length + ' Entries)</h2>' +
+        tbl(['Date', 'Description', 'Category', 'Original', 'Amount BDT'], expRows, 'No expenses in selected range.') +
+        '<h2>7. Marketing Campaigns (' + (d.campaigns || []).length + ')</h2>' +
+        tbl(['Campaign', 'Platform', 'SKU Tag', 'Spend', 'Attributed Rev', 'ROAS', 'Status'], mktRows, 'No marketing campaigns in selected range.') +
+        '<h2>8. SteadFast Settlements (' + (d.steadfast || []).length + ') &amp; Withdrawals (' + withdrawals.length + ')</h2>' +
+        tbl(['Date', 'Delivered', 'Delivery Fee', 'COD Charge', 'Received', 'Status'], sfRows, 'No SteadFast settlements in selected range.') +
+        tbl(['Date', 'Type', 'From', 'To / Partner', 'Amount', 'Note'], wRows, 'No withdrawals in selected range.') +
+        '<h2>9. RMB Wallet Transactions (' + rmbTxs.length + ')</h2>' +
+        tbl(['Date', 'Type', 'RMB', 'Rate', 'BDT', 'Note'], rmbRowsHtml, 'No RMB transactions in selected range.') +
+      '</body></html>';
     }
 
     function downloadCsv(filename, rows) {
