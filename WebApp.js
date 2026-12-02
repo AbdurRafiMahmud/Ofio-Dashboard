@@ -53,6 +53,8 @@ function doPost(e) {
     var allowed = {
       getDashboardData: getDashboardData,
       webAddSale: webAddSale,
+      webUpdateOrder: webUpdateOrder,
+      webDeleteOrder: webDeleteOrder,
       webUpdateOrderStatus: webUpdateOrderStatus,
       webReturnOrder: webReturnOrder,
       webRefundOrder: webRefundOrder,
@@ -642,6 +644,67 @@ function webUpdateOrderStatus(rowIndex, status, filters) {
   sheet.getRange(rowNum, 7).setValue(cleanStatus);
   SpreadsheetApp.flush();
   return { updatedRow: rowNum, status: cleanStatus, data: getDashboardData(filters) };
+}
+
+function webUpdateOrder(rowIndex, form, filters) {
+  var rowNum = Number(rowIndex);
+  if (!isFinite(rowNum) || rowNum < 2) throw new Error('Invalid Sales row index.');
+  if (!form) throw new Error('Missing order data.');
+
+  var dateObj = parseIsoDateLocal_(form.date);
+  var sku = String(form.sku || '').trim();
+  var qty = toPositiveNumber_(form.qty);
+  var unitPrice = toFiniteNumber_(form.unitPrice);
+  var channel = String(form.channel || '').trim() || 'Direct';
+  var status = String(form.status || 'Pending').trim();
+  var productName = String(form.productName || '').trim() || sku;
+  var color = String(form.color || '').trim();
+  var jackType = String(form.jackType || 'None').trim() || 'None';
+  var courierCharge = Math.max(0, toFiniteNumber_(form.courierCharge) || 0);
+  var advancePayment = Math.max(0, toFiniteNumber_(form.advancePayment) || 0);
+  var dueOnDelivery = round2_(Math.max(0, (qty * unitPrice) + courierCharge - advancePayment));
+  var paymentMethod = String(form.paymentMethod || 'Courier').trim();
+  var buyerName = String(form.buyerName || '').trim();
+  var phone = String(form.phone || '').trim();
+  var address = String(form.address || '').trim();
+  var orderNote = String(form.orderNote || '').trim();
+  var noteColor = String(form.noteColor || 'Neutral').trim();
+
+  if (!dateObj) throw new Error('Please enter a valid Date.');
+  if (!sku) throw new Error('Please select a SKU.');
+  if (qty === null) throw new Error('Quantity must be greater than 0.');
+  if (unitPrice === null || unitPrice < 0) throw new Error('Unit Price must be 0 or greater.');
+  if (['Delivered', 'Returned', 'Pending', 'Refunded'].indexOf(status) === -1) throw new Error('Invalid Status.');
+  if (['bKash', 'Cash', 'Courier'].indexOf(paymentMethod) === -1) throw new Error('Invalid Payment Method.');
+
+  var ss = getTargetSpreadsheet_();
+  var sheet = ss.getSheetByName('Sales');
+  if (!sheet || rowNum > sheet.getLastRow()) throw new Error('Sales row not found.');
+
+  var orderId = sheet.getRange(rowNum, 2).getValue();
+  var refundCols = sheet.getRange(rowNum, 20, 1, 2).getValues()[0];
+  sheet.getRange(rowNum, 1, 1, 21).setValues([[
+    dateObj, orderId, sku, qty, unitPrice, channel, status,
+    productName, color, jackType, courierCharge, advancePayment, dueOnDelivery,
+    paymentMethod, buyerName, phone, address, orderNote, noteColor,
+    refundCols[0] || 0, refundCols[1] || ''
+  ]]);
+  sheet.getRange(rowNum, 1).setNumberFormat('yyyy-mm-dd');
+  SpreadsheetApp.flush();
+  return { updatedRow: rowNum, orderId: orderId, data: getDashboardData(filters) };
+}
+
+function webDeleteOrder(rowIndex, filters) {
+  var rowNum = Number(rowIndex);
+  if (!isFinite(rowNum) || rowNum < 2) throw new Error('Invalid Sales row index.');
+
+  var ss = getTargetSpreadsheet_();
+  var sheet = ss.getSheetByName('Sales');
+  if (!sheet || rowNum > sheet.getLastRow()) throw new Error('Sales row not found.');
+
+  sheet.deleteRow(rowNum);
+  SpreadsheetApp.flush();
+  return { deletedRow: rowNum, data: getDashboardData(filters) };
 }
 
 function webRefundOrder(rowIndex, refundAmount, refundMethod, refundNote, filters) {

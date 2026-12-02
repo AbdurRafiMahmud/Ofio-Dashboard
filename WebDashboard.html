@@ -1150,9 +1150,11 @@
             '</select>' +
           '</td>' +
           '<td class="py-3 px-3 text-center">' +
-            '<div class="flex items-center justify-center gap-1">' +
+            '<div class="flex flex-wrap items-center justify-center gap-1">' +
+              '<button onclick="openEditOrderModal(' + o.rowIndex + ')" class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface text-[11px] font-semibold" type="button">Edit</button>' +
               '<button onclick="openReturnModal(' + o.rowIndex + ')" class="px-2 py-1 rounded bg-amber-50 text-amber-800 hover:bg-amber-100 text-[11px] font-semibold" type="button">' + (o.status === 'Returned' ? 'Edit Return' : 'Return') + '</button>' +
               '<button onclick="openRefundModal(' + o.rowIndex + ')" class="px-2 py-1 rounded bg-red-50 text-red-700 hover:bg-red-100 text-[11px] font-semibold" type="button">Refund</button>' +
+              '<button onclick="confirmDeleteOrder(' + o.rowIndex + ', \'' + escAttr(o.orderId) + '\')" class="px-2 py-1 rounded bg-red-600 text-white hover:bg-red-700 text-[11px] font-semibold" type="button">Delete</button>' +
             '</div>' +
           '</td>' +
         '</tr>';
@@ -1641,6 +1643,76 @@
         toInput.value = '';
         toInput.placeholder = 'Partner Name';
       }
+    }
+
+    function openEditOrderModal(rowIndex) {
+      var o = (STATE.data.orders || []).find(function(x) { return x.rowIndex === rowIndex; });
+      if (!o) return;
+      var products = (STATE.data && STATE.data.products) || [];
+      var skuOptions = products.map(function(p) {
+        return '<option value="' + escAttr(p.sku) + '"' + (p.sku === o.sku ? ' selected' : '') + '>' + esc(p.name + ' (' + p.sku + ')') + '</option>';
+      }).join('');
+      var isoDate = o.isoDate || ((STATE.data.meta && STATE.data.meta.filterApplied.todayIso) || new Date().toISOString().slice(0, 10));
+
+      document.getElementById('modal-title').textContent = 'Edit Order ' + o.orderId;
+      document.getElementById('modal-body').innerHTML =
+        '<form onsubmit="submitEditOrderForm(event, ' + rowIndex + ')" class="flex flex-col gap-3">' +
+          '<div class="grid grid-cols-2 gap-3">' +
+            inputRow('Date', '<input name="date" type="date" required value="' + escAttr(isoDate) + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            inputRow('Order ID', '<input value="' + escAttr(o.orderId) + '" readonly class="w-full h-9 px-3 rounded-lg bg-surface-container text-[13px] font-mono text-secondary cursor-not-allowed" />') +
+          '</div>' +
+          '<div class="grid grid-cols-2 gap-3">' +
+            inputRow('Product / SKU', '<select id="sale-sku-select" name="sku" onchange="onSaleSkuChange()" required class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]">' + skuOptions + '</select>') +
+            inputRow('Color', '<input id="sale-color-input" name="color" list="sale-color-list" value="' + escAttr(o.color || '') + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" /><datalist id="sale-color-list"></datalist>') +
+          '</div>' +
+          '<div class="grid grid-cols-3 gap-3">' +
+            inputRow('Jack Type', '<select id="sale-jack-select" name="jackType" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="None"' + (o.jackType === 'None' ? ' selected' : '') + '>None</option><option value="Wireless"' + (o.jackType === 'Wireless' ? ' selected' : '') + '>Wireless</option><option value="3.5mm"' + (o.jackType === '3.5mm' ? ' selected' : '') + '>3.5mm</option><option value="Lightning"' + (o.jackType === 'Lightning' ? ' selected' : '') + '>Lightning</option><option value="Type-C"' + (o.jackType === 'Type-C' ? ' selected' : '') + '>Type-C</option></select>') +
+            inputRow('Qty', '<input id="sale-qty-input" name="qty" type="number" min="1" step="1" value="' + o.qty + '" oninput="recalcSaleTotals()" required class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            inputRow('Unit Price (BDT)', '<input id="sale-price-input" name="unitPrice" type="number" min="0" step="0.01" value="' + o.unitPrice + '" oninput="recalcSaleTotals()" required class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+          '</div>' +
+          '<div class="grid grid-cols-3 gap-3">' +
+            inputRow('Courier Charge', '<input id="sale-courier-input" name="courierCharge" type="number" min="0" step="0.01" value="' + (o.courierCharge || 0) + '" oninput="recalcSaleTotals()" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            inputRow('Advance (Auto -> bKash)', '<input id="sale-advance-input" name="advancePayment" type="number" min="0" step="0.01" value="' + (o.advancePayment || 0) + '" oninput="recalcSaleTotals()" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            inputRow('Due on Delivery (Locked)', '<input id="sale-due-input" name="dueOnDelivery" type="number" readonly value="' + (o.dueOnDelivery || 0) + '" class="w-full h-9 px-3 rounded-lg bg-surface-container font-semibold text-primary text-[13px] cursor-not-allowed" />') +
+          '</div>' +
+          '<div class="grid grid-cols-3 gap-3">' +
+            inputRow('Payment Method', '<select name="paymentMethod" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="Courier"' + (o.paymentMethod === 'Courier' ? ' selected' : '') + '>Courier</option><option value="bKash"' + (o.paymentMethod === 'bKash' ? ' selected' : '') + '>bKash</option><option value="Cash"' + (o.paymentMethod === 'Cash' ? ' selected' : '') + '>Cash</option></select>') +
+            inputRow('Channel', '<input name="channel" value="' + escAttr(o.channel || 'Facebook') + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            inputRow('Status', '<select name="status" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="Pending"' + (o.status === 'Pending' ? ' selected' : '') + '>Pending</option><option value="Delivered"' + (o.status === 'Delivered' ? ' selected' : '') + '>Delivered</option><option value="Returned"' + (o.status === 'Returned' ? ' selected' : '') + '>Returned</option><option value="Refunded"' + (o.status === 'Refunded' ? ' selected' : '') + '>Refunded</option></select>') +
+          '</div>' +
+          '<div class="grid grid-cols-2 gap-3">' +
+            inputRow('Buyer Name', '<input name="buyerName" value="' + escAttr(o.buyerName || '') + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            inputRow('Phone Number', '<input name="phone" value="' + escAttr(o.phone || '') + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+          '</div>' +
+          inputRow('Delivery Address', '<input name="address" value="' + escAttr(o.address || '') + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+          '<div class="grid grid-cols-3 gap-3">' +
+            '<div class="col-span-2">' + inputRow('Order Note', '<input name="orderNote" value="' + escAttr(o.orderNote || '') + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') + '</div>' +
+            inputRow('Note Color Tag', '<select name="noteColor" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="Amber"' + (o.noteColor === 'Amber' ? ' selected' : '') + '>Amber</option><option value="Red"' + (o.noteColor === 'Red' ? ' selected' : '') + '>Red</option><option value="Blue"' + (o.noteColor === 'Blue' ? ' selected' : '') + '>Blue</option><option value="Green"' + (o.noteColor === 'Green' ? ' selected' : '') + '>Green</option><option value="Neutral"' + (o.noteColor === 'Neutral' ? ' selected' : '') + '>Neutral</option></select>') +
+          '</div>' +
+          '<input type="hidden" id="sale-pname-input" name="productName" value="' + escAttr(o.productName || o.sku) + '" />' +
+          submitButtonsHtml('Save Order Changes') +
+        '</form>';
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      recalcSaleTotals();
+    }
+
+    function submitEditOrderForm(e, rowIndex) {
+      e.preventDefault();
+      var payload = {};
+      new FormData(e.target).forEach(function(v, k) { payload[k] = v; });
+      callSheetApi('webUpdateOrder', [rowIndex, payload, getCurrentFilters()],
+        function(res) { closeModal(); onDashboardLoaded(res.data); showToast('Order updated in Google Sheet'); },
+        function(err) { alert(err && err.message ? err.message : String(err)); }
+      );
+    }
+
+    function confirmDeleteOrder(rowIndex, orderId) {
+      if (!confirm('Delete order ' + orderId + ' from Google Sheets? This cannot be undone.')) return;
+      showToast('Deleting order ' + orderId + '...');
+      callSheetApi('webDeleteOrder', [rowIndex, getCurrentFilters()],
+        function(res) { onDashboardLoaded(res.data); showToast('Deleted order ' + orderId); },
+        function(err) { showError(err && err.message ? err.message : String(err)); }
+      );
     }
 
     function openReturnModal(rowIndex) {
