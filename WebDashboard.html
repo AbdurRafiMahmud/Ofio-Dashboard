@@ -447,7 +447,7 @@
                     <th class="py-2.5 px-3">Colors / Jack</th>
                     <th class="py-2.5 px-3 text-right">Sell Price</th>
                     <th class="py-2.5 px-3 text-right">Landed Cost</th>
-                    <th class="py-2.5 px-3 text-center">Opening + Pur</th>
+                    <th class="py-2.5 px-3 text-center">Total Stock</th>
                     <th class="py-2.5 px-3 text-center">Sold</th>
                     <th class="py-2.5 px-3 text-center">Stock</th>
                     <th class="py-2.5 px-3 rounded-r-lg text-center">Status / Edit</th>
@@ -1196,7 +1196,7 @@
           '<td class="py-2.5 px-3 text-[12px] text-secondary">' + esc(varInfo) + '</td>' +
           '<td class="py-2.5 px-3 text-right tabular-nums font-medium">' + (p.sellingPrice > 0 ? esc(fmtBdt(p.sellingPrice)) : '—') + '</td>' +
           '<td class="py-2.5 px-3 text-right tabular-nums">' + esc(fmtBdt(p.landedCostPerUnit)) + '</td>' +
-          '<td class="py-2.5 px-3 text-center tabular-nums">' + p.openingStock + ' + ' + p.allTimePurchasedQty + '</td>' +
+          '<td class="py-2.5 px-3 text-center font-medium tabular-nums">' + ((p.openingStock || 0) + (p.allTimePurchasedQty || 0)) + '</td>' +
           '<td class="py-2.5 px-3 text-center tabular-nums">' + p.soldQty + '</td>' +
           '<td class="py-2.5 px-3 text-center font-semibold tabular-nums">' + p.stock + '</td>' +
           '<td class="py-2.5 px-3 text-center"><div class="flex items-center justify-center gap-1.5">' + statusPillHtml(p.healthStatus) +
@@ -1949,7 +1949,7 @@
       var prodRows = (d.products || []).map(function(p) {
         return '<tr><td><b>' + esc(p.sku) + '</b><br/><span class="muted">' + esc(p.name) + '</span></td>' +
           '<td>' + esc(p.category) + '</td>' +
-          '<td class="num">' + p.openingStock + ' + ' + p.allTimePurchasedQty + '</td>' +
+          '<td class="num">' + ((p.openingStock || 0) + (p.allTimePurchasedQty || 0)) + '</td>' +
           '<td class="num">' + p.soldQty + '</td>' +
           '<td class="num"><b>' + p.stock + '</b></td>' +
           '<td class="num">' + esc(fmtBdt(p.landedCostPerUnit)) + '</td>' +
