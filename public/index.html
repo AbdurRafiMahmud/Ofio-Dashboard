@@ -465,6 +465,7 @@
                   <tr class="bg-surface-container-low text-secondary text-[11px] font-semibold uppercase tracking-wider">
                     <th class="py-2.5 px-3 rounded-l-lg">Date</th>
                     <th class="py-2.5 px-3">SKU</th>
+                    <th class="py-2.5 px-3">Color</th>
                     <th class="py-2.5 px-3 text-center">Qty</th>
                     <th class="py-2.5 px-3 text-right">Buying</th>
                     <th class="py-2.5 px-3 text-center">Currency</th>
@@ -1200,7 +1201,7 @@
           '<td class="py-2.5 px-3 text-center tabular-nums">' + p.soldQty + '</td>' +
           '<td class="py-2.5 px-3 text-center font-semibold tabular-nums">' + p.stock + '</td>' +
           '<td class="py-2.5 px-3 text-center"><div class="flex items-center justify-center gap-1.5">' + statusPillHtml(p.healthStatus) +
-            (p.rowIndex ? '<button onclick="openEditProductModal(\'' + escAttr(p.sku) + '\')" class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-[11px] font-medium" type="button">Edit</button>' : '') +
+            '<button onclick="openEditProductModal(\'' + escAttr(p.sku) + '\')" class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-[11px] font-medium" type="button">Edit</button>' +
           '</div></td>' +
         '</tr>';
       }).join('') || '<tr><td colspan="8" class="py-8 text-center text-secondary">No products found.</td></tr>';
@@ -1211,6 +1212,7 @@
         return '<tr class="hover:bg-surface-container-low/60">' +
           '<td class="py-2.5 px-3 text-secondary">' + esc(p.date) + '</td>' +
           '<td class="py-2.5 px-3 font-mono font-medium">' + esc(p.sku) + '</td>' +
+          '<td class="py-2.5 px-3 text-secondary">' + esc(p.color || '—') + '</td>' +
           '<td class="py-2.5 px-3 text-center tabular-nums">' + p.qty + '</td>' +
           '<td class="py-2.5 px-3 text-right tabular-nums">' + DECIMAL_FMT.format(p.buyingPrice) + '</td>' +
           '<td class="py-2.5 px-3 text-center">' + esc(p.currency) + '</td>' +
@@ -1566,9 +1568,10 @@
         titleEl.textContent = 'Log Purchase Restock Batch (RMB Deducts From RMB Wallet)';
         bodyEl.innerHTML =
           '<form onsubmit="submitModalForm(event, \'purchase\')" class="flex flex-col gap-3">' +
-            '<div class="grid grid-cols-2 gap-3">' +
+            '<div class="grid grid-cols-3 gap-3">' +
               inputRow('Date', '<input name="date" type="date" required value="' + today + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
-              inputRow('SKU', '<select name="sku" required class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]">' + skuOptions + '</select>') +
+              inputRow('SKU', '<select id="pur-sku-select" name="sku" onchange="onPurchaseSkuChange()" required class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]">' + skuOptions + '</select>') +
+              inputRow('Color', '<input id="pur-color-input" name="color" list="pur-color-list" placeholder="e.g. Black" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" /><datalist id="pur-color-list"></datalist>') +
             '</div>' +
             '<div class="grid grid-cols-3 gap-3">' +
               inputRow('Qty', '<input name="qty" type="number" min="1" step="1" required class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
@@ -1600,6 +1603,17 @@
       }
 
       document.getElementById('modal-backdrop').classList.remove('hidden');
+      if (type === 'purchase') onPurchaseSkuChange();
+    }
+
+    function onPurchaseSkuChange() {
+      var sel = document.getElementById('pur-sku-select');
+      var dl = document.getElementById('pur-color-list');
+      if (!sel || !dl) return;
+      var prod = (STATE.data.products || []).find(function(p) { return p.sku === sel.value; });
+      dl.innerHTML = prod && prod.colors
+        ? prod.colors.split(',').map(function(c) { c = c.trim(); return c ? '<option value="' + escAttr(c) + '"></option>' : ''; }).join('')
+        : '';
     }
 
     function onSaleSkuChange() {
@@ -1774,17 +1788,32 @@
 
     function openEditProductModal(sku) {
       var p = (STATE.data.products || []).find(function(x) { return x.sku === sku; });
-      if (!p || !p.rowIndex) return;
-      document.getElementById('modal-title').textContent = 'Edit ' + p.name + ' (' + p.sku + ')';
+      if (!p) return;
+      var prodCats = (STATE.data && STATE.data.settings && STATE.data.settings.productCategories) || [];
+      var catOptions = prodCats.map(function(c) {
+        return '<option value="' + escAttr(c) + '"' + (c === p.category ? ' selected' : '') + '>' + esc(c) + '</option>';
+      }).join('');
+      var totalStock = (p.openingStock || 0) + (p.allTimePurchasedQty || 0);
+      var rowArg = p.rowIndex ? p.rowIndex : 'null';
+
+      document.getElementById('modal-title').textContent = 'Edit Product: ' + p.name + ' (' + p.sku + ')';
       document.getElementById('modal-body').innerHTML =
-        '<form onsubmit="submitEditProductForm(event, ' + p.rowIndex + ')" class="flex flex-col gap-3">' +
+        '<form onsubmit="submitEditProductForm(event, ' + rowArg + ')" class="flex flex-col gap-3">' +
+          '<div class="grid grid-cols-2 gap-3">' +
+            inputRow('SKU Code', '<input name="sku" required value="' + escAttr(p.sku) + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px] font-mono" />') +
+            inputRow('Product Name', '<input name="name" required value="' + escAttr(p.name) + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+          '</div>' +
+          '<div class="grid grid-cols-2 gap-3">' +
+            inputRow('Category', catOptions ? '<select name="category" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]">' + catOptions + '</select>' : '<input name="category" value="' + escAttr(p.category || '') + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            inputRow('Status', '<select name="status" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="Active"' + (p.catalogStatus === 'Active' ? ' selected' : '') + '>Active</option><option value="Inactive"' + (p.catalogStatus === 'Inactive' ? ' selected' : '') + '>Inactive</option></select>') +
+          '</div>' +
           '<div class="grid grid-cols-2 gap-3">' +
             inputRow('Selling Price (BDT)', '<input name="sellingPrice" type="number" min="0" step="0.01" value="' + (p.sellingPrice || 0) + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
             inputRow('Headphone Jack Type', '<select name="jackType" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="None"' + (p.jackType === 'None' ? ' selected' : '') + '>None</option><option value="Wireless"' + (p.jackType === 'Wireless' ? ' selected' : '') + '>Wireless</option><option value="3.5mm"' + (p.jackType === '3.5mm' ? ' selected' : '') + '>3.5mm</option><option value="Lightning"' + (p.jackType === 'Lightning' ? ' selected' : '') + '>Lightning</option><option value="Type-C"' + (p.jackType === 'Type-C' ? ' selected' : '') + '>Type-C</option></select>') +
           '</div>' +
           inputRow('Colors (comma-separated)', '<input name="colors" value="' + escAttr(p.colors || '') + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
           '<div class="grid grid-cols-2 gap-3">' +
-            inputRow('Opening Stock (Qty)', '<input name="openingStock" type="number" min="0" step="1" value="' + (p.openingStock || 0) + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            inputRow('Total Stock (Purchased: ' + (p.allTimePurchasedQty || 0) + ')', '<input name="totalStock" type="number" min="' + (p.allTimePurchasedQty || 0) + '" step="1" value="' + totalStock + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px] font-semibold" />') +
             inputRow('Opening Cost / Unit (BDT)', '<input name="openingCostPerUnit" type="number" min="0" step="0.01" value="' + (p.openingCostPerUnit || 0) + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
           '</div>' +
           submitButtonsHtml('Update Product') +

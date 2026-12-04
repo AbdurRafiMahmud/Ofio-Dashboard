@@ -263,7 +263,8 @@ function getTabSpecs_() {
         'Other Expenses',
         'FX Rate Used',
         'Total Cost BDT',
-        'Landed Cost/Unit'
+        'Landed Cost/Unit',
+        'Color'
       ],
       formats: {
         1: FORMATS.DATE,

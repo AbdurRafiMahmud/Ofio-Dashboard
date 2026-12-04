@@ -802,6 +802,7 @@ function webAddPurchase(form, filters) {
   var bdCourier = toFiniteNumber_(form.bdCourier) || 0;
   var otherExpenses = toFiniteNumber_(form.otherExpenses) || 0;
   var overrideRate = toPositiveNumber_(form.overrideRate);
+  var color = String(form.color || '').trim();
 
   if (!dateObj) throw new Error('Please enter a valid Date.');
   if (!sku) throw new Error('Please select or enter a SKU.');
@@ -819,10 +820,10 @@ function webAddPurchase(form, filters) {
   ensureFxRateHeaderForSheet_(sheet, cfg);
 
   var nextRow = Math.max(sheet.getLastRow() + 1, 2);
-  sheet.getRange(nextRow, 1, 1, 12).setValues([[
+  sheet.getRange(nextRow, 1, 1, 13).setValues([[
     dateObj, sku, qty, buyingPrice, currency,
     shipmentCost, chinaCourier, bdCourier, otherExpenses,
-    overrideRate === null ? '' : overrideRate, '', ''
+    overrideRate === null ? '' : overrideRate, '', '', color
   ]]);
   sheet.getRange(nextRow, 1).setNumberFormat('yyyy-mm-dd');
 
@@ -871,23 +872,55 @@ function webAddProduct(form, filters) {
 }
 
 function webUpdateProduct(rowIndex, form, filters) {
-  var rowNum = Number(rowIndex);
-  if (!isFinite(rowNum) || rowNum < 2) throw new Error('Invalid Products row index.');
+  if (!form) throw new Error('Missing product data.');
   var ss = getTargetSpreadsheet_();
   var sheet = ss.getSheetByName('Products');
-  if (!sheet || rowNum > sheet.getLastRow()) throw new Error('Product row not found.');
+  if (!sheet) throw new Error('Missing "Products" tab.');
 
+  var rowNum = Number(rowIndex);
+  var isExisting = isFinite(rowNum) && rowNum >= 2 && rowNum <= sheet.getLastRow();
+
+  var oldSku = isExisting ? String(sheet.getRange(rowNum, 1).getValue() || '').trim() : '';
+  var sku = String(form.sku || oldSku || '').trim();
+  var name = String(form.name || sku).trim();
+  var category = String(form.category || '').trim();
+  var status = String(form.status || 'Active').trim() || 'Active';
   var sellingPrice = Math.max(0, toFiniteNumber_(form.sellingPrice) || 0);
   var colors = String(form.colors || '').trim();
   var jackType = String(form.jackType || 'None').trim() || 'None';
-  var openingStock = Math.max(0, Math.floor(toFiniteNumber_(form.openingStock) || 0));
   var openingCost = Math.max(0, toFiniteNumber_(form.openingCostPerUnit) || 0);
 
-  sheet.getRange(rowNum, 5, 1, 5).setValues([[
-    sellingPrice, colors, jackType, openingStock, openingCost
+  if (!sku) throw new Error('SKU is required.');
+  if (!name) throw new Error('Product Name is required.');
+
+  // Compute openingStock from requested Total Stock minus all-time purchased qty
+  var purchasedQty = 0;
+  var purchasesRows = readSheetRows_(ss, 'Purchases');
+  for (var i = 0; i < purchasesRows.length; i++) {
+    var pSku = String(purchasesRows[i][1] || '').trim();
+    if (pSku === sku || (oldSku && pSku === oldSku)) {
+      purchasedQty += Number(purchasesRows[i][2]) || 0;
+    }
+  }
+
+  var openingStock;
+  if (form.totalStock !== undefined && form.totalStock !== '') {
+    var desiredTotal = Math.max(0, Math.floor(toFiniteNumber_(form.totalStock) || 0));
+    openingStock = Math.max(0, desiredTotal - purchasedQty);
+  } else {
+    openingStock = Math.max(0, Math.floor(toFiniteNumber_(form.openingStock) || 0));
+  }
+
+  if (category && typeof ensureSettingsListValues_ === 'function') {
+    ensureSettingsListValues_(ss, 1, [category]);
+  }
+
+  var targetRow = isExisting ? rowNum : Math.max(sheet.getLastRow() + 1, 2);
+  sheet.getRange(targetRow, 1, 1, 9).setValues([[
+    sku, name, category, status, sellingPrice, colors, jackType, openingStock, openingCost
   ]]);
   SpreadsheetApp.flush();
-  return { row: rowNum, data: getDashboardData(filters) };
+  return { row: targetRow, sku: sku, openingStock: openingStock, data: getDashboardData(filters) };
 }
 
 function webAddPartnerInvestment(form, filters) {
@@ -1441,7 +1474,8 @@ function parsePurchasesTable_(rows, timeZone, fallbackYear) {
       otherExpenses: round2_(other),
       fxRateUsed: fxRate,
       totalCostBdt: round2_(totalCostBdt),
-      landedCostPerUnit: round2_(landed)
+      landedCostPerUnit: round2_(landed),
+      color: String(r[12] || '').trim()
     });
   }
   return out;
