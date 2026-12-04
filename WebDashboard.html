@@ -562,7 +562,7 @@
 
   <!-- Interactive Modal Overlay -->
   <div id="modal-backdrop" class="hidden fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-    <div class="bg-surface-container-lowest rounded-2xl shadow-xl w-full max-w-xl max-h-[92vh] overflow-y-auto p-6 border border-surface-container-high">
+    <div id="modal-dialog" class="bg-surface-container-lowest rounded-2xl shadow-xl w-full max-w-xl max-h-[92vh] overflow-y-auto p-6 border border-surface-container-high">
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-surface-container">
         <h3 id="modal-title" class="text-[16px] font-semibold text-on-surface">Modal</h3>
         <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-surface-container-low text-secondary hover:text-on-surface flex items-center justify-center" type="button">
@@ -1834,18 +1834,64 @@
     function openSkuDetail(sku) {
       var p = (STATE.data.products || []).find(function(x) { return x.sku === sku; });
       if (!p) return;
+      var dlg = document.getElementById('modal-dialog');
+      if (dlg) { dlg.classList.remove('max-w-xl'); dlg.classList.add('max-w-3xl'); }
+      var colors = p.colorBreakdown || [];
+      var colorTableHtml = colors.length
+        ? '<div class="mt-2 pt-3 border-t border-surface-container">' +
+            '<div class="flex items-center justify-between mb-2">' +
+              '<h4 class="text-[13px] font-semibold text-on-surface">Performance by Color</h4>' +
+              '<span class="text-[11px] text-secondary">' + colors.length + ' color variants</span>' +
+            '</div>' +
+            '<div class="overflow-x-auto">' +
+              '<table class="w-full text-left text-[12px]">' +
+                '<thead><tr class="bg-surface-container-low text-secondary text-[10px] font-semibold uppercase">' +
+                  '<th class="py-2 px-2.5 rounded-l-lg">Color</th>' +
+                  '<th class="py-2 px-2.5 text-center">Orders</th>' +
+                  '<th class="py-2 px-2.5 text-center">Sold (Share)</th>' +
+                  '<th class="py-2 px-2.5 text-center">Pending / Ret</th>' +
+                  '<th class="py-2 px-2.5 text-center">Purchased / Stock</th>' +
+                  '<th class="py-2 px-2.5 text-right">Revenue</th>' +
+                  '<th class="py-2 px-2.5 text-right">Est. Profit</th>' +
+                  '<th class="py-2 px-2.5 rounded-r-lg text-right">Margin</th>' +
+                '</tr></thead>' +
+                '<tbody class="divide-y divide-surface-container-low">' +
+                  colors.map(function(c) {
+                    var profitCls = c.profit < 0 ? 'text-error' : (c.profit > 0 ? 'text-emerald-800' : 'text-secondary');
+                    var stockText = c.purchasedQty > 0 ? (c.purchasedQty + ' / <b>' + c.stock + '</b>') : '—';
+                    return '<tr>' +
+                      '<td class="py-2 px-2.5 font-medium">' + esc(c.color) + '</td>' +
+                      '<td class="py-2 px-2.5 text-center tabular-nums">' + c.orders + '</td>' +
+                      '<td class="py-2 px-2.5 text-center tabular-nums">' +
+                        '<div>' + c.soldQty + ' pcs <span class="text-secondary">(' + c.sharePct.toFixed(0) + '%)</span></div>' +
+                        '<div class="w-full h-1.5 bg-surface-container rounded-full mt-1 overflow-hidden"><div class="h-full bg-primary rounded-full" style="width:' + Math.min(100, c.sharePct) + '%"></div></div>' +
+                      '</td>' +
+                      '<td class="py-2 px-2.5 text-center tabular-nums text-secondary">' + c.pendingQty + ' / ' + c.returnedQty + '</td>' +
+                      '<td class="py-2 px-2.5 text-center tabular-nums">' + stockText + '</td>' +
+                      '<td class="py-2 px-2.5 text-right tabular-nums">' + esc(fmtBdt(c.salesValue)) + '</td>' +
+                      '<td class="py-2 px-2.5 text-right font-semibold tabular-nums ' + profitCls + '">' + esc(fmtBdt(c.profit)) + '</td>' +
+                      '<td class="py-2 px-2.5 text-right tabular-nums">' + c.marginPct.toFixed(1) + '%</td>' +
+                    '</tr>';
+                  }).join('') +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</div>'
+        : '';
+
       document.getElementById('modal-title').textContent = p.name + ' (' + p.sku + ')';
       document.getElementById('modal-body').innerHTML =
         '<div class="flex flex-col gap-3 text-[13px]">' +
           '<div class="flex items-center justify-between"><span class="text-secondary">' + esc(p.category) + ' • Colors: ' + esc(p.colors || '—') + '</span>' + statusPillHtml(p.healthStatus) + '</div>' +
-          '<div class="grid grid-cols-2 gap-3">' +
-            statCell('Stock on Hand', p.stock + ' pcs (Open ' + p.openingStock + ' + Pur ' + p.allTimePurchasedQty + ')') +
+          '<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">' +
+            statCell('Stock on Hand', p.stock + ' pcs (Total ' + ((p.openingStock || 0) + (p.allTimePurchasedQty || 0)) + ')') +
             statCell('Inventory Value', fmtBdt(p.inventoryValue)) +
             statCell('Landed Cost / Unit', fmtBdt(p.landedCostPerUnit)) +
             statCell('Selling Price', fmtBdt(p.sellingPrice || p.avgUnitPrice)) +
             statCell('Net Revenue', fmtBdt(p.salesValue) + ' (' + p.soldQty + ' pcs)') +
             statCell('Net SKU Profit', fmtBdt(p.profit) + ' (' + p.marginPct.toFixed(1) + '%)') +
           '</div>' +
+          colorTableHtml +
         '</div>';
       document.getElementById('modal-backdrop').classList.remove('hidden');
     }
@@ -1878,7 +1924,11 @@
       );
     }
 
-    function closeModal() { document.getElementById('modal-backdrop').classList.add('hidden'); }
+    function closeModal() {
+      var dlg = document.getElementById('modal-dialog');
+      if (dlg) { dlg.classList.remove('max-w-3xl'); dlg.classList.add('max-w-xl'); }
+      document.getElementById('modal-backdrop').classList.add('hidden');
+    }
 
     /* ---------------- NAVIGATION & HELPERS ---------------- */
     function switchView(viewId) {

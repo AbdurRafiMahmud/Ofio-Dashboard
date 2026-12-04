@@ -513,6 +513,11 @@ function computeDashboardMetrics_(raw, filters, timeZone) {
       marginCount += 1;
     }
 
+    item.colorBreakdown = buildColorBreakdownForSku_(
+      item.sku, item.colors, purchasesAll, filteredSales, salesAll,
+      item.landedCostPerUnit, item.totalMarketing, item.salesValue, item.soldQty
+    );
+
     productPerfRows.push(item);
   }
 
@@ -1865,6 +1870,100 @@ function sumField_(arr, key) {
   var total = 0;
   for (var i = 0; i < arr.length; i++) total += Number(arr[i][key]) || 0;
   return total;
+}
+
+function buildColorBreakdownForSku_(sku, colorsCsv, purchasesAll, filteredSales, salesAll, landedCost, skuTotalMkt, skuSalesValue, skuSoldQty) {
+  var map = {};
+  var ensureColor = function(raw) {
+    var label = String(raw || '').trim() || 'Unspecified';
+    var key = label.toLowerCase();
+    if (!map[key]) {
+      map[key] = {
+        color: label,
+        purchasedQty: 0,
+        allSoldQty: 0,
+        allPendingQty: 0,
+        soldQty: 0,
+        pendingQty: 0,
+        returnedQty: 0,
+        orders: 0,
+        salesValue: 0,
+        cogs: 0,
+        allocatedMkt: 0,
+        profit: 0,
+        marginPct: 0,
+        sharePct: 0,
+        stock: null
+      };
+    }
+    return map[key];
+  };
+
+  if (colorsCsv) {
+    var parts = String(colorsCsv).split(',');
+    for (var c = 0; c < parts.length; c++) {
+      var clean = parts[c].trim();
+      if (clean) ensureColor(clean);
+    }
+  }
+
+  for (var i = 0; i < purchasesAll.length; i++) {
+    var p = purchasesAll[i];
+    if (p.sku !== sku || !p.color) continue;
+    ensureColor(p.color).purchasedQty += (p.qty || 0);
+  }
+
+  for (var a = 0; a < salesAll.length; a++) {
+    var sa = salesAll[a];
+    if (sa.sku !== sku) continue;
+    var ca = ensureColor(sa.color);
+    if (sa.status === 'Delivered') ca.allSoldQty += sa.qty;
+    else if (sa.status === 'Pending') ca.allPendingQty += sa.qty;
+  }
+
+  for (var s = 0; s < filteredSales.length; s++) {
+    var sf = filteredSales[s];
+    if (sf.sku !== sku) continue;
+    var cf = ensureColor(sf.color);
+    if (sf.status === 'Delivered') {
+      var netRev = Math.max(0, sf.totalValue - (sf.refundAmount || 0));
+      cf.soldQty += sf.qty;
+      cf.orders += 1;
+      cf.salesValue += netRev;
+      cf.cogs += sf.qty * landedCost;
+    } else if (sf.status === 'Pending') {
+      cf.pendingQty += sf.qty;
+    } else if (sf.status === 'Returned') {
+      cf.returnedQty += sf.qty;
+    }
+  }
+
+  var keys = Object.keys(map);
+  var list = [];
+  for (var k = 0; k < keys.length; k++) {
+    var row = map[keys[k]];
+    // Omit Unspecified if it has zero activity across purchases and sales
+    if (row.color === 'Unspecified' && !row.purchasedQty && !row.soldQty && !row.pendingQty && !row.returnedQty) {
+      continue;
+    }
+    row.salesValue = round2_(row.salesValue);
+    row.cogs = round2_(row.cogs);
+    row.allocatedMkt = skuSalesValue > 0 ? round2_(skuTotalMkt * (row.salesValue / skuSalesValue)) : 0;
+    row.profit = round2_(row.salesValue - row.cogs - row.allocatedMkt);
+    row.marginPct = row.salesValue > 0 ? round2_((row.profit / row.salesValue) * 100) : 0;
+    row.sharePct = skuSoldQty > 0 ? round2_((row.soldQty / skuSoldQty) * 100) : 0;
+    if (row.purchasedQty > 0) {
+      row.stock = Math.max(0, row.purchasedQty - row.allSoldQty - row.allPendingQty);
+    }
+    list.push(row);
+  }
+
+  list.sort(function(a, b) {
+    if (b.salesValue !== a.salesValue) return b.salesValue - a.salesValue;
+    if (b.soldQty !== a.soldQty) return b.soldQty - a.soldQty;
+    return b.purchasedQty - a.purchasedQty;
+  });
+  return list;
 }
 
 function escapeHtmlBasic_(str) {
