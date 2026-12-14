@@ -461,6 +461,9 @@ function computeDashboardMetrics_(raw, filters, timeZone) {
   var losingSkuCount = 0;
   var marginSum = 0;
   var marginCount = 0;
+  var zeroCostSkus = [];
+  var zeroCostUnits = 0;
+  var zeroCostRevenue = 0;
 
   for (var k = 0; k < skuList.length; k++) {
     var item = skuStats[skuList[k]];
@@ -511,6 +514,12 @@ function computeDashboardMetrics_(raw, filters, timeZone) {
     if (item.salesValue > 0) {
       marginSum += item.marginPct;
       marginCount += 1;
+    }
+
+    if (item.soldQty > 0 && item.landedCostPerUnit <= 0) {
+      zeroCostSkus.push(item.sku);
+      zeroCostUnits += item.soldQty;
+      zeroCostRevenue += item.salesValue;
     }
 
     item.colorBreakdown = buildColorBreakdownForSku_(
@@ -594,7 +603,10 @@ function computeDashboardMetrics_(raw, filters, timeZone) {
       bkashBalance: treasury.bkashBalance,
       courierAvailableCod: treasury.courierAvailable,
       rmbBalance: rmbSummary.balanceRmb,
-      weightedAvgRmbRate: rmbSummary.weightedAvgRate
+      weightedAvgRmbRate: rmbSummary.weightedAvgRate,
+      zeroCostSkus: zeroCostSkus,
+      zeroCostUnits: zeroCostUnits,
+      zeroCostRevenue: round2_(zeroCostRevenue)
     },
     rmbWallet: rmbSummary,
     treasury: treasury,
@@ -790,6 +802,7 @@ function webAddMarketing(form, filters) {
   var fxRows = loadFxRates_(ss, timeZone);
   var editedCol = (overrideRate !== null) ? cfg.rateCol : cfg.costCols[0];
   processFxRow_(sheet, nextRow, cfg, fxRows, editedCol, timeZone);
+
   SpreadsheetApp.flush();
 
   return { row: nextRow, data: getDashboardData(filters) };
@@ -836,6 +849,24 @@ function webAddPurchase(form, filters) {
   var fxRows = loadFxRates_(ss, timeZone);
   var editedCol = (overrideRate !== null) ? cfg.rateCol : cfg.costCols[0];
   processFxRow_(sheet, nextRow, cfg, fxRows, editedCol, timeZone);
+
+  // Fallback for RMB purchases when FX Rates has no matching date: use Weighted Avg RMB Rate
+  var convertedBdt = toFiniteNumber_(sheet.getRange(nextRow, cfg.bdtCol).getValue());
+  var rawTotal = buyingPrice + shipmentCost + chinaCourier + bdCourier + otherExpenses;
+  if (currency === 'RMB' && (!convertedBdt || convertedBdt <= 0) && rawTotal > 0) {
+    var settingsData = parseSettingsTable_(readSheetRows_(ss, 'Settings'));
+    var openRmb = Number(settingsData.map['Opening RMB']) || 0;
+    var openRate = Number(settingsData.map['Opening RMB Rate']) || 17.5;
+    var rmbRows = parseRmbWalletTable_(readSheetRows_(ss, 'RMB Wallet'), timeZone, new Date().getFullYear());
+    var rmbSummary = computeRmbWalletSummary_(openRmb, openRate, rmbRows, []);
+    var fallbackRate = rmbSummary.weightedAvgRate || openRate || 17.5;
+    var totalBdt = round2_(rawTotal * fallbackRate);
+    var landedUnit = qty > 0 ? round2_(totalBdt / qty) : 0;
+    sheet.getRange(nextRow, cfg.rateCol).setValue(fallbackRate).setNote('Fallback Weighted Avg RMB Rate');
+    sheet.getRange(nextRow, cfg.bdtCol).setValue(totalBdt);
+    sheet.getRange(nextRow, cfg.landedCostCol).setValue(landedUnit);
+  }
+
   SpreadsheetApp.flush();
 
   return { row: nextRow, data: getDashboardData(filters) };

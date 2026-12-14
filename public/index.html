@@ -261,6 +261,18 @@
             </div>
           </section>
 
+          <!-- Missing Buying Cost Warning Banner -->
+          <div id="missing-cost-banner" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-amber-700 mt-0.5">warning</span>
+              <div>
+                <div class="font-semibold text-[13px]" id="missing-cost-title">Some sold products have ৳0 buying cost</div>
+                <div class="text-[12px] text-amber-800" id="missing-cost-desc">Net Profit looks higher than actual until you add Unit Buying Cost or Purchase Cost BDT.</div>
+              </div>
+            </div>
+            <button onclick="switchView('products')" class="px-3.5 py-2 rounded-lg bg-amber-700 text-white text-[12px] font-medium hover:bg-amber-800" type="button">Fix Costs in Products</button>
+          </div>
+
           <!-- Live Wallets Strip (Cash on Hand, bKash, RMB Wallet, Courier COD) -->
           <section id="wallets-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></section>
 
@@ -764,6 +776,17 @@
       var k = d.kpis;
       var rmb = d.rmbWallet || {};
 
+      var mcBanner = document.getElementById('missing-cost-banner');
+      if (k.zeroCostSkus && k.zeroCostSkus.length > 0) {
+        document.getElementById('missing-cost-title').textContent =
+          k.zeroCostSkus.length + ' sold SKU(s) (' + k.zeroCostUnits + ' units, ' + fmtBdt(k.zeroCostRevenue) + ' revenue) have ৳0 buying cost';
+        document.getElementById('missing-cost-desc').textContent =
+          'SKUs: ' + k.zeroCostSkus.slice(0, 8).join(', ') + (k.zeroCostSkus.length > 8 ? '…' : '') + ' — Net Profit is overstated until you add their Purchase Cost BDT or Unit Buying Cost.';
+        mcBanner.classList.remove('hidden');
+      } else {
+        mcBanner.classList.add('hidden');
+      }
+
       document.getElementById('wallets-strip').innerHTML =
         summaryMiniCard('Cash on Hand', fmtBdt(k.cashOnHand), 'Opening ' + fmtBdt(d.treasury.openingCash) + ' + Cash/Withdrawals', 'Cash') +
         summaryMiniCard('bKash Balance', fmtBdt(k.bkashBalance), 'Opening ' + fmtBdt(d.treasury.openingBkash) + ' + Advances & bKash Sales', 'bKash') +
@@ -785,9 +808,9 @@
         {
           title: 'Net Profit',
           value: fmtBdt(k.netProfit),
-          badge: k.netMarginPct.toFixed(1) + '% margin',
-          badgeClass: k.netProfit >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700',
-          sub: 'After Ads & Ops',
+          badge: (k.zeroCostSkus && k.zeroCostSkus.length > 0) ? 'Missing Cost' : (k.netMarginPct.toFixed(1) + '% margin'),
+          badgeClass: (k.zeroCostSkus && k.zeroCostSkus.length > 0) ? 'bg-amber-100 text-amber-900' : (k.netProfit >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'),
+          sub: 'COGS ' + fmtCompact(k.cogs) + ' • Ads ' + fmtCompact(k.totalMarketing) + ' • Ops ' + fmtCompact(k.operatingExpenses),
           spark: buildSparklineSvg(trendProfs, k.netProfit >= 0 ? '#10B981' : '#EF4444')
         },
         {
@@ -1471,7 +1494,7 @@
             '</div>' +
             '<div class="grid grid-cols-2 gap-3">' +
               inputRow('Opening Stock (Qty)', '<input name="openingStock" type="number" min="0" step="1" value="0" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
-              inputRow('Opening Cost / Unit (BDT)', '<input name="openingCostPerUnit" type="number" min="0" step="0.01" value="0" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+              inputRow('Unit Buying Cost (BDT)', '<input name="openingCostPerUnit" type="number" min="0" step="0.01" value="0" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
             '</div>' +
             submitButtonsHtml('Add Product') +
           '</form>';
@@ -1814,7 +1837,7 @@
           inputRow('Colors (comma-separated)', '<input name="colors" value="' + escAttr(p.colors || '') + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
           '<div class="grid grid-cols-2 gap-3">' +
             inputRow('Total Stock (Purchased: ' + (p.allTimePurchasedQty || 0) + ')', '<input name="totalStock" type="number" min="' + (p.allTimePurchasedQty || 0) + '" step="1" value="' + totalStock + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px] font-semibold" />') +
-            inputRow('Opening Cost / Unit (BDT)', '<input name="openingCostPerUnit" type="number" min="0" step="0.01" value="' + (p.openingCostPerUnit || 0) + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
+            inputRow('Unit Buying Cost (BDT)', '<input name="openingCostPerUnit" type="number" min="0" step="0.01" value="' + (p.openingCostPerUnit || 0) + '" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
           '</div>' +
           submitButtonsHtml('Update Product') +
         '</form>';
