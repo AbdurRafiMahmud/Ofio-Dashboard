@@ -267,16 +267,25 @@ function computeDashboardMetrics_(raw, filters, timeZone) {
   var withdrawalsAll = parseWithdrawalsTable_(raw.withdrawals || [], timeZone, inferredYear);
   var rmbWalletAll = parseRmbWalletTable_(raw.rmbWallet || [], timeZone, inferredYear);
 
-  // Landed cost per unit uses Opening Stock + cumulative Purchases per SKU.
+  var rmbSummary = computeRmbWalletSummary_(
+    openingRmb, openingRmbRate, rmbWalletAll, purchasesAll
+  );
+  applyFallbackFxToPurchases_(purchasesAll, fxRatesAll, rmbSummary.weightedAvgRate || openingRmbRate || 17.5);
+
+  // Physical stock uses all purchased qty; Landed Cost/Unit uses costed purchases (skipping 0-cost/placeholder rows).
   var skuPurchaseTotals = {};
   for (var pu = 0; pu < purchasesAll.length; pu++) {
     var pur = purchasesAll[pu];
     if (!pur.sku) continue;
     if (!skuPurchaseTotals[pur.sku]) {
-      skuPurchaseTotals[pur.sku] = { qty: 0, costBdt: 0 };
+      skuPurchaseTotals[pur.sku] = { qty: 0, costBdt: 0, costedQty: 0, costedBdt: 0 };
     }
     skuPurchaseTotals[pur.sku].qty += pur.qty;
     skuPurchaseTotals[pur.sku].costBdt += pur.totalCostBdt;
+    if (isValidCostedPurchase_(pur)) {
+      skuPurchaseTotals[pur.sku].costedQty += pur.qty;
+      skuPurchaseTotals[pur.sku].costedBdt += pur.totalCostBdt;
+    }
   }
 
   var categorySkuMap = buildAllowedSkuMap_(products, opts.category, opts.sku);
@@ -285,6 +294,17 @@ function computeDashboardMetrics_(raw, filters, timeZone) {
   var filteredPurchases = filterRecords_(purchasesAll, opts, function(r) {
     return !hasSkuOrCategoryFilter || !!categorySkuMap[r.sku];
   });
+  var filteredCostedBySku = {};
+  for (var fp = 0; fp < filteredPurchases.length; fp++) {
+    var fpur = filteredPurchases[fp];
+    if (!fpur.sku || !isValidCostedPurchase_(fpur)) continue;
+    if (!filteredCostedBySku[fpur.sku]) {
+      filteredCostedBySku[fpur.sku] = { qty: 0, costBdt: 0 };
+    }
+    filteredCostedBySku[fpur.sku].qty += fpur.qty;
+    filteredCostedBySku[fpur.sku].costBdt += fpur.totalCostBdt;
+  }
+
   var filteredSales = filterRecords_(salesAll, opts, function(r) {
     return !hasSkuOrCategoryFilter || !!categorySkuMap[r.sku];
   });
@@ -304,12 +324,19 @@ function computeDashboardMetrics_(raw, filters, timeZone) {
       sku: skuCode, name: skuCode, category: '', status: 'Active',
       sellingPrice: 0, colors: '', jackType: 'None', openingStock: 0, openingCostPerUnit: 0
     };
-    var pTotal = skuPurchaseTotals[skuCode] || { qty: 0, costBdt: 0 };
-    var totalPoolQty = (prod.openingStock || 0) + pTotal.qty;
-    var totalPoolCost = ((prod.openingStock || 0) * (prod.openingCostPerUnit || 0)) + pTotal.costBdt;
-    var landedCost = totalPoolQty > 0
-      ? (totalPoolCost / totalPoolQty)
-      : (prod.openingCostPerUnit || 0);
+    var pTotal = skuPurchaseTotals[skuCode] || { qty: 0, costBdt: 0, costedQty: 0, costedBdt: 0 };
+    var periodPur = filteredCostedBySku[skuCode];
+    var landedCost = 0;
+    if (opts.dateRange !== 'all' && periodPur && periodPur.qty > 0) {
+      // When filtering a specific month/range, use this period's costed purchases first.
+      landedCost = periodPur.costBdt / periodPur.qty;
+    } else if (pTotal.costedQty > 0) {
+      var openQty = (prod.openingStock > 0 && prod.openingCostPerUnit > 0) ? prod.openingStock : 0;
+      var openCost = openQty * (prod.openingCostPerUnit || 0);
+      landedCost = (openCost + pTotal.costedBdt) / (openQty + pTotal.costedQty);
+    } else if (prod.openingCostPerUnit > 0) {
+      landedCost = prod.openingCostPerUnit;
+    }
 
     skuStats[skuCode] = {
       rowIndex: prod.rowIndex || null,
@@ -1895,6 +1922,44 @@ function buildCampaignAttribution_(marketing, skuStats) {
   }
   out.sort(function(a, b) { return b.spendBdt - a.spendBdt; });
   return out;
+}
+
+function isValidCostedPurchase_(pur) {
+  if (!pur || pur.totalCostBdt <= 0) return false;
+  // Exclude placeholder stock-only rows like qty=11, buyingPrice=1 RMB
+  if (pur.qty > 1 && pur.buyingPrice > 0 && pur.buyingPrice <= 1 && pur.currency !== 'BDT') return false;
+  return true;
+}
+
+function applyFallbackFxToPurchases_(purchasesAll, fxRatesAll, fallbackRmbRate) {
+  var sortedFx = (fxRatesAll || []).slice().sort(function(a, b) {
+    return String(a.isoDate || '').localeCompare(String(b.isoDate || ''));
+  });
+  var findRate = function(iso, currency) {
+    if (currency === 'BDT') return 1;
+    var found = null;
+    for (var i = 0; i < sortedFx.length; i++) {
+      if (sortedFx[i].isoDate && (!iso || sortedFx[i].isoDate <= iso)) {
+        var r = currency === 'RMB' ? sortedFx[i].rmbToBdt : sortedFx[i].usdToBdt;
+        if (r && r > 0) found = r;
+      }
+    }
+    if (found) return found;
+    return currency === 'RMB' ? fallbackRmbRate : 0;
+  };
+
+  for (var i = 0; i < purchasesAll.length; i++) {
+    var p = purchasesAll[i];
+    var rawSum = p.buyingPrice + p.shipmentCost + p.chinaCourier + p.bdCourier + p.otherExpenses;
+    if (p.totalCostBdt <= 0 && rawSum > 0) {
+      var rate = p.fxRateUsed > 0 ? p.fxRateUsed : findRate(p.isoDate, p.currency);
+      if (rate > 0) {
+        p.fxRateUsed = rate;
+        p.totalCostBdt = round2_(rawSum * rate);
+        p.landedCostPerUnit = p.qty > 0 ? round2_(p.totalCostBdt / p.qty) : 0;
+      }
+    }
+  }
 }
 
 function sumField_(arr, key) {
