@@ -1492,10 +1492,7 @@
               inputRow('Colors (comma-separated)', '<input name="colors" placeholder="Black, White, Silver" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
               inputRow('Headphone Jack Type', '<select name="jackType" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]"><option value="None">None</option><option value="Wireless">Wireless</option><option value="3.5mm">3.5mm</option><option value="Lightning">Lightning</option><option value="Type-C">Type-C</option></select>') +
             '</div>' +
-            '<div class="grid grid-cols-2 gap-3">' +
-              inputRow('Opening Stock (Qty)', '<input name="openingStock" type="number" min="0" step="1" value="0" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
-              inputRow('Unit Buying Cost (BDT)', '<input name="openingCostPerUnit" type="number" min="0" step="0.01" value="0" class="w-full h-9 px-3 rounded-lg bg-surface-container-low text-[13px]" />') +
-            '</div>' +
+            '<div class="p-2.5 rounded-lg bg-surface-container-low text-[12px] text-secondary">List the product here first, then use <b>+ Log Purchase Batch</b> to add stock and calculate Landed Cost/Unit.</div>' +
             submitButtonsHtml('Add Product') +
           '</form>';
       } else if (type === 'partner') {
